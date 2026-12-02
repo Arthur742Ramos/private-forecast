@@ -1,8 +1,8 @@
-# Private forecasts across independent markets — Lean formalization
+# The incentive cost of correlated forecasts — Lean formalization
 
-This is a Lean 4 / Mathlib formalization of *Private Forecasts across Independent Markets:
-Replication and the Incentive Cost of Preserving Bayes Correlated Equilibrium Outcomes*. It
-builds on the companion library
+This is a Lean 4 / Mathlib formalization of *The Incentive Cost of Correlated Forecasts:
+Reproducing Bayes Correlated Equilibrium Outcomes across Independent Markets* (earlier title:
+*Private Forecasts across Independent Markets*). It builds on the companion library
 [quantitative-individual-sufficiency-lean](https://github.com/Arthur742Ramos/quantitative-individual-sufficiency-lean)
 at commit `cd4a67a`. That library proves Theorem 2.3 (`QIS.operational_eq_statistical`,
 R = η) and supplies the definitions of games, obedience, reproduction and regret.

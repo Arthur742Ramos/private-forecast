@@ -1,4 +1,4 @@
-# Private Forecasts across Independent Markets
+# The Incentive Cost of Correlated Forecasts
 
 LaTeX source for the paper, rebuilt from the December 2 research draft.
 
