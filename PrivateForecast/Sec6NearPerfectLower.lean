@@ -362,8 +362,8 @@ theorem sum_simError_nearPerfect_ge (C : Coupling (power (privateForecastsα α 
 theorem eta_nearPerfect_ge (n : ℕ) {M : ℝ} (hM : 0 < M) :
     (1 - (1 - 2 * α * (1 - α)) ^ n) / 2 - 2 * n * (1 - α) / M - M * (2 * α * (1 - α)) ≤
       eta (power (privateForecastsα α h0 h1) n) (power (commonForecastα α h0 h1) n) := by
-  refine le_csInf (Comparison.free_nonempty _ _ _ _ (fun _ ↦ idLaw (fun _ ↦ false))
-    (powerCoupling (copyCoupling h0 h1 0) n)) ?_
+  refine le_csInf (Comparison.free_nonempty _ _ _ _ (fun _ ↦ idLawSix (fun _ ↦ false))
+    (powerCoupling (copyCouplingα h0 h1 0) n)) ?_
   rintro e ⟨-, C, g, hg⟩
   have h := sum_simError_nearPerfect_ge h0 h1 C g hM
   have e0 : simError C 0 (g 0) ≤ e := hg 0

@@ -1,7 +1,7 @@
 """Generate the certificate tables of PrivateForecast/AppBFiveCycle.lean and
 PrivateForecast/AppBLeading2.lean (Appendix B, Table 2).
 
-Usage: python3 scripts/appb_gen.py five|leading2 > tables.lean
+Usage: python3 scripts/appb_gen.py five|leading2|leading3 > tables.lean
 Prints the Lean `def`s of the tables; the proofs in the Lean files are hand-written.
 Requires numpy and scipy (floating-point LP solve); all certificates are then made exact and
 re-checked with fractions in scripts/appb_lp.py before being printed (the Lean kernel checks
@@ -89,5 +89,34 @@ def leading2():
     return "\n\n".join(out)
 
 
+def leading3():
+    """Tables for PrivateForecast/AppBLeading3Data.lean (exact simplex, scripts/appb_exact.py)."""
+    from appb_exact import certificates3
+    c = certificates3()
+    V = [bits(k, 3) for k in range(8)]
+    P = [(V[k % 8], V[k // 8]) for k in range(64)]
+    out = []
+    out.append(table("qCd", "The coupling on the diagonal: `γ(θ, s, (u, u))`.",
+                     [[c["Cd"][th, s, u] for u in V] for th in V for s in P],
+                     ("(θ : Vec) (s : Prof) (u : Vec)", "64 * encV θ + encP s", "encV u")))
+    out.append(table("qg", "The private kernels `g_i(z | r)`.",
+                     [[c["g"][i, r, z] for z in V] for i in range(2) for r in V],
+                     ("(i : Fin 2) (r z : Vec)", "8 * i.val + encV r", "encV z")))
+    out.append(table("qF", "The dual tests `F_i(θ, s, z)`.",
+                     [[c["F"][i, th, s, z] for z in V] for i in range(2) for th in V for s in P],
+                     ("(i : Fin 2) (θ : Vec) (s : Prof) (z : Vec)",
+                      "512 * i.val + 64 * encV θ + encP s", "encV z")))
+    out.append(table("qphi", "The dual potential `φ(θ, s)`.",
+                     [[c["phi"][th, s] for s in P] for th in V],
+                     ("(θ : Vec) (s : Prof)", "encV θ", "encP s")))
+    out.append(table("qpsid", "The dual potential on the diagonal: `ψ(θ, (u, u))`.",
+                     [[c["psid"][th, u] for u in V] for th in V],
+                     ("(θ : Vec) (u : Vec)", "encV θ", "encV u")))
+    out.append(table("qkap", "The kernel bounds `κ_i(r)`.",
+                     [[c["kap"][i, r] for r in V] for i in range(2)],
+                     ("(i : Fin 2) (r : Vec)", "i.val", "encV r")))
+    return "\n\n".join(out)
+
+
 if __name__ == "__main__":
-    print({"five": five, "leading2": leading2}[sys.argv[1]]())
+    print({"five": five, "leading2": leading2, "leading3": leading3}[sys.argv[1]]())

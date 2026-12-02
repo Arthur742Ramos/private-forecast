@@ -45,7 +45,7 @@ theorem sum_fiber (i : I) (h : Profile T → ℝ) :
 
 variable (P : Information Ω (Profile S)) (Q : Information Ω (Profile T))
 
-theorem rows_apply (C : Coupling P Q) (i : I) (r : S i) (z : T i) (ω : Ω) (s : Profile S) :
+theorem rows_apply_own (C : Coupling P Q) (i : I) (r : S i) (z : T i) (ω : Ω) (s : Profile S) :
     C.rows (fun s ↦ s i) (fun t ↦ t i) r z (ω, s) =
       if s i = r then ∑ t, if t i = z then C.weight ω s t else 0 else 0 := by
   classical
@@ -65,7 +65,7 @@ theorem compatible_singleton_iff (i : I) : Compatible P Q {i} ↔ IsGarbling P Q
       intro s
       have := rows_eq_of_distance_zero _ _ h0 (s i) z (ω, s)
       rw [C.old_rows] at this
-      rw [rows_apply] at this
+      rw [rows_apply_own] at this
       simp only [ite_true] at this
       rw [this, mul_comm]
     unfold ownLaw
@@ -152,7 +152,7 @@ theorem compatible_singleton_iff (i : I) : Compatible P Q {i} ↔ IsGarbling P Q
         fun x ↦ g r z * Rows.old (C.rows (fun s ↦ s j) (fun t ↦ t j)) r x := by
       funext x
       obtain ⟨ω, s⟩ := x
-      rw [C.old_rows, rows_apply]
+      rw [C.old_rows, rows_apply_own]
       by_cases h : s j = r
       · simp only [h, ite_true]
         subst h

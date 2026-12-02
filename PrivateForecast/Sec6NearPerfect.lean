@@ -104,7 +104,7 @@ theorem one_wrong_common (i : Fin 2) :
 /-! ### Upper bound -/
 
 /-- The common forecast copies firm `j`'s forecast. -/
-def copyCoupling (j : Fin 2) : Coupling (privateForecastsα α h0 h1) (commonForecastα α h0 h1) where
+def copyCouplingα (j : Fin 2) : Coupling (privateForecastsα α h0 h1) (commonForecastα α h0 h1) where
   weight θ s t := if t 0 = s j ∧ t 1 = s j then (privateForecastsα α h0 h1).weight θ s else 0
   nonneg θ s t := by
     have := (privateForecastsα α h0 h1).nonneg θ s
@@ -118,9 +118,9 @@ def copyCoupling (j : Fin 2) : Coupling (privateForecastsα α h0 h1) (commonFor
       simp [sum_pair, privateForecastsα, commonForecastα, accα] <;> ring
 
 theorem agree_copyCoupling (i j : Fin 2) :
-    agree (copyCoupling h0 h1 j) i = if i = j then 1 else 1 - 2 * α * (1 - α) := by
+    agree (copyCouplingα h0 h1 j) i = if i = j then 1 else 1 - 2 * α * (1 - α) := by
   fin_cases i <;> fin_cases j <;>
-    simp [agree, sum_pair, copyCoupling, privateForecastsα, accα] <;> ring
+    simp [agree, sum_pair, copyCouplingα, privateForecastsα, accα] <;> ring
 
 end Fixed
 
@@ -218,8 +218,8 @@ theorem eta_nearPerfect_le (n : ℕ) :
   have hd0 : 0 ≤ 1 - 2 * α * (1 - α) := by nlinarith
   have hd1 : 1 - 2 * α * (1 - α) ≤ 1 := by nlinarith
   have hp : (1 - 2 * α * (1 - α)) ^ n ≤ 1 := pow_le_one₀ hd0 hd1
-  refine eta_le_of_agree (halfCoupling (powerCoupling (copyCoupling h0 h1 0) n)
-    (powerCoupling (copyCoupling h0 h1 1) n)) (by linarith) fun i ↦ ?_
+  refine eta_le_of_agree (halfCoupling (powerCoupling (copyCouplingα h0 h1 0) n)
+    (powerCoupling (copyCouplingα h0 h1 1) n)) (by linarith) fun i ↦ ?_
   rw [agree_half, agree_powerCoupling, agree_powerCoupling, agree_copyCoupling,
     agree_copyCoupling]
   fin_cases i <;> simp <;> linarith

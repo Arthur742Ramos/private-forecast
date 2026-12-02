@@ -277,3 +277,50 @@ def simplex(L, verbose=True):
         p, q = cols[j]
         x[key] = xs[p] - (xs[q] if q is not None else 0)
     return val, x
+
+
+def certificates3(n=3, verbose=False):
+    """Exact primal and dual certificates for Example 3.5 with n markets, expanded to the full
+    index sets and re-checked exactly. Coupling entries are only stored for t_0 = t_1
+    (nu vanishes elsewhere)."""
+    D, cn = leading(n), leading_canon(n)
+    Om, S, T, I, sig, tsig, mu, nu = (D[k] for k in "Om S T I sig tsig mu nu".split())
+    vp, x = simplex(primal_lp(D, cn), verbose)
+    vd, y = simplex(dual_lp(D, cn), verbose)
+    vd = -vd
+    assert vp == vd
+    V = vp
+    get = lambda sol, key: sol[cn(key)]
+    # primal
+    Cd = {(th, s, u): get(x, ("C", th, s, (u, u))) for th in Om for s in S for u in sig}
+    g = {(i, r, z): get(x, ("g", i, r, z)) for i in I for r in sig for z in sig}
+    assert all(v >= 0 for v in Cd.values()) and all(v >= 0 for v in g.values())
+    assert all(sum(g[i, r, z] for z in sig) == 1 for i in I for r in sig)
+    assert all(sum(Cd[th, s, u] for u in sig) == mu[th, s] for th in Om for s in S)
+    for th in Om:
+        for t in T:
+            tot = sum(Cd[th, s, t[0]] for s in S) if t[0] == t[1] else 0
+            assert tot == nu[th, t]
+    for i in I:
+        e = sum(abs(Cd[th, s, z] - g[i, s[i], z] * mu[th, s]) for th in Om for s in S for z in sig) / 2
+        assert e == V, (e, V)
+    # dual
+    w = {i: get(y, ("w", i)) for i in I}
+    assert all(v == Fr(1, len(I)) for v in w.values())
+    F = {(i, th, s, z): get(y, ("F", i, th, s, z)) for i in I for th in Om for s in S for z in sig}
+    assert all(0 <= v <= w[k[0]] for k, v in F.items())
+    phi = {(th, s): get(y, ("phi", th, s)) for th in Om for s in S}
+    psid = {(th, u): get(y, ("psi", th, (u, u))) for th in Om for u in sig}
+    kap = {(i, r): get(y, ("kap", i, r)) for i in I for r in sig}
+    for th in Om:
+        for s in S:
+            for u in sig:
+                assert phi[th, s] + psid[th, u] <= F[0, th, s, u] + F[1, th, s, u]
+    for i in I:
+        for r in sig:
+            for z in sig:
+                assert sum(F[i, th, s, z] * mu[th, s] for th in Om for s in S if s[i] == r) <= kap[i, r]
+    val = (sum(phi[k] * mu[k] for k in phi) + sum(psid[th, u] * nu[th, (u, u)] for th in Om for u in sig)
+           - sum(kap.values()))
+    assert val == V
+    return dict(V=V, Cd=Cd, g=g, F=F, phi=phi, psid=psid, kap=kap, D=D)

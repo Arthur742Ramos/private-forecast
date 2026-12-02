@@ -5,7 +5,7 @@ import PrivateForecast.Transfer
 /-!
 # Section 6: general tools
 
-* `idLaw`: the identity kernel.
+* `idLawSix`: the identity kernel.
 * `simError_le_agree`: with identity kernels, a player's simulation error is at most the
   probability that its new signal differs from its original signal.
 * `maxCoupling`: the coupling that couples the two blocks maximally given the state; it gives
@@ -23,7 +23,7 @@ namespace PrivateForecast
 open QIS
 
 /-- The identity kernel. -/
-def idLaw {X : Type} [Fintype X] [DecidableEq X] (r : X) : Law X where
+def idLawSix {X : Type} [Fintype X] [DecidableEq X] (r : X) : Law X where
   weight z := if r = z then 1 else 0
   nonneg z := by split_ifs <;> norm_num
   sum_one := by simp [mass]
@@ -55,24 +55,24 @@ def agree (C : Coupling P Q) (i : I) : ℝ :=
 /-- With the identity kernel, the simulation error of player `i` is at most the probability
 that its new signal differs from its original one. -/
 theorem simError_le_agree (C : Coupling P Q) (i : I) :
-    simError C i idLaw ≤ 1 - agree C i := by
+    simError C i idLawSix ≤ 1 - agree C i := by
   rw [simError_eq]
   have key : ∀ ω s, ∑ z, |(∑ t, if t i = z then C.weight ω s t else 0) -
-      (idLaw (s i)) z * P.weight ω s| ≤
+      (idLawSix (s i)) z * P.weight ω s| ≤
         2 * (P.weight ω s - ∑ t, if t i = s i then C.weight ω s t else 0) := by
     intro ω s
     have e : ∀ z, (∑ t, if t i = z then C.weight ω s t else 0) -
-        (idLaw (s i)) z * P.weight ω s =
+        (idLawSix (s i)) z * P.weight ω s =
         ∑ t, C.weight ω s t * ((if t i = z then 1 else 0) - (if s i = z then 1 else 0)) := by
       intro z
       rw [← C.left ω s]
-      simp only [idLaw, mul_sub, Finset.sum_sub_distrib, mul_ite, mul_one, mul_zero]
+      simp only [idLawSix, mul_sub, Finset.sum_sub_distrib, mul_ite, mul_one, mul_zero]
       congr 1
       by_cases h : s i = z
       · simp [h]
       · simp [h]
     calc ∑ z, |(∑ t, if t i = z then C.weight ω s t else 0) -
-          (idLaw (s i)) z * P.weight ω s|
+          (idLawSix (s i)) z * P.weight ω s|
         ≤ ∑ z, ∑ t, C.weight ω s t *
             |(if t i = z then (1 : ℝ) else 0) - (if s i = z then 1 else 0)| := by
           refine sum_le_sum fun z _ ↦ ?_
@@ -95,7 +95,7 @@ theorem simError_le_agree (C : Coupling P Q) (i : I) :
 /-- Any coupling with agreement probability at least `a` for every player bounds `η`. -/
 theorem eta_le_of_agree (C : Coupling P Q) {v : ℝ} (hv : 0 ≤ v)
     (h : ∀ i, 1 - agree C i ≤ v) : eta P Q ≤ v :=
-  IndependentProduct.eta_le_feasible _ _ hv C (fun _ ↦ idLaw)
+  IndependentProduct.eta_le_feasible _ _ hv C (fun _ ↦ idLawSix)
     (fun i ↦ (simError_le_agree C i).trans (h i))
 
 end Agree
