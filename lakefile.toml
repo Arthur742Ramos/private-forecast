@@ -1,0 +1,14 @@
+name = "private-forecast"
+version = "0.1.0"
+defaultTargets = ["PrivateForecast"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "quantitative-individual-sufficiency"
+git = "https://github.com/Arthur742Ramos/quantitative-individual-sufficiency-lean"
+rev = "cd4a67a518e8558a037786c8a67b9788b398ec06"
+
+[[lean_lib]]
+name = "PrivateForecast"
