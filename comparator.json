@@ -8,7 +8,9 @@
     "PrivateForecast.Palomar.leadingExample",
     "PrivateForecast.Palomar.realization",
     "PrivateForecast.Palomar.limitSpectrum",
-    "PrivateForecast.Palomar.auditSharpness"
+    "PrivateForecast.Palomar.auditSharpness",
+    "PrivateForecast.Palomar.brierContract_exists",
+    "PrivateForecast.Palomar.brierContract"
   ],
   "definition_names": [],
   "permitted_axioms": [

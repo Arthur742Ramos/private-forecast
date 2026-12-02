@@ -307,4 +307,203 @@ theorem auditSharpness {m k : ℕ} (hm : 1 ≤ m) (hk1 : 1 ≤ k) (hk : k ≤ m)
   · rw [hseq]
     exact hT
 
+
+section BrierBridge
+open Brier Sec5
+
+theorem val_eq {α : ℝ} {val : Brier.Grid → ℝ}
+    (hval : val .low = 1 - α ∧ val .mid = 1 / 2 ∧ val .high = α) : val = Grid.val α := by
+  funext g
+  cases g <;> simp [Grid.val, hval.1, hval.2.1, hval.2.2]
+
+theorem formula_eq {I : Type} (α : ℝ) {val : Brier.Grid → ℝ}
+    (hval : val .low = 1 - α ∧ val .mid = 1 / 2 ∧ val .high = α) (n : ℕ) (i : I)
+    (θ : Fin n → Bool) (a : I → Fin n → Brier.Grid) :
+    (1 / n) * (1 - (1 / n) * ∑ k, (val (a i k) - if θ k then 1 else 0) ^ 2) +
+        (1 - 1 / n) * (if (1 / n) * ∑ k, (val (a i k) - if θ k then 1 else 0) ^ 2 ≤
+          α * (1 - α) - Real.sqrt (Real.log ((n : ℝ) ^ 2 / ((2 * α - 1) ^ 2 / 4)) / (2 * n))
+          then 1 else 0) = payment α (a i) θ := by
+  rw [val_eq hval]
+  rfl
+
+theorem eq_brierGame {I : Type} {α : ℝ} (h0 : 0 ≤ α) (h1 : α ≤ 1) {val : Brier.Grid → ℝ}
+    (hval : val .low = 1 - α ∧ val .mid = 1 / 2 ∧ val .high = α)
+    {G : (n : ℕ) → Game I (Fin n → Bool) (fun _ ↦ Fin n → Brier.Grid)}
+    (hG : ∀ n i θ a, (G n).utility i θ a =
+      (1 / n) * (1 - (1 / n) * ∑ k, (val (a i k) - if θ k then 1 else 0) ^ 2) +
+        (1 - 1 / n) * (if (1 / n) * ∑ k, (val (a i k) - if θ k then 1 else 0) ^ 2 ≤
+          α * (1 - α) - Real.sqrt (Real.log ((n : ℝ) ^ 2 / ((2 * α - 1) ^ 2 / 4)) / (2 * n))
+          then 1 else 0)) (n : ℕ) :
+    G n = brierGame I h0 h1 n := by
+  have he : (G n).utility = (brierGame I h0 h1 n).utility := by
+    funext i θ a
+    rw [hG, formula_eq α hval]
+    rfl
+  generalize G n = g at he
+  cases g
+  cases he
+  rfl
+
+theorem prior_half {I : Type} [Fintype I] [DecidableEq I] {P : Information Bool (I → Bool)}
+    (h : P.prior true = P.prior false) (θ : Bool) : P.prior θ = 1 / 2 := by
+  have htot : P.prior true + P.prior false = 1 := by
+    have := P.total
+    rw [Fintype.sum_bool] at this
+    simpa [Information.prior, mass] using this
+  cases θ <;> linarith
+
+theorem binaryForecast_of {I : Type} [Fintype I] [DecidableEq I] {P : Information Bool (I → Bool)}
+    {α : ℝ} (h : IsBinaryForecast P α) (h1 : 1 / 2 < α) (h2 : α < 1) : BinaryForecast P α where
+  half_lt := h1
+  lt_one := h2
+  prior := prior_half h.1
+  accuracy i θ := h.2 i θ
+
+theorem eq_point {A : Type} [Fintype A] [DecidableEq A] (l : Law A) (x : A) (h : l x = 1) :
+    l = point x := by
+  have hz : ∀ y, y ≠ x → l y = 0 := by
+    intro y hy
+    have hs : ∑ z, l z = 1 := l.sum_one
+    have hle : l x + l y ≤ ∑ z, l z := by
+      rw [← Finset.sum_pair (Ne.symm hy)]
+      exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
+        fun z _ _ ↦ l.nonneg z
+    have := l.nonneg y
+    linarith
+  have he : l.weight = (point x).weight := by
+    funext y
+    rw [point_apply]
+    by_cases hy : y = x
+    · subst hy; simp [h]
+    · rw [hz y hy, ite_eq_right_iff.mpr fun e ↦ absurd e.symm hy]
+  cases l
+  cases he
+  rfl
+
+theorem minimalBad_nonempty {I : Type} [Fintype I] [DecidableEq I]
+    (P Q : Information Bool (I → Bool)) (E : Finset I) (hE : ¬ PrivateForecast.Compatible P Q E) :
+    (minimalBad P Q).Nonempty := by
+  induction E using Finset.strongInduction with
+  | H E ih =>
+    by_cases h : ∀ F, F ⊂ E → PrivateForecast.Compatible P Q F
+    · exact ⟨E, (mem_minimalBad P Q).2 ⟨hE, h⟩⟩
+    · push Not at h
+      obtain ⟨F, hF, hFc⟩ := h
+      exact ih F hF hFc
+
+end BrierBridge
+
+theorem brierContract_exists {I : Type} (α : ℝ) (h0 : 0 ≤ α) (h1 : α ≤ 1)
+    (val : Brier.Grid → ℝ) (hval : val .low = 1 - α ∧ val .mid = 1 / 2 ∧ val .high = α) :
+    ∃ G : (n : ℕ) → Game I (Fin n → Bool) (fun _ ↦ Fin n → Brier.Grid),
+      ∀ n i θ a, (G n).utility i θ a =
+        (1 / n) * (1 - (1 / n) * ∑ k, (val (a i k) - if θ k then 1 else 0) ^ 2) +
+          (1 - 1 / n) * (if (1 / n) * ∑ k, (val (a i k) - if θ k then 1 else 0) ^ 2 ≤
+            α * (1 - α) - Real.sqrt (Real.log ((n : ℝ) ^ 2 / ((2 * α - 1) ^ 2 / 4)) / (2 * n))
+            then 1 else 0) :=
+  ⟨fun n ↦ Sec5.brierGame I h0 h1 n, fun n i θ a ↦ (formula_eq α hval n i θ a).symm⟩
+
+theorem brierContract {I : Type} [Fintype I] [DecidableEq I] [Nonempty I]
+    (α : ℝ) (hα : 1 / 2 < α) (hα1 : α < 1)
+    (val : Brier.Grid → ℝ) (hval : val .low = 1 - α ∧ val .mid = 1 / 2 ∧ val .high = α)
+    (G : (n : ℕ) → Game I (Fin n → Bool) (fun _ ↦ Fin n → Brier.Grid))
+    (hG : ∀ n i θ a, (G n).utility i θ a =
+      (1 / n) * (1 - (1 / n) * ∑ k, (val (a i k) - if θ k then 1 else 0) ^ 2) +
+        (1 - 1 / n) * (if (1 / n) * ∑ k, (val (a i k) - if θ k then 1 else 0) ^ 2 ≤
+          α * (1 - α) - Real.sqrt (Real.log ((n : ℝ) ^ 2 / ((2 * α - 1) ^ 2 / 4)) / (2 * n))
+          then 1 else 0))
+    (P Q : Information Bool (I → Bool)) (hP : IsBinaryForecast P α)
+    (hQ : IsBinaryForecast Q α)
+    (Pn : (n : ℕ) → Information (Fin n → Bool) (I → Fin n → Bool))
+    (Qn : (n : ℕ) → Information (Fin n → Bool) (I → Fin n → Bool))
+    (hPn : ∀ n, IsMarketPower P n (Pn n)) (hQn : ∀ n, IsMarketPower Q n (Qn n))
+    (σ : (n : ℕ) → (Fin n → Bool) → (I → Fin n → Bool) → Law (I → Fin n → Brier.Grid))
+    (hσ : ∀ n θ s, σ n θ s (fun j k ↦ if s j k then .high else .low) = 1) :
+    (∀ n, 0 < n → ∀ i (s : Fin n → Bool) (a : I → Fin n → Brier.Grid),
+      a i ≠ (fun k ↦ if s k then .high else .low) →
+      ∑ θ, (∏ k, if θ k = s k then α else 1 - α) * (G n).utility i θ a <
+        ∑ θ, (∏ k, if θ k = s k then α else 1 - α) *
+          (G n).utility i θ (Function.update a i (fun k ↦ if s k then .high else .low))) ∧
+    (∀ n, 0 < n → (G n).Obedient (fun i s ↦ s i) (Pn n) (σ n)) ∧
+    ∀ ε > 0, ∃ N, ∀ n ≥ N, ∀ τ, Comparison.sameOutcome (Pn n) (Qn n) (σ n) τ →
+      ∃ (i : I) (d : (Fin n → Bool) → (Fin n → Brier.Grid) → Fin n → Brier.Grid),
+        limitValue P Q - ε ≤
+          (G n).deviate (fun j t ↦ t j) (Qn n) τ i d - (G n).follow (Qn n) τ i := by
+  classical
+  have h0 : 0 ≤ α := by linarith
+  have h1 : α ≤ 1 := hα1.le
+  have hGe : ∀ n, G n = Sec5.brierGame I h0 h1 n := eq_brierGame h0 h1 hval hG
+  have hσe : ∀ n, σ n = Sec5.brierTruth (I := I) n := by
+    intro n
+    funext θ s
+    exact eq_point _ _ (hσ n θ s)
+  have hPe : ∀ n, Pn n = power P n := fun n ↦ eq_power (hPn n)
+  have hQe : ∀ n, Qn n = power Q n := fun n ↦ eq_power (hQn n)
+  have hPb := binaryForecast_of hP hα hα1
+  have hQb := binaryForecast_of hQ hα hα1
+  refine ⟨?_, ?_, ?_⟩
+  · intro n hn i s a ha
+    have hu : ∀ θ (b : I → Fin n → Brier.Grid), (G n).utility i θ b = Brier.payment α (b i) θ :=
+      fun θ b ↦ by rw [hG, formula_eq α hval]
+    simp only [hu, Function.update_self]
+    have hm := Brier.truthful_strict_margin hα hα1 (n := n) hn s (a i) ha
+    have hk : 0 < Brier.kappa α / (n : ℝ) ^ 3 := by
+      have := Brier.kappa_pos hα
+      positivity
+    have e : ∀ q : Fin n → Brier.Grid, Brier.expectedPayment α s q =
+        ∑ θ, (∏ k, if θ k = s k then α else 1 - α) * Brier.payment α q θ := fun q ↦ rfl
+    rw [e, e] at hm
+    exact lt_of_lt_of_le (by linarith) hm
+  · intro n hn
+    rw [hGe, hσe, hPe]
+    exact Sec5.brier_obedient (Sec5.binaryForecast_isBinary hPb) hα hα1 hn
+  · intro ε hε
+    by_cases hH : (Sec5.minimalBad P Q).Nonempty
+    · have ht := Sec5.tendsto_brierMinRegret_of_binaryForecast hPb hQb hH
+      rw [← limitValue_eq] at ht
+      obtain ⟨N, hN⟩ := (ht.eventually (eventually_gt_nhds (by linarith : limitValue P Q - ε <
+        limitValue P Q))).exists_forall_of_atTop
+      refine ⟨N, fun n hnN τ hτ ↦ ?_⟩
+      have hb := (hN n hnN).le
+      rw [hGe n]
+      rw [hPe n, hQe n, hσe n] at hτ
+      rw [hQe n]
+      have hout : Regret.outcome (power Q n) τ =
+          Regret.outcome (power P n) (Sec5.brierTruth (I := I) n) :=
+        funext fun ω ↦ funext fun a ↦ hτ ω a
+      obtain ⟨τ', -, hτ'eq, hτ'min⟩ := Regret.fixedMinimum_attained
+        (Sec5.brierGame I h0 h1 n) (fun i t ↦ t i) (power Q n)
+        (Regret.outcome (power P n) (Sec5.brierTruth (I := I) n)) ⟨τ, hout⟩
+      have hle := hτ'min τ hout
+      have hmax : limitValue P Q - ε ≤
+          Regret.maximum (Sec5.brierGame I h0 h1 n) (fun i t ↦ t i) (power Q n) τ := by
+        refine le_trans hb (le_trans (le_of_eq ?_) hle)
+        rw [hτ'eq]
+        rfl
+      by_contra hcon
+      push Not at hcon
+      have hlt : Regret.maximum (Sec5.brierGame I h0 h1 n) (fun i t ↦ t i) (power Q n) τ <
+          limitValue P Q - ε := by
+        unfold Regret.maximum
+        rw [Finset.sup'_lt_iff]
+        intro i _
+        rw [Finset.sup'_lt_iff]
+        intro d _
+        exact hcon i d
+      linarith
+    · have hc : PrivateForecast.Compatible P Q univ := by
+        by_contra hc
+        exact hH (minimalBad_nonempty P Q univ hc)
+      have hL : limitValue P Q = 0 := by
+        rw [limitValue_eq]
+        unfold PrivateForecast.limitValue
+        rw [coverValue_eq_one_of_univ hc]
+        ring
+      refine ⟨0, fun n _ τ _ ↦ ⟨Classical.arbitrary I, fun _ a ↦ a, ?_⟩⟩
+      rw [hL]
+      have : (G n).deviate (fun j t ↦ t j) (Qn n) τ (Classical.arbitrary I) (fun _ a ↦ a) =
+          (G n).follow (Qn n) τ (Classical.arbitrary I) := by
+        simp [Game.deviate, Game.follow, Function.update_eq_self]
+      linarith
+
 end PrivateForecast.Palomar

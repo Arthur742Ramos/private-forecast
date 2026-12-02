@@ -18,9 +18,7 @@ open QIS
 
 namespace Brier
 
-instance : Fintype Grid := ⟨{.low, .mid, .high}, by intro x; cases x <;> simp⟩
 
-instance : Nonempty Grid := ⟨.mid⟩
 
 theorem posterior_injective {n : ℕ} : Function.Injective (posterior (n := n)) := by
   intro r r' h

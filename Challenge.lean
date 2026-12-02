@@ -161,6 +161,33 @@ end Comparison
 end QIS
 
 /-!
+## The report grid of the Brier contract
+
+Copied verbatim from the library (`PrivateForecast/Contracts.lean`).
+-/
+
+namespace PrivateForecast
+namespace Brier
+
+/-- The report grid `{1 - α, 1/2, α}`. -/
+inductive Grid
+  | low
+  | mid
+  | high
+  deriving DecidableEq
+
+instance : Fintype Grid :=
+  Fintype.ofList [.low, .mid, .high] fun
+    | .low => List.mem_cons_self
+    | .mid => List.mem_cons_of_mem _ List.mem_cons_self
+    | .high => List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self)
+
+instance : Nonempty Grid := ⟨.mid⟩
+
+end Brier
+end PrivateForecast
+
+/-!
 ## Part 2: objects of the paper
 
 Players observe their own coordinate of a signal profile `(i : I) → S i`. The source
@@ -367,6 +394,59 @@ theorem auditSharpness {m k : ℕ} (hm : 1 ≤ m) (hk1 : 1 ≤ k) (hk : k ≤ m)
         (∀ n, IsMarketPower P n (Pn n)) → (∀ n, IsMarketPower Q n (Qn n)) →
         (∀ n, cost (Pn n) (Qn n) ≤ 1 - k / m) ∧
         Tendsto (fun n ↦ cost (Pn n) (Qn n)) atTop (𝓝 (1 - k / m : ℝ)) := by
+  sorry
+
+/-- **Proposition 5.2, existence.** For `α ∈ [0, 1]` the universal Brier contract is a family of
+finite games with payoffs in `[0, 1]`. In the `n`-market game each player reports a vector
+`q ∈ {1 - α, 1/2, α}ⁿ` and is paid
+`U_n(q, θ) = (1/n)(1 - ℓ(q, θ)) + (1 - 1/n) 1{ℓ(q, θ) ≤ α(1 - α) - ζ_n}`, where
+`ℓ(q, θ) = (1/n) ∑ₖ (qᵏ - θᵏ)²` is the average Brier loss and
+`ζ_n = √(log(n²/κ)/(2n))` with `κ = (2α - 1)²/4`. A player's payment depends only on its own
+report and the realized states. -/
+theorem brierContract_exists {I : Type} (α : ℝ) (h0 : 0 ≤ α) (h1 : α ≤ 1)
+    (val : Brier.Grid → ℝ) (hval : val .low = 1 - α ∧ val .mid = 1 / 2 ∧ val .high = α) :
+    ∃ G : (n : ℕ) → Game I (Fin n → Bool) (fun _ ↦ Fin n → Brier.Grid),
+      ∀ n i θ a, (G n).utility i θ a =
+        (1 / n) * (1 - (1 / n) * ∑ k, (val (a i k) - if θ k then 1 else 0) ^ 2) +
+          (1 - 1 / n) * (if (1 / n) * ∑ k, (val (a i k) - if θ k then 1 else 0) ^ 2 ≤
+            α * (1 - α) - Real.sqrt (Real.log ((n : ℝ) ^ 2 / ((2 * α - 1) ^ 2 / 4)) / (2 * n))
+            then 1 else 0) := by
+  sorry
+
+/-- **Proposition 5.2 (a universal Brier contract).** Let `P` and `Q` be binary forecasting
+structures with accuracy `α ∈ (1/2, 1)` and let `G` be the universal Brier contract.
+(i) Truthful reporting is strictly optimal: in every market block, a player who observed the
+forecast vector `s` strictly prefers reporting its posterior vector (`α` where `sᵏ` is true,
+`1 - α` where it is false) to any other report. In particular the truthful rule `σ` is obedient
+under the `n`-market source law. (ii) Exact reproduction of the truthful outcome under the
+`n`-market target law eventually forces a deviation gain of at least `L - ε` for some player,
+where `L` is the independent-market limit. -/
+theorem brierContract {I : Type} [Fintype I] [DecidableEq I] [Nonempty I]
+    (α : ℝ) (hα : 1 / 2 < α) (hα1 : α < 1)
+    (val : Brier.Grid → ℝ) (hval : val .low = 1 - α ∧ val .mid = 1 / 2 ∧ val .high = α)
+    (G : (n : ℕ) → Game I (Fin n → Bool) (fun _ ↦ Fin n → Brier.Grid))
+    (hG : ∀ n i θ a, (G n).utility i θ a =
+      (1 / n) * (1 - (1 / n) * ∑ k, (val (a i k) - if θ k then 1 else 0) ^ 2) +
+        (1 - 1 / n) * (if (1 / n) * ∑ k, (val (a i k) - if θ k then 1 else 0) ^ 2 ≤
+          α * (1 - α) - Real.sqrt (Real.log ((n : ℝ) ^ 2 / ((2 * α - 1) ^ 2 / 4)) / (2 * n))
+          then 1 else 0))
+    (P Q : Information Bool (I → Bool)) (hP : IsBinaryForecast P α)
+    (hQ : IsBinaryForecast Q α)
+    (Pn : (n : ℕ) → Information (Fin n → Bool) (I → Fin n → Bool))
+    (Qn : (n : ℕ) → Information (Fin n → Bool) (I → Fin n → Bool))
+    (hPn : ∀ n, IsMarketPower P n (Pn n)) (hQn : ∀ n, IsMarketPower Q n (Qn n))
+    (σ : (n : ℕ) → (Fin n → Bool) → (I → Fin n → Bool) → Law (I → Fin n → Brier.Grid))
+    (hσ : ∀ n θ s, σ n θ s (fun j k ↦ if s j k then .high else .low) = 1) :
+    (∀ n, 0 < n → ∀ i (s : Fin n → Bool) (a : I → Fin n → Brier.Grid),
+      a i ≠ (fun k ↦ if s k then .high else .low) →
+      ∑ θ, (∏ k, if θ k = s k then α else 1 - α) * (G n).utility i θ a <
+        ∑ θ, (∏ k, if θ k = s k then α else 1 - α) *
+          (G n).utility i θ (Function.update a i (fun k ↦ if s k then .high else .low))) ∧
+    (∀ n, 0 < n → (G n).Obedient (fun i s ↦ s i) (Pn n) (σ n)) ∧
+    ∀ ε > 0, ∃ N, ∀ n ≥ N, ∀ τ, Comparison.sameOutcome (Pn n) (Qn n) (σ n) τ →
+      ∃ (i : I) (d : (Fin n → Bool) → (Fin n → Brier.Grid) → Fin n → Brier.Grid),
+        limitValue P Q - ε ≤
+          (G n).deviate (fun j t ↦ t j) (Qn n) τ i d - (G n).follow (Qn n) τ i := by
   sorry
 
 end PrivateForecast.Palomar

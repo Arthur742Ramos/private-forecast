@@ -38,6 +38,14 @@ inductive Grid
   | high
   deriving DecidableEq
 
+instance : Fintype Grid :=
+  Fintype.ofList [.low, .mid, .high] fun
+    | .low => List.mem_cons_self
+    | .mid => List.mem_cons_of_mem _ List.mem_cons_self
+    | .high => List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self)
+
+instance : Nonempty Grid := ⟨.mid⟩
+
 /-- Numerical value of a grid point. -/
 def Grid.val (α : ℝ) : Grid → ℝ
   | .low => 1 - α
