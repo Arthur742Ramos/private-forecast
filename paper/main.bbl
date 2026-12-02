@@ -1,0 +1,411 @@
+\begin{thebibliography}{78}
+\newcommand{\enquote}[1]{``#1''}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+
+\bibitem[\protect\citeauthoryear{Abramsky and Brandenburger}{Abramsky and
+  Brandenburger}{2011}]{abramsky2011sheaf}
+\textsc{Abramsky, S. and A.~Brandenburger} (2011): \enquote{The sheaf-theoretic
+  structure of non-locality and contextuality,} \emph{New Journal of Physics},
+  13, 113036.
+
+\bibitem[\protect\citeauthoryear{Acemoglu, Makhdoumi, Malekian, and
+  Ozdaglar}{Acemoglu et~al.}{2022}]{acemoglu2022too}
+\textsc{Acemoglu, D., A.~Makhdoumi, A.~Malekian, and A.~Ozdaglar} (2022):
+  \enquote{Too much data: Prices and inefficiencies in data markets,}
+  \emph{American Economic Journal: Microeconomics}, 14, 218--256.
+
+\bibitem[\protect\citeauthoryear{Ahlswede}{Ahlswede}{1978}]{ahlswede1978elimination}
+\textsc{Ahlswede, R.} (1978): \enquote{Elimination of correlation in random
+  codes for arbitrarily varying channels,} \emph{Zeitschrift f{\"u}r
+  Wahrscheinlichkeitstheorie und Verwandte Gebiete}, 44, 159--175.
+
+\bibitem[\protect\citeauthoryear{Aumann}{Aumann}{1974}]{aumann1974subjectivity}
+\textsc{Aumann, R.~J.} (1974): \enquote{Subjectivity and correlation in
+  randomized strategies,} \emph{Journal of Mathematical Economics}, 1, 67--96.
+
+\bibitem[\protect\citeauthoryear{Aumann}{Aumann}{1987}]{aumann1987correlated}
+---\hspace{-.1pt}---\hspace{-.1pt}--- (1987): \enquote{Correlated equilibrium
+  as an expression of {B}ayesian rationality,} \emph{Econometrica}, 55, 1--18.
+
+\bibitem[\protect\citeauthoryear{Azrieli}{Azrieli}{2014}]{azrieli2014comment}
+\textsc{Azrieli, Y.} (2014): \enquote{Comment on ``{T}he law of large demand
+  for information'',} \emph{Econometrica}, 82, 415--423.
+
+\bibitem[\protect\citeauthoryear{Bergemann and Bonatti}{Bergemann and
+  Bonatti}{2019}]{bergemann2019markets}
+\textsc{Bergemann, D. and A.~Bonatti} (2019): \enquote{Markets for information:
+  An introduction,} \emph{Annual Review of Economics}, 11, 85--107.
+
+\bibitem[\protect\citeauthoryear{Bergemann, Bonatti, and Gan}{Bergemann
+  et~al.}{2022{\natexlab{a}}}]{bergemann2022economics}
+\textsc{Bergemann, D., A.~Bonatti, and T.~Gan} (2022{\natexlab{a}}):
+  \enquote{The economics of social data,} \emph{RAND Journal of Economics}, 53,
+  263--296.
+
+\bibitem[\protect\citeauthoryear{Bergemann, Brooks, and Morris}{Bergemann
+  et~al.}{2022{\natexlab{b}}}]{bergemann2022counterfactuals}
+\textsc{Bergemann, D., B.~Brooks, and S.~Morris} (2022{\natexlab{b}}):
+  \enquote{Counterfactuals with latent information,} \emph{American Economic
+  Review}, 112, 343--368.
+
+\bibitem[\protect\citeauthoryear{Bergemann and Morris}{Bergemann and
+  Morris}{2013}]{bergemann2013robust}
+\textsc{Bergemann, D. and S.~Morris} (2013): \enquote{Robust predictions in
+  games with incomplete information,} \emph{Econometrica}, 81, 1251--1308.
+
+\bibitem[\protect\citeauthoryear{Bergemann and Morris}{Bergemann and
+  Morris}{2016}]{bergemann2016bce}
+---\hspace{-.1pt}---\hspace{-.1pt}--- (2016): \enquote{{B}ayes correlated
+  equilibrium and the comparison of information structures in games,}
+  \emph{Theoretical Economics}, 11, 487--522.
+
+\bibitem[\protect\citeauthoryear{Bergemann and Morris}{Bergemann and
+  Morris}{2019}]{bergemann2019information}
+---\hspace{-.1pt}---\hspace{-.1pt}--- (2019): \enquote{Information design: A
+  unified perspective,} \emph{Journal of Economic Literature}, 57, 44--95.
+
+\bibitem[\protect\citeauthoryear{Bergemann, Morris, and Veiel}{Bergemann
+  et~al.}{2024}]{bergemann2024strategic}
+\textsc{Bergemann, D., S.~Morris, and R.~Veiel} (2024): \enquote{A strategic
+  topology on information structures,} arXiv preprint, arXiv:2411.09149v1
+  [econ.TH].
+
+\bibitem[\protect\citeauthoryear{Blackwell}{Blackwell}{1951}]{blackwell1951comparison}
+\textsc{Blackwell, D.} (1951): \enquote{Comparison of experiments,} in
+  \emph{Proceedings of the Second Berkeley Symposium on Mathematical Statistics
+  and Probability}, ed. by J.~Neyman, University of California Press, 93--102.
+
+\bibitem[\protect\citeauthoryear{Blackwell}{Blackwell}{1953}]{blackwell1953equivalent}
+---\hspace{-.1pt}---\hspace{-.1pt}--- (1953): \enquote{Equivalent comparisons
+  of experiments,} \emph{Annals of Mathematical Statistics}, 24, 265--272.
+
+\bibitem[\protect\citeauthoryear{Blackwell, Breiman, and Thomasian}{Blackwell
+  et~al.}{1959}]{blackwell1959capacity}
+\textsc{Blackwell, D., L.~Breiman, and A.~J. Thomasian} (1959): \enquote{The
+  capacity of a class of channels,} \emph{Annals of Mathematical Statistics},
+  30, 1229--1241.
+
+\bibitem[\protect\citeauthoryear{B{\"o}rgers, Hernando-Veciana, and
+  Kr{\"a}hmer}{B{\"o}rgers et~al.}{2013}]{borgers2013signals}
+\textsc{B{\"o}rgers, T., A.~Hernando-Veciana, and D.~Kr{\"a}hmer} (2013):
+  \enquote{When are signals complements or substitutes?} \emph{Journal of
+  Economic Theory}, 148, 165--195.
+
+\bibitem[\protect\citeauthoryear{Brier}{Brier}{1950}]{brier1950verification}
+\textsc{Brier, G.~W.} (1950): \enquote{Verification of forecasts expressed in
+  terms of probability,} \emph{Monthly Weather Review}, 78, 1--3.
+
+\bibitem[\protect\citeauthoryear{Brooks, Frankel, and Kamenica}{Brooks
+  et~al.}{2022}]{brooks2022information}
+\textsc{Brooks, B., A.~Frankel, and E.~Kamenica} (2022): \enquote{Information
+  hierarchies,} \emph{Econometrica}, 90, 2187--2214.
+
+\bibitem[\protect\citeauthoryear{Brooks, Frankel, and Kamenica}{Brooks
+  et~al.}{2024}]{brooks2024comparisons}
+---\hspace{-.1pt}---\hspace{-.1pt}--- (2024): \enquote{Comparisons of signals,}
+  \emph{American Economic Review}, 114, 2981--3006.
+
+\bibitem[\protect\citeauthoryear{Carter and Wegman}{Carter and
+  Wegman}{1979}]{carter1979universal}
+\textsc{Carter, J.~L. and M.~N. Wegman} (1979): \enquote{Universal classes of
+  hash functions,} \emph{Journal of Computer and System Sciences}, 18,
+  143--154.
+
+\bibitem[\protect\citeauthoryear{Cover and Thomas}{Cover and
+  Thomas}{2006}]{cover2006elements}
+\textsc{Cover, T.~M. and J.~A. Thomas} (2006): \emph{Elements of Information
+  Theory}, Wiley, second ed.
+
+\bibitem[\protect\citeauthoryear{Cr{\'e}mer and McLean}{Cr{\'e}mer and
+  McLean}{1988}]{cremer1988full}
+\textsc{Cr{\'e}mer, J. and R.~P. McLean} (1988): \enquote{Full extraction of
+  the surplus in {B}ayesian and dominant strategy auctions,}
+  \emph{Econometrica}, 56, 1247--1257.
+
+\bibitem[\protect\citeauthoryear{Csisz{\'a}r and K{\"o}rner}{Csisz{\'a}r and
+  K{\"o}rner}{2011}]{csiszar2011information}
+\textsc{Csisz{\'a}r, I. and J.~K{\"o}rner} (2011): \emph{Information Theory:
+  Coding Theorems for Discrete Memoryless Systems}, Cambridge University Press,
+  second ed.
+
+\bibitem[\protect\citeauthoryear{Csisz{\'a}r and Narayan}{Csisz{\'a}r and
+  Narayan}{1988}]{csiszar1988capacity}
+\textsc{Csisz{\'a}r, I. and P.~Narayan} (1988): \enquote{The capacity of the
+  arbitrarily varying channel revisited: Positivity, constraints,} \emph{IEEE
+  Transactions on Information Theory}, 34, 181--193.
+
+\bibitem[\protect\citeauthoryear{De, Mossel, and Neeman}{De
+  et~al.}{2018}]{de2018noninteractive}
+\textsc{De, A., E.~Mossel, and J.~Neeman} (2018): \enquote{Non interactive
+  simulation of correlated distributions is decidable,} in \emph{Proceedings of
+  the Twenty-Ninth Annual {ACM}-{SIAM} Symposium on Discrete Algorithms}, SIAM,
+  2728--2746.
+
+\bibitem[\protect\citeauthoryear{de~Moura and Ullrich}{de~Moura and
+  Ullrich}{2021}]{demoura2021lean}
+\textsc{de~Moura, L. and S.~Ullrich} (2021): \enquote{The {L}ean 4 theorem
+  prover and programming language,} in \emph{Automated Deduction -- {CADE} 28},
+  ed. by A.~Platzer and G.~Sutcliffe, Springer, vol. 12699 of \emph{Lecture
+  Notes in Computer Science}, 625--635.
+
+\bibitem[\protect\citeauthoryear{Forges}{Forges}{1993}]{forges1993five}
+\textsc{Forges, F.} (1993): \enquote{Five legitimate definitions of correlated
+  equilibrium in games with incomplete information,} \emph{Theory and
+  Decision}, 35, 277--310.
+
+\bibitem[\protect\citeauthoryear{Forges}{Forges}{2006}]{forges2006correlated}
+---\hspace{-.1pt}---\hspace{-.1pt}--- (2006): \enquote{Correlated equilibrium
+  in games with incomplete information revisited,} \emph{Theory and Decision},
+  61, 329--344.
+
+\bibitem[\protect\citeauthoryear{Frankel and Kamenica}{Frankel and
+  Kamenica}{2019}]{frankel2019quantifying}
+\textsc{Frankel, A. and E.~Kamenica} (2019): \enquote{Quantifying information
+  and uncertainty,} \emph{American Economic Review}, 109, 3650--3680.
+
+\bibitem[\protect\citeauthoryear{Freitas~Ramos}{Freitas~Ramos}{2026}]{freitasramos2026lean}
+\textsc{Freitas~Ramos, A.} (2026): \enquote{Quantitative individual sufficiency
+  and {B}ayes correlated equilibrium,} {L}ean~4 formalization,
+  \url{https://github.com/Arthur742Ramos/quantitative-individual-sufficiency-lean},
+  commit \texttt{cd4a67a}.
+
+\bibitem[\protect\citeauthoryear{Fritz and Chaves}{Fritz and
+  Chaves}{2013}]{fritz2013entropic}
+\textsc{Fritz, T. and R.~Chaves} (2013): \enquote{Entropic inequalities and
+  marginal problems,} \emph{IEEE Transactions on Information Theory}, 59,
+  803--817.
+
+\bibitem[\protect\citeauthoryear{G{\'a}cs and K{\"o}rner}{G{\'a}cs and
+  K{\"o}rner}{1973}]{gacs1973common}
+\textsc{G{\'a}cs, P. and J.~K{\"o}rner} (1973): \enquote{Common information is
+  far less than mutual information,} \emph{Problems of Control and Information
+  Theory}, 2, 149--162.
+
+\bibitem[\protect\citeauthoryear{Ghazi, Kamath, and Sudan}{Ghazi
+  et~al.}{2016}]{ghazi2016decidability}
+\textsc{Ghazi, B., P.~Kamath, and M.~Sudan} (2016): \enquote{Decidability of
+  non-interactive simulation of joint distributions,} in \emph{2016 {IEEE} 57th
+  Annual Symposium on Foundations of Computer Science ({FOCS})}, IEEE,
+  545--554.
+
+\bibitem[\protect\citeauthoryear{Gilbert, MacWilliams, and Sloane}{Gilbert
+  et~al.}{1974}]{gilbert1974codes}
+\textsc{Gilbert, E.~N., F.~J. MacWilliams, and N.~J.~A. Sloane} (1974):
+  \enquote{Codes which detect deception,} \emph{Bell System Technical Journal},
+  53, 405--424.
+
+\bibitem[\protect\citeauthoryear{Gneiting and Raftery}{Gneiting and
+  Raftery}{2007}]{gneiting2007strictly}
+\textsc{Gneiting, T. and A.~E. Raftery} (2007): \enquote{Strictly proper
+  scoring rules, prediction, and estimation,} \emph{Journal of the American
+  Statistical Association}, 102, 359--378.
+
+\bibitem[\protect\citeauthoryear{Gossner}{Gossner}{2000}]{gossner2000comparison}
+\textsc{Gossner, O.} (2000): \enquote{Comparison of information structures,}
+  \emph{Games and Economic Behavior}, 30, 44--63.
+
+\bibitem[\protect\citeauthoryear{Hoeffding}{Hoeffding}{1963}]{hoeffding1963probability}
+\textsc{Hoeffding, W.} (1963): \enquote{Probability inequalities for sums of
+  bounded random variables,} \emph{Journal of the American Statistical
+  Association}, 58, 13--30.
+
+\bibitem[\protect\citeauthoryear{Jackson and Sonnenschein}{Jackson and
+  Sonnenschein}{2007}]{jackson2007overcoming}
+\textsc{Jackson, M.~O. and H.~F. Sonnenschein} (2007): \enquote{Overcoming
+  incentive constraints by linking decisions,} \emph{Econometrica}, 75,
+  241--257.
+
+\bibitem[\protect\citeauthoryear{Jose and Kulkarni}{Jose and
+  Kulkarni}{2020}]{jose2020shannon}
+\textsc{Jose, S.~T. and A.~A. Kulkarni} (2020): \enquote{{S}hannon meets von
+  {N}eumann: A minimax theorem for channel coding in the presence of a jammer,}
+  \emph{IEEE Transactions on Information Theory}, 66, 2842--2859.
+
+\bibitem[\protect\citeauthoryear{Kajii and Morris}{Kajii and
+  Morris}{1997}]{kajii1997robustness}
+\textsc{Kajii, A. and S.~Morris} (1997): \enquote{The robustness of equilibria
+  to incomplete information,} \emph{Econometrica}, 65, 1283--1309.
+
+\bibitem[\protect\citeauthoryear{Kamath and Anantharam}{Kamath and
+  Anantharam}{2016}]{kamath2016noninteractive}
+\textsc{Kamath, S. and V.~Anantharam} (2016): \enquote{On non-interactive
+  simulation of joint distributions,} \emph{IEEE Transactions on Information
+  Theory}, 62, 3419--3435.
+
+\bibitem[\protect\citeauthoryear{Kamenica and Gentzkow}{Kamenica and
+  Gentzkow}{2011}]{kamenica2011bayesian}
+\textsc{Kamenica, E. and M.~Gentzkow} (2011): \enquote{{B}ayesian persuasion,}
+  \emph{American Economic Review}, 101, 2590--2615.
+
+\bibitem[\protect\citeauthoryear{Kunjwal, Heunen, and Fritz}{Kunjwal
+  et~al.}{2014}]{kunjwal2014quantum}
+\textsc{Kunjwal, R., C.~Heunen, and T.~Fritz} (2014): \enquote{Quantum
+  realization of arbitrary joint measurability structures,} \emph{Physical
+  Review A}, 89, 052126.
+
+\bibitem[\protect\citeauthoryear{Lazear and Rosen}{Lazear and
+  Rosen}{1981}]{lazear1981rank}
+\textsc{Lazear, E.~P. and S.~Rosen} (1981): \enquote{Rank-order tournaments as
+  optimum labor contracts,} \emph{Journal of Political Economy}, 89, 841--864.
+
+\bibitem[\protect\citeauthoryear{Le~Cam}{Le~Cam}{1964}]{lecam1964sufficiency}
+\textsc{Le~Cam, L.} (1964): \enquote{Sufficiency and approximate sufficiency,}
+  \emph{Annals of Mathematical Statistics}, 35, 1419--1455.
+
+\bibitem[\protect\citeauthoryear{Le~Cam}{Le~Cam}{1986}]{lecam1986asymptotic}
+---\hspace{-.1pt}---\hspace{-.1pt}--- (1986): \emph{Asymptotic Methods in
+  Statistical Decision Theory}, Springer Series in Statistics, Springer.
+
+\bibitem[\protect\citeauthoryear{Lehrer, Rosenberg, and Shmaya}{Lehrer
+  et~al.}{2010}]{lehrer2010signaling}
+\textsc{Lehrer, E., D.~Rosenberg, and E.~Shmaya} (2010): \enquote{Signaling and
+  mediation in games with common interests,} \emph{Games and Economic
+  Behavior}, 68, 670--682.
+
+\bibitem[\protect\citeauthoryear{Lehrer, Rosenberg, and Shmaya}{Lehrer
+  et~al.}{2013}]{lehrer2013garbling}
+---\hspace{-.1pt}---\hspace{-.1pt}--- (2013): \enquote{Garbling of signals and
+  outcome equivalence,} \emph{Games and Economic Behavior}, 81, 179--191.
+
+\bibitem[\protect\citeauthoryear{Lindvall}{Lindvall}{1992}]{lindvall1992lectures}
+\textsc{Lindvall, T.} (1992): \emph{Lectures on the Coupling Method}, Wiley
+  Series in Probability and Mathematical Statistics, Wiley.
+
+\bibitem[\protect\citeauthoryear{Lov{\'a}sz}{Lov{\'a}sz}{1975}]{lovasz1975ratio}
+\textsc{Lov{\'a}sz, L.} (1975): \enquote{On the ratio of optimal integral and
+  fractional covers,} \emph{Discrete Mathematics}, 13, 383--390.
+
+\bibitem[\protect\citeauthoryear{Magnolfi and Roncoroni}{Magnolfi and
+  Roncoroni}{2023}]{magnolfi2023estimation}
+\textsc{Magnolfi, L. and C.~Roncoroni} (2023): \enquote{Estimation of discrete
+  games with weak assumptions on information,} \emph{Review of Economic
+  Studies}, 90, 2006--2041.
+
+\bibitem[\protect\citeauthoryear{Mathevet, Perego, and Taneva}{Mathevet
+  et~al.}{2020}]{mathevet2020information}
+\textsc{Mathevet, L., J.~Perego, and I.~Taneva} (2020): \enquote{On information
+  design in games,} \emph{Journal of Political Economy}, 128, 1370--1404.
+
+\bibitem[\protect\citeauthoryear{McAfee and Reny}{McAfee and
+  Reny}{1992}]{mcafee1992correlated}
+\textsc{McAfee, R.~P. and P.~J. Reny} (1992): \enquote{Correlated information
+  and mechanism design,} \emph{Econometrica}, 60, 395--421.
+
+\bibitem[\protect\citeauthoryear{Moscarini and Smith}{Moscarini and
+  Smith}{2002}]{moscarini2002law}
+\textsc{Moscarini, G. and L.~Smith} (2002): \enquote{The law of large demand
+  for information,} \emph{Econometrica}, 70, 2351--2366.
+
+\bibitem[\protect\citeauthoryear{Mu, Pomatto, Strack, and Tamuz}{Mu
+  et~al.}{2021}]{mu2021blackwell}
+\textsc{Mu, X., L.~Pomatto, P.~Strack, and O.~Tamuz} (2021): \enquote{From
+  {B}lackwell dominance in large samples to {R}{\'e}nyi divergences and back
+  again,} \emph{Econometrica}, 89, 475--506.
+
+\bibitem[\protect\citeauthoryear{Myerson}{Myerson}{1982}]{myerson1982optimal}
+\textsc{Myerson, R.~B.} (1982): \enquote{Optimal coordination mechanisms in
+  generalized principal--agent problems,} \emph{Journal of Mathematical
+  Economics}, 10, 67--81.
+
+\bibitem[\protect\citeauthoryear{O'Donnell}{O'Donnell}{2014}]{odonnell2014analysis}
+\textsc{O'Donnell, R.} (2014): \emph{Analysis of {B}oolean Functions},
+  Cambridge University Press.
+
+\bibitem[\protect\citeauthoryear{P{\k{e}}ski}{P{\k{e}}ski}{2008}]{peski2008comparison}
+\textsc{P{\k{e}}ski, M.} (2008): \enquote{Comparison of information structures
+  in zero-sum games,} \emph{Games and Economic Behavior}, 62, 732--735.
+
+\bibitem[\protect\citeauthoryear{Popescu and Rohrlich}{Popescu and
+  Rohrlich}{1994}]{popescu1994quantum}
+\textsc{Popescu, S. and D.~Rohrlich} (1994): \enquote{Quantum nonlocality as an
+  axiom,} \emph{Foundations of Physics}, 24, 379--385.
+
+\bibitem[\protect\citeauthoryear{Raginsky}{Raginsky}{2011}]{raginsky2011shannon}
+\textsc{Raginsky, M.} (2011): \enquote{{S}hannon meets {B}lackwell and {L}e
+  {C}am: Channels, codes, and statistical experiments,} in \emph{2011 {IEEE}
+  International Symposium on Information Theory Proceedings}, IEEE, 1220--1224.
+
+\bibitem[\protect\citeauthoryear{Raith}{Raith}{1996}]{raith1996general}
+\textsc{Raith, M.} (1996): \enquote{A general model of information sharing in
+  oligopoly,} \emph{Journal of Economic Theory}, 71, 260--288.
+
+\bibitem[\protect\citeauthoryear{Savage}{Savage}{1971}]{savage1971elicitation}
+\textsc{Savage, L.~J.} (1971): \enquote{Elicitation of personal probabilities
+  and expectations,} \emph{Journal of the American Statistical Association},
+  66, 783--801.
+
+\bibitem[\protect\citeauthoryear{Scheinerman and Ullman}{Scheinerman and
+  Ullman}{1997}]{scheinerman1997fractional}
+\textsc{Scheinerman, E.~R. and D.~H. Ullman} (1997): \emph{Fractional Graph
+  Theory: A Rational Approach to the Theory of Graphs}, Wiley-Interscience
+  Series in Discrete Mathematics and Optimization, Wiley.
+
+\bibitem[\protect\citeauthoryear{Simmons}{Simmons}{1985}]{simmons1985authentication}
+\textsc{Simmons, G.~J.} (1985): \enquote{Authentication theory/coding theory,}
+  in \emph{Advances in Cryptology -- {CRYPTO} '84}, ed. by G.~R. Blakley and
+  D.~Chaum, Springer, vol. 196 of \emph{Lecture Notes in Computer Science},
+  411--431.
+
+\bibitem[\protect\citeauthoryear{Sion}{Sion}{1958}]{sion1958general}
+\textsc{Sion, M.} (1958): \enquote{On general minimax theorems,} \emph{Pacific
+  Journal of Mathematics}, 8, 171--176.
+
+\bibitem[\protect\citeauthoryear{Strassen}{Strassen}{1965}]{strassen1965existence}
+\textsc{Strassen, V.} (1965): \enquote{The existence of probability measures
+  with given marginals,} \emph{Annals of Mathematical Statistics}, 36,
+  423--439.
+
+\bibitem[\protect\citeauthoryear{Taneva}{Taneva}{2019}]{taneva2019information}
+\textsc{Taneva, I.} (2019): \enquote{Information design,} \emph{American
+  Economic Journal: Microeconomics}, 11, 151--185.
+
+\bibitem[\protect\citeauthoryear{{The mathlib Community}}{{The mathlib
+  Community}}{2020}]{mathlib2020}
+\textsc{{The mathlib Community}} (2020): \enquote{The {L}ean mathematical
+  library,} in \emph{Proceedings of the 9th {ACM} {SIGPLAN} International
+  Conference on Certified Programs and Proofs ({CPP} 2020)}, ACM, 367--381.
+
+\bibitem[\protect\citeauthoryear{Torgersen}{Torgersen}{1991}]{torgersen1991comparison}
+\textsc{Torgersen, E.} (1991): \emph{Comparison of Statistical Experiments},
+  vol.~36 of \emph{Encyclopedia of Mathematics and its Applications}, Cambridge
+  University Press.
+
+\bibitem[\protect\citeauthoryear{Torgersen}{Torgersen}{1970}]{torgersen1970comparison}
+\textsc{Torgersen, E.~N.} (1970): \enquote{Comparison of experiments when the
+  parameter space is finite,} \emph{Zeitschrift f{\"u}r
+  Wahrscheinlichkeitstheorie und Verwandte Gebiete}, 16, 219--249.
+
+\bibitem[\protect\citeauthoryear{Tsybakov}{Tsybakov}{2009}]{tsybakov2009introduction}
+\textsc{Tsybakov, A.~B.} (2009): \emph{Introduction to Nonparametric
+  Estimation}, Springer Series in Statistics, Springer.
+
+\bibitem[\protect\citeauthoryear{Vives}{Vives}{1984}]{vives1984duopoly}
+\textsc{Vives, X.} (1984): \enquote{Duopoly information equilibrium: {C}ournot
+  and {B}ertrand,} \emph{Journal of Economic Theory}, 34, 71--94.
+
+\bibitem[\protect\citeauthoryear{Vives}{Vives}{2008}]{vives2008information}
+---\hspace{-.1pt}---\hspace{-.1pt}--- (2008): \emph{Information and Learning in
+  Markets: The Impact of Market Microstructure}, Princeton University Press.
+
+\bibitem[\protect\citeauthoryear{Vorob'ev}{Vorob'ev}{1962}]{vorobev1962consistent}
+\textsc{Vorob'ev, N.~N.} (1962): \enquote{Consistent families of measures and
+  their extensions,} \emph{Theory of Probability and Its Applications}, 7,
+  147--163.
+
+\bibitem[\protect\citeauthoryear{Wegman and Carter}{Wegman and
+  Carter}{1981}]{wegman1981new}
+\textsc{Wegman, M.~N. and J.~L. Carter} (1981): \enquote{New hash functions and
+  their use in authentication and set equality,} \emph{Journal of Computer and
+  System Sciences}, 22, 265--279.
+
+\bibitem[\protect\citeauthoryear{Witsenhausen}{Witsenhausen}{1975}]{witsenhausen1975sequences}
+\textsc{Witsenhausen, H.~S.} (1975): \enquote{On sequences of pairs of
+  dependent random variables,} \emph{SIAM Journal on Applied Mathematics}, 28,
+  100--113.
+
+\bibitem[\protect\citeauthoryear{Wyner}{Wyner}{1975}]{wyner1975common}
+\textsc{Wyner, A.~D.} (1975): \enquote{The common information of two dependent
+  random variables,} \emph{IEEE Transactions on Information Theory}, 21,
+  163--179.
+
+\end{thebibliography}

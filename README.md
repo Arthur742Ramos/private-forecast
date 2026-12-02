@@ -17,8 +17,8 @@ lake build
 - The finite certificates of Appendix B are checked by `decide +kernel` on rational arithmetic,
   which adds no axioms.
 
-`paper/REVISIONS.md` lists the changes to the paper text that the formalization suggests:
-missing hypotheses, sharper constants, and the two-sided form of Theorem 7.1.
+`paper/` holds the LaTeX source of the paper (build with `latexmk -pdf main.tex`) and a
+compiled `main.pdf`. `paper/REVISIONS.md` records the text changes made after the formalization.
 
 ## Paper results and Lean declarations
 

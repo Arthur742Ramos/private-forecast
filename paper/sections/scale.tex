@@ -1,0 +1,71 @@
+% ===========================================================================
+\section{How many markets? Scale and the role of linked payoffs}\label{sec:scale}
+
+\Cref{thm:limit} concerns a fixed pair of structures. This section asks how many markets are needed for small perturbations to matter, gives an exact transition formula near perfect forecasts, and shows that the amplification requires games that link markets.
+
+\subsection{Small perturbations}
+
+\begin{corollary}[Sample-size scale]\label{cor:scale}
+Fix $\alpha\in(\frac12,1)$ and a downward-closed family $\cD$ that contains every singleton and has $\cH\neq\emptyset$, and let $\nu_\varepsilon$ be as in \cref{thm:realization}. Let $\varepsilon_n\in\big(0,(1-\alpha)^m/\max\{1,|\cH|\}\big)$ for every $n$, and $R_n=R(\mu^{\otimes n},\nu_{\varepsilon_n}^{\otimes n})$. If $n\varepsilon_n^2\to0$ then $R_n\to0$. If $n\varepsilon_n^2\to\infty$ then $R_n\to L(\cD)$, and the contracts of \cref{prop:pair-contract}, calibrated to $\varepsilon_n$, attain the limit.
+\end{corollary}
+
+\begin{proof}
+For $E\in\cH$, \eqref{eq:projection} shows that the laws of $(\theta,s_E)$ and $(\theta,t_E)$ differ by a single Walsh term. Summing its absolute value gives $\TV(\mu_{\theta,s_E},\nu_{\theta,t_E})=2^{m-1}\varepsilon$. Hence $\Delta=2^{m-1}\varepsilon_n$, and $\epsilon_\star$ in \cref{prop:pair-contract} is proportional to $\varepsilon_n$, so the lower bound of \cref{prop:pair-contract} tends to $L$ when $n\varepsilon_n^2\to\infty$. The upper bound $R_n\le L$ is \cref{thm:limit}.
+
+If $n\varepsilon_n^2\to0$, couple the two blocks maximally conditional on the common state vector and use identity kernels. Each simulation error is then at most the probability that the blocks differ, which is $\TV(\mu^{\otimes n},\nu_{\varepsilon_n}^{\otimes n})$. Since $\mu$ has full support, $D(\nu_\varepsilon\|\mu)\le\chi^2(\nu_\varepsilon\|\mu)=O(\varepsilon^2)$. Pinsker's inequality and additivity of relative entropy \citep[see, e.g.,][]{cover2006elements,tsybakov2009introduction} give $\TV(\mu^{\otimes n},\nu_\varepsilon^{\otimes n})\le\sqrt{nD(\nu_\varepsilon\|\mu)/2}=O(\sqrt n\,\varepsilon)$, which tends to zero.
+\end{proof}
+
+\begin{remark}[The intermediate regime]\label{rem:intermediate}
+If $n\varepsilon_n^2\to\kappa'\in(0,\infty)$, the same argument gives $\limsup_nR_n\le\min\{L,C\sqrt{\kappa'}\}$ for a constant $C$ that depends only on $\cD$ and $\alpha$. Whether $R_n$ converges in this regime, and to which function of $\kappa'$, is open.
+\end{remark}
+
+\subsection{An exact transition near perfect forecasts}
+
+In the two-firm example, let the accuracy depend on $n$ and approach one.
+
+\begin{proposition}[Near-perfect forecasts]\label{prop:near-perfect}
+In \cref{ex:two-firm} with accuracy $\alpha_n=1-q_n$, suppose that $nq_n\to\lambda\in[0,\infty)$ (so $q_n\to0$). Then
+\[
+R_n\ \longrightarrow\ \tfrac12\big(1-e^{-2\lambda}\big).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $d_n=2\alpha_nq_n$ be the probability that the two original forecasts disagree in a given market, and let $H$ be the random set of markets in which they disagree. For a given coupling, let $U_i$ be the set of markets in which the common forecast differs from firm $i$'s original forecast.
+
+\emph{Upper bound.} Let the common forecast vector equal firm 1's or firm 2's original vector, each with probability one half, and use identity kernels. Firm $i$'s simulation error is at most the probability that the common vector differs from its own original vector, which is $\frac12\Pr\{H\neq\emptyset\}=\frac12\big(1-(1-d_n)^n\big)$.
+
+\emph{Lower bound.} Fix a coupling and kernels, and let $M\ge1$. Under any private simulation for firm $i$, condition on its original vector and on the simulated common vector. The markets in $H$ are then i.i.d.\ with probability $d_n$, because under the uniform prior and symmetric errors the event that the other firm's forecast differs from firm $i$'s is independent of firm $i$'s forecast. Hence the event $\{|U_i|\le M,\ H\cap U_i\neq\emptyset\}$ has simulated probability at most $Md_n$. Under the actual coupling, every market in $H$ belongs to $U_1\cup U_2$, so $H\neq\emptyset$ implies that $H$ meets some $U_i$. Moreover $\E|U_i|\le2nq_n$ by the triangle inequality through the state vector, so $\Pr\{|U_i|>M\}\le2nq_n/M$. For some $i$, the event therefore has actual probability at least $\frac12(1-(1-d_n)^n)-2nq_n/M$. Since the event depends only on the state, the original forecasts and the common forecast,
+\[
+0\ \le\ \tfrac12\big(1-(1-d_n)^n\big)-R_n\ \le\ \frac{2nq_n}M+Md_n.
+\]
+With $M=\lceil\sqrt n\,\rceil$ the right side tends to zero, and $(1-d_n)^n\to e^{-2\lambda}$.
+\end{proof}
+
+The formula makes the transition between the two endpoints of the trichotomy explicit. The cost is half the probability that the two firms' original forecasts disagree in at least one market. The proposition concerns a sequence of pairs of structures, whereas \cref{cor:two-player} concerns a fixed pair.
+
+\subsection{When markets are not linked}
+
+The games that witness the limit link markets: their payoffs depend on aggregate accuracy. The next two results show that this is essential.
+
+\begin{proposition}[Additive games]\label{prop:additive}
+Let $G$ be a one-market game, $\sigma\in\BCE(G,\mu)$, and let $r$ be the minimal regret of a reproduction of $\omega_\sigma$ under $\nu$. For $n\ge1$, in the $n$-market game $G^{(n)}$ each player chooses an action in every market and receives the average of its one-market payoffs. Then $\sigma^{\otimes n}\in\BCE(G^{(n)},\mu^{\otimes n})$, and the minimal regret of a reproduction of its outcome under $\nu^{\otimes n}$ is exactly $r$.
+\end{proposition}
+
+\begin{proof}
+Obedience of $\sigma^{\otimes n}$ follows from the argument for the upper bound below, applied with $\nu=\mu$ and the identity coupling. The product of an optimal one-market reproduction reproduces the product outcome. Given a player's full observation, the data of the other markets are independent of the payoff-relevant variables of any given market. So a block deviation acts in each market as a randomized one-market deviation, whose gain is at most $r$, and averaging gives regret at most $r$.
+
+Conversely, let $\tau$ be any reproduction of $\omega_\sigma^{\otimes n}$ under $\nu^{\otimes n}$. Its projection on market $k$ is the law of a one-market reproduction $\tau^k$ of $\omega_\sigma$ (disintegrating arbitrarily at null cells), and the uniform mixture $\bar\tau$ of $\tau^1,\dots,\tau^n$ is again a reproduction. Applying a one-market deviation $\delta_i$ in every market earns, in the block, exactly the gain of $\delta_i$ against $\bar\tau$. Optimizing over players and deviations shows that the regret of $\tau$ is at least that of $\bar\tau$, which is at least $r$.
+\end{proof}
+
+\begin{proposition}[Lipschitz block games]\label{prop:lipschitz}
+Let $G_n$ be an $n$-market game in which each player chooses an action in every market, and let $\sigma=\sigma_1^{\otimes n}\in\BCE(G_n,\mu^{\otimes n})$ be a product rule. Suppose that for some $C\ge0$, changing the state and the other players' actions in one market, with player $i$'s actions held fixed, changes $u_i$ by at most $C/n$. Then $\omega_\sigma$ has an exact reproduction under $\nu^{\otimes n}$ with regret at most $2CR_1$, for every $n$, even against deviations that use the whole block.
+\end{proposition}
+
+\begin{proof}
+Let $(\gamma,g)$ attain $\eta(\mu,\nu)=R_1$ and let $\tau_1(a\mid\theta,t)=\sum_s\gamma(s\mid\theta,t)\,\sigma_1(a\mid\theta,s)$. The product $\tau=\tau_1^{\otimes n}$ reproduces $\omega_\sigma$. Fix a player $i$ and write $x=(\theta,s_{-i},a_{-i})$. In one market, let $P$ be the actual law of $(x,s_i,a_i,t_i)$ under $\gamma$ and $\sigma_1$. Let $Q$ be the simulated law, under which $t_i\sim g_i(\cdot\mid s_i)$ independently of $(x,a_i)$ given $s_i$. Let $P'$ be the law with the same $(s_i,a_i,t_i)$-marginal as $P$ whose conditional law of $x$ given $(s_i,a_i,t_i)$ is the source conditional law given $(s_i,a_i)$. Since $\sigma_1$ acts in the same way under $P$ and $Q$, $\TV(P,Q)\le R_1$. Under $Q$, $x$ is independent of $t_i$ given $(s_i,a_i)$, so $P'$ and $Q$ differ only in the $(s_i,a_i,t_i)$-marginal and $\TV(P',Q)\le\TV(P,Q)\le R_1$. Thus $\TV(P,P')\le2R_1$.
+
+Construct the actual block $(x^k,s_i^k,a_i^k,t_i^k)_{k\le n}\sim P^{\otimes n}$ together with replacement variables $x'^k$. Conditionally on the observed triples, each $x'^k$ has law $P'(\cdot\mid s_i^k,a_i^k,t_i^k)$, is maximally coupled with $x^k$, and is independent across markets. The expected number of markets with $x'^k\neq x^k$ is at most $2nR_1$. For any block deviation of player $i$, which is a function of $(t_i^{1:n},a_i^{1:n})$, the Lipschitz condition bounds the difference between its payoff evaluated at $x^{1:n}$ and at $x'^{1:n}$ by $C/n$ times this number, hence by $2CR_1$ in expectation. In the replacement world, $(s_i^{1:n},a_i^{1:n},x'^{1:n})$ has the source law, and $t_i^{1:n}$ is conditionally independent of $x'^{1:n}$ given $(s_i^{1:n},a_i^{1:n})$. The deviation is therefore a randomized deviation in the source and gains nothing, by obedience. Following yields the same expected payoff as under $\tau$, because reproduction is exact. Every deviation therefore gains at most $2CR_1$ under $\tau$.
+\end{proof}
+
+Averages of per-market payoffs satisfy the condition with $C=1$. \Cref{prop:additive,prop:lipschitz} locate the amplification of \cref{thm:limit} in games whose payoffs respond to aggregate patterns across markets, such as bonuses, thresholds and tournaments. When each market contributes a small share of payoffs and is evaluated on its own, replication costs do not accumulate. When payoffs depend on aggregate performance, they can grow up to $L$.

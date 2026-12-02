@@ -1,0 +1,34 @@
+% ===========================================================================
+\section{Computations}\label{app:computations}
+
+\paragraph{The linear program.} For finite structures, $\eta$ is the value of the linear program that minimizes $z$ over couplings $\gamma\in\Cpl(\mu,\nu)$, private kernels $(g_i)$ and $z\in\R$, subject to
+\[
+\sum_{\theta,s,t_i}\Big(\gamma_i(\theta,s,t_i)-\mu(\theta,s)\,g_i(t_i\mid s_i)\Big)^+\le z\qquad\text{for every }i\in I.
+\]
+The program becomes linear after one auxiliary variable is introduced for each positive part, because $\TV(p,q)=\sum_x(p(x)-q(x))^+$ for probability vectors $p$ and $q$.
+
+\paragraph{Symmetry reduction.} The program is convex and invariant under every relabelling that preserves both structures. In the examples these relabellings are: flipping the state together with all signals in a market, permuting markets, and permuting players by symmetries of the structures (swapping the two firms in \cref{ex:two-firm}, and the ten dihedral symmetries in \cref{ex:five-cycle}). Averaging an optimal solution over the symmetry group yields an invariant optimal solution, so the program can be restricted to invariant couplings and kernels. In \cref{ex:two-firm} with $n$ markets, after the state vector is fixed by the flip symmetry, invariant couplings are indexed by the numbers of markets of each of the eight types $(s_1^k,s_2^k,t^k)\in\{0,1\}^3$. Invariant kernels depend only on the Hamming distance between a firm's source vector and the target vector.
+
+\paragraph{Exact solution and certification.} The reduced programs are solved by a two-phase simplex method in exact rational arithmetic. Each optimum is certified by an exact dual solution, read off the final tableau and checked against the original constraint data for dual feasibility and for equality of the primal and dual values. The one-market values were also recomputed without any symmetry reduction. The values $R_1$, $R_2$ and $R_3$ of \cref{tab:two-firm} agree with independent rational primal and dual certificates for the unreduced program, which can be replayed with the Python standard library.
+
+\begin{table}[h]
+\centering
+\caption{Exact replication costs}\label{tab:values}
+\begin{tabular}{@{}l c l c@{}}
+\toprule
+Comparison & $n$ & Value & Decimal\\
+\midrule
+Private $\to$ common forecasts, $\alpha=3/4$ (\cref{ex:two-firm}) & 1 & $3/28$ & $0.10714$\\
+ & 2 & $39/206$ & $0.18932$\\
+ & 3 & $501541/2126080$ & $0.23590$\\
+ & 4 & $83457711693/310947966464$ & $0.26840$\\
+Common $\to$ private forecasts, $\alpha=3/4$ & 1 & $1/16$ & $0.06250$\\
+Five-cycle, $\alpha=3/4$, $\varepsilon=1/16$ (\cref{ex:five-cycle}) & 1 & $9/4720$ & $0.00191$\\
+\quad one-market distance $\TV(\mu,\nu)$ & 1 & $189/16384$ & $0.01154$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In \cref{ex:two-firm} with one market, the optimal private kernel replaces each firm's original forecast by its opposite with probability $3/14$. This can be verified by hand: after the symmetry reduction, the program has two free coupling parameters and one kernel parameter.
+
+\paragraph{Reproducibility.} The script \texttt{code/replication\_cost\_lp.py} accompanying this paper uses only the Python standard library and reproduces every value in \cref{tab:values}. The values for $n\le3$ take a few seconds and the value for $n=4$ about two minutes on a laptop. The values $R_1$, $R_2$ and $R_3$ of \cref{ex:two-firm}, the reverse value $1/16$, and the five-cycle values $R_1$ and $\TV(\mu,\nu)$ are also verified inside Lean from exact primal and dual certificates (\cref{app:formal}).

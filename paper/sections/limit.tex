@@ -1,0 +1,123 @@
+% ===========================================================================
+\section{The independent-market limit}\label{sec:limit}
+
+\subsection{Compatible groups}
+
+\begin{definition}[Compatibility family]\label{def:compat}
+A group $J\subseteq I$ is \emph{compatible} if there exist a single coupling $\gamma\in\Cpl(\mu,\nu)$ and private kernels $(g_i)_{i\in J}$ with $e_i(\gamma,g_i)=0$ for every $i\in J$. The \emph{compatibility family} $\cC=\cC(\mu,\nu)$ is the set of compatible groups. Let
+\[
+\beta(\mu,\nu)=\max_{\lambda\in\Delta(\cC)}\ \min_{i\in I}\ \lambda\{J\in\cC:i\in J\},\qquad L(\mu,\nu)=1-\beta(\mu,\nu).
+\]
+\end{definition}
+
+The family $\cC$ contains the empty group and is closed under taking subsets. A singleton $\{i\}$ is compatible exactly when player $i$'s target experiment is a garbling of its source experiment, that is, when the law of $(\theta,t_i)$ under $\nu$ can be generated from the law of $(\theta,s_i)$ under $\mu$ by a private kernel. (Given such a kernel, draw $(\theta,s)\sim\mu$ and $t_i\sim g_i(\cdot\mid s_i)$, and then $t_{-i}$ from its conditional law under $\nu$ given $(\theta,t_i)$.) In particular, every singleton is compatible when each player's own state-signal experiment is the same under $\mu$ and $\nu$.
+
+The number $L$ is the smallest achievable value of $\max_i\lambda\{J\not\ni i\}$: the largest probability with which some player is left out of a randomly chosen compatible group. The maximum defining $\beta$ is attained, since $\Delta(\cC)$ is compact. When every singleton is compatible, $1/\beta$ is the fractional covering number of $I$ by $\cC$ \citep{lovasz1975ratio,scheinerman1997fractional}. Membership of a group in $\cC$ is the feasibility of a finite linear program in $(\gamma,(g_i)_{i\in J})$, and, given $\cC$, $\beta$ is the value of a finite linear program with $0$--$1$ coefficients. In particular, $L$ is rational even when $\mu$ and $\nu$ are not.
+
+\subsection{The limit theorem}
+
+\begin{theorem}[Independent-market limit]\label{thm:limit}
+For every pair of finite structures $(\mu,\nu)$ with a common state marginal there are constants $c,C>0$ such that, for all $n\ge1$,
+\[
+L-Ce^{-cn}\ \le\ R_n\ \le\ L\big(1-K^{-n}\big),\qquad K=\max_{i\in I}|T_i|.
+\]
+In particular $R_n\to L$, and $R_n<L$ for every $n$ whenever $L>0$.
+\end{theorem}
+
+\begin{corollary}[Two players]\label{cor:two-player}
+Let $|I|=2$. Then $\lim_nR_n=0$ if the two players are compatible together, $\lim_nR_n=\tfrac12$ if each is compatible alone but not both together, and $\lim_nR_n=1$ if some player is not compatible alone.
+\end{corollary}
+
+\begin{proof}[Proof of \cref{cor:two-player}]
+In the three cases $\cC$ is the power set, $\{\emptyset,\{1\},\{2\}\}$, or a family in which some player belongs to no group, so $\beta$ equals $1$, $\tfrac12$ or $0$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:limit}: upper bound]
+By \cref{thm:identity} it suffices to bound $\eta_n$. For each $J\in\cC$ fix a coupling $\gamma^J$ and kernels $(g_i^J)_{i\in J}$ that witness compatibility, and let $\lambda\in\Delta(\cC)$ attain $\beta$. Build a coupling of $\mu^{\otimes n}$ and $\nu^{\otimes n}$ by drawing $J\sim\lambda$ once for the whole block, independently of everything else, and then drawing the $n$ markets independently from $\gamma^J$. Its marginals are the required products. Give player $i$ the private kernel that draws $J\sim\lambda$ independently and applies $(g_i^J)^{\otimes n}$ if $i\in J$, and otherwise outputs a uniformly distributed vector in $T_i^n$. The actual and simulated laws of $(\theta^{1:n},s^{1:n},t_i^{1:n})$ are then mixtures, with the same weights $\lambda_J$, of the corresponding laws for fixed $J$. For $i\in J$ the two components coincide. For $i\notin J$ the components have the same marginal on $(\theta^{1:n},s^{1:n})$. Conditionally on these variables, any law on $T_i^n$ puts mass at least $|T_i|^{-n}$ in common with the uniform law, so the two components are at distance at most $1-K^{-n}$. By joint convexity of total variation, $e_i\le\lambda\{J\not\ni i\}(1-K^{-n})\le L(1-K^{-n})$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:limit}: lower bound]
+If $\cC$ is the power set then $L=0$ and there is nothing to prove. Otherwise let $\cE$ be the family of minimal groups that are not compatible. Fix a player $i$ and write $x=(\theta,s_{-i})$, $r=s_i$ and $z=t_i$. Let $p_i(x\mid r)$ be the conditional law of $x$ given $s_i=r$ under $\mu$, defined arbitrarily when $\mu(s_i=r)=0$. For a law $q$ on $\Theta\times S\times T$ define
+\[
+\mathcal{A}(q)=\max\Big\{\big\|q_{\theta,s}-\mu\big\|_\infty,\ \big\|q_{\theta,t}-\nu\big\|_\infty\Big\},\qquad
+\mathcal{B}_i(q)=\max_{x,r,z}\big|q_i(x,r,z)-p_i(x\mid r)\,q_i(r,z)\big|,
+\]
+where $q_{\theta,s}$, $q_{\theta,t}$ and $q_i$ are the marginals of $q$ on $(\theta,s)$, $(\theta,t)$ and $(\theta,s,t_i)$, and $q_i(r,z)$ is its marginal on $(s_i,t_i)$. If $\mathcal{A}(q)=0$ then $q\in\Cpl(\mu,\nu)$, and $\mathcal{B}_i(q)=0$ then says exactly that $q_i=\mu\otimes g_i$ with $g_i(z\mid r)=q_i(r,z)/\mu(s_i=r)$ for $\mu(s_i=r)>0$. Hence, for every $E\in\cE$,
+\[
+d_E=\min_{q\in\Delta(\Theta\times S\times T)}\ \max\Big\{\mathcal{A}(q),\ \max_{i\in E}\mathcal{B}_i(q)\Big\}>0,
+\]
+because the minimum is attained and a zero value would make $E$ compatible. Let $\xi=\frac12\min_{E\in\cE}d_E$.
+
+Fix $n$, a coupling $\Gamma$ of $\mu^{\otimes n}$ and $\nu^{\otimes n}$, and block kernels $G_i:S_i^n\to\Delta(T_i^n)$. Let $\hat q$ be the empirical law of the $n$ market-level triples $(\theta^k,s^k,t^k)$. Under $\Gamma$ the components $(\theta^k,s^k)$ are i.i.d.\ with law $\mu$, and the components $(\theta^k,t^k)$ are i.i.d.\ with law $\nu$. Hoeffding's inequality \citep{hoeffding1963probability} and a union bound over cells give
+\[
+\Pr_\Gamma\{\mathcal{A}(\hat q)>\xi\}\le2(d_\mu+d_\nu)e^{-2n\xi^2},\qquad d_\mu=|\Theta\times S|,\ d_\nu=|\Theta\times T|.
+\]
+Next consider the simulated law $\mu^{\otimes n}\otimes G_i$ of $(\theta^{1:n},s^{1:n},t_i^{1:n})$. Whatever $G_i$ is, $t_i^{1:n}$ is generated from $s_i^{1:n}$ alone, so conditionally on $(s_i^{1:n},t_i^{1:n})=(r^{1:n},z^{1:n})$ the hidden components $x^1,\dots,x^n$ are independent with laws $p_i(\cdot\mid r^k)$. For a fixed cell $(x,r,z)$, the residual $\hat q_i(x,r,z)-p_i(x\mid r)\hat q_i(r,z)$ is $1/n$ times a sum of at most $n$ conditionally independent centred terms, each with range of length one. Hoeffding's inequality and a union bound over the $d_i=d_\mu|T_i|$ cells give
+\[
+\Pr_{\mu^{\otimes n}\otimes G_i}\{\mathcal{B}_i(\hat q)>\xi\}\le2d_ie^{-2n\xi^2}.
+\]
+The event $\{\mathcal{B}_i(\hat q)>\xi\}$ depends only on $(\theta^{1:n},s^{1:n},t_i^{1:n})$, so its probability under $\Gamma$ exceeds its simulated probability by at most $e_i(\Gamma,G_i)$.
+
+Define a random group $\hat J$: if $\mathcal{A}(\hat q)\le\xi$, let $\hat J=\{i: \mathcal{B}_i(\hat q)\le\xi\}$, and otherwise let $\hat J=\emptyset$. Then $\hat J\in\cC$ always. Indeed, if $\mathcal{A}(\hat q)\le\xi$ and $\hat J$ contained some $E\in\cE$, then $\max\{\mathcal{A}(\hat q),\max_{i\in E}\mathcal{B}_i(\hat q)\}\le\xi<d_E$, contradicting the definition of $d_E$; and every group that contains no member of $\cE$ is compatible. The law of $\hat J$ under $\Gamma$ is therefore an element of $\Delta(\cC)$, and by the definition of $\beta$ some player $i$ satisfies $\Pr_\Gamma\{i\in\hat J\}\le\beta$. On the other hand,
+\[
+\Pr_\Gamma\{i\in\hat J\}\ \ge\ 1-\Pr_\Gamma\{\mathcal{A}(\hat q)>\xi\}-\Pr_\Gamma\{\mathcal{B}_i(\hat q)>\xi\}\ \ge\ 1-e_i(\Gamma,G_i)-2(d_\mu+d_\nu+d_i)e^{-2n\xi^2}.
+\]
+Combining the two displays, $\max_ie_i(\Gamma,G_i)\ge L-2(d_\mu+d_\nu+\max_id_i)e^{-2n\xi^2}$. Since $\Gamma$ and $(G_i)$ were arbitrary, $\eta_n\ge L-Ce^{-cn}$ with $c=2\xi^2$ and $C=2(d_\mu+d_\nu+\max_id_i)$.
+\end{proof}
+
+\begin{remark}\label{rem:limit}
+(a) The proof does not identify the optimal exponent, and the constant $c=2\xi^2$ it delivers is typically small; see \cref{tab:two-firm}.
+(b) The same argument describes all players' errors jointly. Call a vector $v\in[0,1]^I$ \emph{achievable} with $n$ markets if some coupling and kernels give $e_i\le v_i$ for every $i$. Up to exponentially small terms in each coordinate, the achievable vectors are the coordinatewise upward closure of the convex hull of the vectors $(\ind\{i\notin J\})_{i\in I}$, $J\in\cC$. Precisely, for every $n$ and every $\lambda\in\Delta(\cC)$ the vector $(\lambda\{J\not\ni i\}(1-K^{-n}))_{i\in I}$ is achievable, by the construction in the upper bound; conversely, there are $c,C>0$ such that for every $n\ge1$ and every achievable $v$ the vector $v+Ce^{-cn}\mathbf 1$ lies in that upward closure, by the random-group argument with weights on the players and a minimax step. The scalar statement of \cref{thm:limit} concerns the largest coordinate, which is what the regret measures.
+(c) Only the family $\cC$ matters in the limit; the magnitude of the one-market discrepancy does not. \Cref{sec:realization} exploits this to obtain large limits from small perturbations.
+\end{remark}
+
+\subsection{The leading example}\label{sec:example}
+
+\begin{example}[Private versus common forecasts]\label{ex:two-firm}
+There are two firms and a fair binary demand state. In the source structure each firm receives a forecast that is correct with probability $3/4$, and the two forecast errors are independent given the state. In the target structure both firms observe one common forecast that is correct with probability $3/4$. Each singleton is compatible: set the common forecast equal to that firm's original forecast and draw the other firm's original forecast from its conditional law. The pair is not compatible. The binary channel with accuracy $3/4$ is invertible, so a private kernel that reproduces it must be the identity (\cref{lem:rigidity} below). Compatibility of both firms would therefore force both original forecasts to equal the common one, but the original forecasts differ with probability $2\cdot\frac34\cdot\frac14=\frac38$. Hence $\cC=\{\emptyset,\{1\},\{2\}\}$, $\beta=\frac12$, and $R_n\to\frac12$ by \cref{cor:two-player}.
+\end{example}
+
+\Cref{tab:two-firm} reports the exact values of $R_n$ for $n\le4$, computed as described in \cref{app:computations}. The upper bound in the table comes from the coupling that makes the common forecast vector equal to one firm's entire vector of original forecasts, with the firm chosen by a fair coin (see the proof of \cref{prop:near-perfect}). It improves on the bound $\frac12(1-2^{-n})$ of \cref{thm:limit}. The values approach the limit slowly. Over $n\le4$ the product $\sqrt n\,(\frac12-R_n)$ increases from $0.39$ to $0.46$, so the gap behaves roughly like $n^{-1/2}$ and the exponential regime guaranteed by \cref{thm:limit} is not visible at these sizes. In the reverse direction, replacing a common forecast by independent private forecasts of the same accuracy, the one-market cost is $1/16$, and the limit is again $\frac12$ by the same compatibility argument.
+
+\begin{table}[t]
+\centering
+\caption{Replication cost in the two-firm example (\cref{ex:two-firm})}\label{tab:two-firm}
+\begin{tabular}{@{}r l c c c@{}}
+\toprule
+$n$ & $R_n$ (exact) & $R_n$ (decimal) & $\tfrac12\big(1-(5/8)^n\big)$ & $\sqrt n\,(\tfrac12-R_n)$\\
+\midrule
+1 & $3/28$ & $0.1071$ & $0.1875$ & $0.393$\\
+2 & $39/206$ & $0.1893$ & $0.3047$ & $0.439$\\
+3 & $501541/2126080$ & $0.2359$ & $0.3779$ & $0.457$\\
+4 & $83457711693/310947966464$ & $0.2684$ & $0.4237$ & $0.463$\\
+\midrule
+$\infty$ & $1/2$ & $0.5$ & $0.5$ & \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{minipage}{0.92\textwidth}\footnotesize
+\emph{Notes:} Exact optimal values of the linear program for $\eta_n=R_n$, certified by exact dual solutions (\cref{app:computations}). The fourth column is the upper bound from choosing one firm's forecasts as the common forecast vector.
+\end{minipage}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.78\textwidth, height=5.4cm,
+  xlabel={number of markets $n$}, ylabel={replication cost},
+  xmin=0.5, xmax=10.5, ymin=0, ymax=0.56,
+  xtick={1,...,10}, ytick={0,0.1,0.2,0.3,0.4,0.5},
+  legend pos=south east, legend cell align=left, legend style={font=\footnotesize},
+  grid=major, grid style={gray!20}]
+\addplot[only marks, mark=*, mark size=1.8pt] coordinates {(1,0.107143) (2,0.189320) (3,0.235899) (4,0.268398)};
+\addlegendentry{$R_n$, exact}
+\addplot[domain=1:10, samples=10, mark=o, mark size=1.5pt, dashed] {0.5*(1-(5/8)^x)};
+\addlegendentry{upper bound $\tfrac12(1-(5/8)^n)$}
+\addplot[domain=0.5:10.5, samples=2, thick, gray] {0.5};
+\addlegendentry{limit $L=\tfrac12$}
+\end{axis}
+\end{tikzpicture}
+\caption{Replication cost of replacing independent private forecasts by a common forecast (\cref{ex:two-firm}).}\label{fig:two-firm}
+\end{figure}
