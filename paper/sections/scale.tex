@@ -6,7 +6,7 @@
 \subsection{Small perturbations}
 
 \begin{corollary}[Sample-size scale]\label{cor:scale}
-Fix $\alpha\in(\frac12,1)$ and a downward-closed family $\cD$ that contains every singleton and has $\cH\neq\emptyset$, and let $\nu_\varepsilon$ be as in \cref{thm:realization}. Let $\varepsilon_n\downarrow0$ and $R_n=R(\mu^{\otimes n},\nu_{\varepsilon_n}^{\otimes n})$. If $n\varepsilon_n^2\to0$ then $R_n\to0$. If $n\varepsilon_n^2\to\infty$ then $R_n\to L(\cD)$, and the contracts of \cref{prop:pair-contract}, calibrated to $\varepsilon_n$, attain the limit.
+Fix $\alpha\in(\frac12,1)$ and a downward-closed family $\cD$ that contains every singleton and has $\cH\neq\emptyset$, and let $\nu_\varepsilon$ be as in \cref{thm:realization}. Let $\varepsilon_n\in\big(0,(1-\alpha)^m/\max\{1,|\cH|\}\big)$ for every $n$, and $R_n=R(\mu^{\otimes n},\nu_{\varepsilon_n}^{\otimes n})$. If $n\varepsilon_n^2\to0$ then $R_n\to0$. If $n\varepsilon_n^2\to\infty$ then $R_n\to L(\cD)$, and the contracts of \cref{prop:pair-contract}, calibrated to $\varepsilon_n$, attain the limit.
 \end{corollary}
 
 \begin{proof}
@@ -24,7 +24,7 @@ If $n\varepsilon_n^2\to\kappa'\in(0,\infty)$, the same argument gives $\limsup_n
 In the two-firm example, let the accuracy depend on $n$ and approach one.
 
 \begin{proposition}[Near-perfect forecasts]\label{prop:near-perfect}
-In \cref{ex:two-firm} with accuracy $\alpha_n=1-q_n$, suppose that $q_n\to0$ and $nq_n\to\lambda\in[0,\infty)$. Then
+In \cref{ex:two-firm} with accuracy $\alpha_n=1-q_n$, suppose that $nq_n\to\lambda\in[0,\infty)$ (so $q_n\to0$). Then
 \[
 R_n\ \longrightarrow\ \tfrac12\big(1-e^{-2\lambda}\big).
 \]
@@ -49,7 +49,7 @@ The formula makes the transition between the two endpoints of the trichotomy exp
 The games that witness the limit link markets: their payoffs depend on aggregate accuracy. The next two results show that this is essential.
 
 \begin{proposition}[Additive games]\label{prop:additive}
-Let $G$ be a one-market game, $\sigma\in\BCE(G,\mu)$, and let $r$ be the minimal regret of a reproduction of $\omega_\sigma$ under $\nu$. In the $n$-market game $G^{(n)}$, each player chooses an action in every market and receives the average of its one-market payoffs. Then $\sigma^{\otimes n}\in\BCE(G^{(n)},\mu^{\otimes n})$, and the minimal regret of a reproduction of its outcome under $\nu^{\otimes n}$ is exactly $r$.
+Let $G$ be a one-market game, $\sigma\in\BCE(G,\mu)$, and let $r$ be the minimal regret of a reproduction of $\omega_\sigma$ under $\nu$. For $n\ge1$, in the $n$-market game $G^{(n)}$ each player chooses an action in every market and receives the average of its one-market payoffs. Then $\sigma^{\otimes n}\in\BCE(G^{(n)},\mu^{\otimes n})$, and the minimal regret of a reproduction of its outcome under $\nu^{\otimes n}$ is exactly $r$.
 \end{proposition}
 
 \begin{proof}

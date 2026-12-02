@@ -20,8 +20,7 @@ This runs pdflatex and bibtex (Econometrica style, `ecta.bst`) and needs a stand
 ## Before circulating
 
 - Add the author line: `\author{}` in `main.tex` is empty, as in the draft.
-- Set `\PaperLeanLocation` in `main.tex` to the location of the paper-specific Lean package (Appendix C).
-- Appendix C repeats the draft's description of what that package checks. It has not been checked against the package.
+- Appendix C describes the Lean package in the parent directory of this folder (`\PaperLeanLocation` points to its repository). `REVISIONS.md` lists the changes made to the text after the formalization.
 
 ## Replication
 

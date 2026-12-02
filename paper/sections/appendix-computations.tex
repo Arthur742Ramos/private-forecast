@@ -31,4 +31,4 @@ Five-cycle, $\alpha=3/4$, $\varepsilon=1/16$ (\cref{ex:five-cycle}) & 1 & $9/472
 
 In \cref{ex:two-firm} with one market, the optimal private kernel replaces each firm's original forecast by its opposite with probability $3/14$. This can be verified by hand: after the symmetry reduction, the program has two free coupling parameters and one kernel parameter.
 
-\paragraph{Reproducibility.} The script \texttt{code/replication\_cost\_lp.py} accompanying this paper uses only the Python standard library and reproduces every value in \cref{tab:values}. The values for $n\le3$ take a few seconds and the value for $n=4$ about two minutes on a laptop.
+\paragraph{Reproducibility.} The script \texttt{code/replication\_cost\_lp.py} accompanying this paper uses only the Python standard library and reproduces every value in \cref{tab:values}. The values for $n\le3$ take a few seconds and the value for $n=4$ about two minutes on a laptop. The values $R_1$, $R_2$ and $R_3$ of \cref{ex:two-firm}, the reverse value $1/16$, and the five-cycle values $R_1$ and $\TV(\mu,\nu)$ are also verified inside Lean from exact primal and dual certificates (\cref{app:formal}).
