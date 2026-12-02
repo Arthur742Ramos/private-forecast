@@ -1,0 +1,100 @@
+% ===========================================================================
+\section{Proof of \texorpdfstring{\cref{thm:identity}}{the identity R = eta}}\label{app:identity}
+
+This appendix proves $R=\eta$. The argument follows the formal development of \citet{freitasramos2026lean}, where it is verified in Lean (\cref{app:formal}).
+
+\subsection{Upper bound}
+
+Let $(\gamma,(g_i))$ attain $\eta(\mu,\nu)$. Fix a game $G$ and $\sigma\in\BCE(G,\mu)$, and let
+\[
+\tau(a\mid\theta,t)=\sum_s\gamma(s\mid\theta,t)\,\sigma(a\mid\theta,s),
+\]
+with the conditional law $\gamma(\cdot\mid\theta,t)$ chosen arbitrarily when $\nu(\theta,t)=0$. Then $\omega_\tau=\omega_\sigma$, because the $(\theta,s)$-marginal of $\gamma$ is $\mu$. Fix a player $i$ and a deviation $\delta_i:T_i\times A_i\to A_i$. Let $P$ be the law of $(\theta,s,t_i,a)$ when $(\theta,s,t)\sim\gamma$ and $a\sim\sigma(\cdot\mid\theta,s)$. Let $Q$ be the law of the same variables when $(\theta,s)\sim\mu$, $t_i\sim g_i(\cdot\mid s_i)$ and $a\sim\sigma(\cdot\mid\theta,s)$. Both laws apply the same kernel $\sigma$ to $\gamma_i$ and to $\mu\otimes g_i$, so $\TV(P,Q)\le e_i(\gamma,g_i)\le\eta$. The deviation payoff $\phi=u_i(\theta,\delta_i(t_i,a_i),a_{-i})$ takes values in $[0,1]$, so $\E_P\phi\le\E_Q\phi+\eta$. Under $Q$, $t_i$ is drawn from $g_i(\cdot\mid s_i)$ independently of $(\theta,s_{-i},a)$ given $s_i$. Hence $\E_Q\phi$ is the payoff of the randomized deviation in the source that draws $t_i\sim g_i(\cdot\mid s_i)$ and plays $\delta_i(t_i,a_i)$, and by obedience $\E_Q\phi\le\E_{\mu,\sigma}u_i(\theta,a)$. Since $\omega_\tau=\omega_\sigma$, following yields the same expected payoff under $\tau$ as under $\sigma$. So every deviation gains at most $\eta$, $\Reg_G(\tau)\le\eta$, and $R\le\eta$.
+
+\subsection{Duality}
+
+For a player $i$ and a test $f:\Theta\times S\times T_i\to[0,1]$, let
+\[
+V_i(f)=\sum_{s_i\in S_i}\ \max_{z\in T_i}\ \sum_{\theta,s_{-i}}\mu(\theta,s)\,f(\theta,s,z),
+\]
+the largest expected value of $f$ that player $i$ can obtain by choosing $z$ on the basis of $s_i$ alone. The function $V_i$ is convex and positively homogeneous.
+
+\begin{lemma}\label{lem:dual-e}
+For every $\gamma\in\Cpl(\mu,\nu)$ and $i\in I$,
+\[
+\min_{g_i}e_i(\gamma,g_i)=\max_{f:\Theta\times S\times T_i\to[0,1]}\Big\{\E_{\gamma_i}f-V_i(f)\Big\}.
+\]
+\end{lemma}
+
+\begin{proof}
+For laws $p,q$ on a finite set, $\TV(p,q)=\max_{f\in[0,1]}(\E_pf-\E_qf)$. The map $(g_i,f)\mapsto\E_{\gamma_i}f-\E_{\mu\otimes g_i}f$ is bilinear on a product of compact convex sets, so the minimax theorem allows us to exchange $\min_{g_i}$ and $\max_f$. For a fixed $f$, $\max_{g_i}\E_{\mu\otimes g_i}f=V_i(f)$, attained by concentrating $g_i(\cdot\mid s_i)$ on a maximizing $z$.
+\end{proof}
+
+\begin{lemma}\label{lem:dual-eta}
+There exist weights $w\in\Delta(I)$ and tests $f_i:\Theta\times S\times T_i\to[0,1]$ such that
+\[
+\sum_{i\in I}w_i\Big(\E_{\gamma_i}f_i-V_i(f_i)\Big)\ \ge\ \eta(\mu,\nu)\qquad\text{for every }\gamma\in\Cpl(\mu,\nu).
+\]
+\end{lemma}
+
+\begin{proof}
+Each $e_i$ depends on the kernels only through $g_i$, so $\eta=\min_\gamma\max_i\min_{g_i}e_i(\gamma,g_i)$. Let $\mathcal{F}$ be the set of families $h=(h_i)_{i\in I}$ of functions $h_i:\Theta\times S\times T_i\to\R$ for which some $w\in\Delta(I)$ satisfies $0\le h_i\le w_i$ pointwise for every $i$. This set is compact and convex. Let $\Psi(\gamma,h)=\sum_i\big(\E_{\gamma_i}h_i-V_i(h_i)\big)$. Writing $h_i=w_if_i$ with $f_i\in[0,1]$ and using homogeneity, $\Psi(\gamma,h)=\sum_iw_i(\E_{\gamma_i}f_i-V_i(f_i))$. By \cref{lem:dual-e}, $\max_{h\in\mathcal F}\Psi(\gamma,h)=\max_i\min_{g_i}e_i(\gamma,g_i)$: a weighted average never exceeds the maximum, and the maximum is attained with all weight on a maximizing player. The function $\Psi$ is affine in $\gamma$ and concave in $h$, and both domains are compact and convex. By the minimax theorem \citep{sion1958general},
+\[
+\eta=\min_{\gamma}\max_{h\in\mathcal F}\Psi(\gamma,h)=\max_{h\in\mathcal F}\min_{\gamma}\Psi(\gamma,h).
+\]
+Take a maximizing $h$ with its weights $w$, and set $f_i=h_i/w_i$ when $w_i>0$ and $f_i=0$ otherwise.
+\end{proof}
+
+\begin{lemma}[Positive floors]\label{lem:floor}
+The tests in \cref{lem:dual-eta} can be chosen so that, for every $i$ with $w_i>0$ and every $s_i$ with $\mu(s_i)>0$,
+\[
+b_i(s_i)=\max_{z\in T_i}\ \sum_{\theta,s_{-i}}\mu(\theta,s_{-i}\mid s_i)\,f_i(\theta,s,z)>0.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $Z_i$ be the set of $s_i$ with $\mu(s_i)>0$ and $b_i(s_i)=0$. For $s_i\in Z_i$ we have $f_i(\theta,s,z)=0$ whenever $\mu(\theta,s)>0$, for every $z$. Redefine $f_i(\theta,s,z)=1$ for all $(\theta,s,z)$ with $s_i\in Z_i$. The new test still takes values in $[0,1]$. Because the $(\theta,s)$-marginal of every coupling is $\mu$, $\E_{\gamma_i}f_i$ increases by exactly $\mu(s_i\in Z_i)$ for every $\gamma$, and so does $V_i(f_i)$. Their difference is unchanged, and now $b_i=1$ on $Z_i$.
+\end{proof}
+
+\subsection{Lower bound with one player}
+
+\begin{lemma}\label{lem:single}
+If $I=\{i\}$, then $\eta(\mu,\nu)=\min_g\TV(\nu,\mu g)$, where $(\mu g)(\theta,t)=\sum_s\mu(\theta,s)g(t\mid s)$, and
+\[
+\eta(\mu,\nu)=\max_{f:\Theta\times T\to[0,1]}\Big\{\E_\nu f-\sum_s\max_{z\in T}\sum_\theta\mu(\theta,s)f(\theta,z)\Big\}.
+\]
+\end{lemma}
+
+\begin{proof}
+For any $\gamma$ and $g$, marginalizing $\gamma_i$ and $\mu\otimes g$ on $(\theta,t)$ yields $\nu$ and $\mu g$, and total variation does not increase, so $\eta\ge\min_g\TV(\nu,\mu g)$. Conversely, given $g$, draw $(\theta,s)\sim\mu$ and $t'\sim g(\cdot\mid s)$. Conditionally on $\theta$, couple $t'$ maximally with $t\sim\nu(\cdot\mid\theta)$, so that the conditional law of $t$ depends only on $(\theta,t')$. The law $\gamma$ of $(\theta,s,t)$ is a coupling of $\mu$ and $\nu$, and
+\[
+\TV(\gamma,\mu\otimes g)\le\Pr\{t\neq t'\}=\sum_\theta\pi(\theta)\TV\big(\nu(\cdot\mid\theta),(\mu g)(\cdot\mid\theta)\big)=\TV(\nu,\mu g).
+\]
+The second formula follows from the minimax argument of \cref{lem:dual-e}, applied to tests of $(\theta,t)$.
+\end{proof}
+
+With a single player, let $f$ attain the maximum in \cref{lem:single}. Consider the decision problem with actions $T$ and payoff $f(\theta,z)$, and the source rule that recommends a maximizer $z^*(s)$ of $\sum_\theta\mu(\theta\mid s)f(\theta,z)$; this rule is obedient. In any reproduction under $\nu$ the player can deviate to $z=t$. This earns $\E_\nu f$, because the law of $(\theta,t)$ is $\nu$ whatever the reproduction. Following earns $\sum_s\max_z\sum_\theta\mu(\theta,s)f(\theta,z)$. The gain is $\eta$, so $R\ge\eta$. In this case $\eta$ is a prior-weighted version of Le Cam's deficiency of $\mu$ with respect to $\nu$ \citep{lecam1964sufficiency,torgersen1991comparison}.
+
+\subsection{Lower bound with two or more players: tagged reports}
+
+Let $|I|\ge2$. Let $w$ and $(f_i)$ be as in \cref{lem:dual-eta}, with positive floors as in \cref{lem:floor}. Let $b=\min\{b_i(s_i):w_i>0,\ \mu(s_i)>0\}>0$, let $N\ge1/b$ be an integer, and write $[N]=\{1,\dots,N\}$. Fix a \emph{verifier} map $v:I\to I$ with $v(i)\neq i$ for every $i$, for instance a cyclic order. A \emph{tag table} for player $j$ is a map $K_j:S_j\to[N]$. For each $i$, let $z_i^*(s_i)$ attain the maximum in the definition of $b_i(s_i)$.
+
+\paragraph{The game.} Player $i$'s actions are tuples $a_i=(r_i,\kappa_i,z_i,\Phi_i)$ consisting of a claimed signal $r_i\in S_i$, a tag $\kappa_i\in[N]$, a decision $z_i\in T_i$, and a family $\Phi_i=(\Phi_{ij})_{j:v(j)=i}$ of tag tables for the players that $i$ verifies. Payoffs are
+\[
+u_i(\theta,a)=\ind\big\{\Phi_{v(i)i}(r_i)=\kappa_i\big\}\ f_i\big(\theta,(r_i,r_{-i}),z_i\big)\quad\text{if }w_i>0,\qquad u_i\equiv0\quad\text{if }w_i=0.
+\]
+They depend only on the state and the action profile and lie in $[0,1]$. A player is paid on its test only if its claimed signal passes the tag check performed with the table held by its verifier.
+
+\paragraph{The source rule.} Given $(\theta,s)$, the mediator draws independent, uniformly distributed tables $K_j$ for all $j\in I$, independent of $(\theta,s)$. It recommends to player $i$ the action $r_i=s_i$, $\kappa_i=K_i(s_i)$, $z_i=z_i^*(s_i)$ and $\Phi_i=(K_j)_{j:v(j)=i}$. A player thus learns the tag of its own true signal and the full tables of the players it verifies, but no other entry of its own table.
+
+\paragraph{Obedience.} Players with $w_i=0$ have constant payoffs. Fix $i$ with $w_i>0$ and a signal $s_i$ with $\mu(s_i)>0$. Conditionally on $s_i$ and on the recommendation, the other players report $r_{-i}=s_{-i}$, the state and $s_{-i}$ have their source conditional law, and the entries $K_i(r')$, $r'\neq s_i$, are uniformly distributed on $[N]$ and independent of everything player $i$ observes, because the tables held by $i$ are independent of $K_i$. Consider any alternative action $(r',\kappa',z',\Phi')$. If $r'=s_i$, the check passes only if $\kappa'=K_i(s_i)$, so the conditional expected payoff is at most $b_i(s_i)$, which is the payoff from following. If $r'\neq s_i$, the check passes with probability $1/N$, independently of $(\theta,s_{-i})$, so the conditional expected payoff is at most $1/N\le b\le b_i(s_i)$. Hence the source rule belongs to $\BCE(G,\mu)$, and following yields $\sum_{s_i}\mu(s_i)b_i(s_i)=V_i(f_i)$.
+
+\paragraph{Any reproduction leaks.} Let $\tau$ reproduce this outcome under $\nu$. Because the joint law of states and actions is reproduced exactly, the claimed profile $r$ satisfies $(\theta,r)\sim\mu$, and every tag check passes almost surely. The joint law $\gamma_\tau$ of $(\theta,r,t)$ under $\nu$ and $\tau$ is therefore a coupling in $\Cpl(\mu,\nu)$. A player $i$ with $w_i>0$ can deviate by replacing $z_i$ with its own target signal $t_i$ while keeping $(r_i,\kappa_i,\Phi_i)$. The deviation uses only $t_i$ and the recommendation. The tag check still passes, so the deviation earns $\E_{(\gamma_\tau)_i}f_i$, while following earns $V_i(f_i)$. By \cref{lem:dual-eta},
+\[
+\Reg_G(\tau)\ \ge\ \max_i\Big(\E_{(\gamma_\tau)_i}f_i-V_i(f_i)\Big)\ \ge\ \sum_iw_i\Big(\E_{(\gamma_\tau)_i}f_i-V_i(f_i)\Big)\ \ge\ \eta.
+\]
+Since $\tau$ was arbitrary, $R\ge\eta$. This completes the proof of \cref{thm:identity}.
+
+\begin{remark}[Size of the game]\label{rem:affine-tags}
+The game above uses action sets of size $|S_i|\cdot N\cdot|T_i|\cdot\prod_{j:v(j)=i}N^{|S_j|}$. Tables can be replaced by affine tags. Identify signals with elements of a finite field $\mathbb F$ with $|\mathbb F|\ge\max\{\max_j|S_j|,1/b\}$, and let the tag of $r$ be $k_1r+k_2$ for a uniformly random seed $(k_1,k_2)\in\mathbb F^2$ held by the verifier. Pairwise independence of the map $r\mapsto k_1r+k_2$ implies that a false claim passes with probability $1/|\mathbb F|$ even given the true tag \citep{carter1979universal,wegman1981new}. With a cyclic verifier map, action sets then have size $|S_i|\cdot|\mathbb F|^3\cdot|T_i|$. This variant is also formalized in the companion development.
+\end{remark}

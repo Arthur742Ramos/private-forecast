@@ -1,0 +1,60 @@
+% ===========================================================================
+\section{Forecasting contracts without payoff externalities}\label{sec:contracts}
+
+The games that attain the bound in the proof of \cref{thm:identity} let a player's payoff depend on other players' actions, through reports and authentication tags. For binary forecasting structures the limits of \cref{thm:limit} are attained by much simpler games. Each player is paid only on the basis of its own submitted forecasts and the realized states, and truthful reporting of the original forecasts is strictly optimal under the source structure. A game has \emph{no payoff externalities} if each $u_i$ depends only on the state and on $a_i$.
+
+Throughout this section, $\mu$ and $\nu$ are binary forecasting structures with the same accuracy $\alpha\in(\frac12,1)$, so every singleton is compatible and, by \cref{lem:rigidity}, $\cC$ is the family of groups whose joint experiments agree. We assume that the family $\cH$ of minimal non-compatible groups is nonempty, write $m=|I|$, and let
+\[
+\Delta=\min_{E\in\cH}\TV\big(\mu_{\theta,s_E},\ \nu_{\theta,t_E}\big)>0,
+\]
+where $\mu_{\theta,s_E}$ and $\nu_{\theta,t_E}$ are the laws of $(\theta,s_E)$ and $(\theta,t_E)$. In the block, the \emph{accuracy} $\acc(y)$ of a forecast vector $y\in\{0,1\}^n$ is the fraction of markets $k$ with $y^k=\theta^k$, and $\dH$ is the Hamming distance.
+
+\begin{proposition}[Pair-forecast contracts]\label{prop:pair-contract}
+Let $d=\Delta/(2\max_{E\in\cH}|E|)$, $\epsilon_\star=(2\alpha-1)d/4$ and $b_n=e^{-2n\epsilon_\star^2}$. In the $n$-market game $G_n$ every player either submits one forecast vector $y\in\{0,1\}^n$ and receives $b_n+b_n(1-b_n)\acc(y)$, or submits a pair $(y,y')$ and receives $1$ if $\dH(y,y')\ge dn$ and both vectors have accuracy at least $\alpha-\epsilon_\star$, and $0$ otherwise. The game has no payoff externalities and payoffs in $[0,1]$. Under $\mu^{\otimes n}$, submitting one's own forecast vector as a single forecast is strictly optimal at every signal. Every exact reproduction of this outcome under $\nu^{\otimes n}$ has regret at least
+\[
+L-2|\cH|e^{-n\Delta^2/8}-(2m+2)e^{-2n\epsilon_\star^2},
+\]
+so the minimal regret in $G_n$ converges to $L$.
+\end{proposition}
+
+\begin{proof}
+Payments lie in $[0,1]$ because $b+b(1-b)\le1$ for $b\in[0,1]$. Fix a player and condition on its signal vector $s_i^{1:n}$ under $\mu^{\otimes n}$. The states $\theta^k$ are conditionally independent, and by the uniform prior and symmetry $\Pr(\theta^k=s_i^k\mid s_i^k)=\alpha$. A single forecast at normalized Hamming distance $h$ from $s_i^{1:n}$ therefore has expected accuracy $\alpha-(2\alpha-1)h$, which is uniquely maximized at $h=0$. Now take a pair with $\dH(y,y')\ge dn$. One of the two vectors is at distance at least $dn/2$ from $s_i^{1:n}$, and its expected accuracy is at most $\alpha-2\epsilon_\star$. Its accuracy is an average of $n$ conditionally independent indicators, so by Hoeffding's inequality it reaches $\alpha-\epsilon_\star$ with probability at most $b_n$. Every pair thus pays at most $b_n$ in expectation, strictly less than the truthful single forecast, which pays $b_n+b_n(1-b_n)\alpha$. Hence truthful submission is strictly optimal.
+
+Let $\tau$ reproduce this outcome under $\nu^{\otimes n}$. The recommendation to player $j$ is a single forecast vector $r_j^{1:n}$; the law of $(\theta^{1:n},r^{1:n})$ is $\mu^{\otimes n}$, while that of $(\theta^{1:n},t^{1:n})$ is $\nu^{\otimes n}$. For each $E\in\cH$ choose an event $Z_E\subseteq\{0,1\}\times\{0,1\}^E$ with $\mu\{(\theta,s_E)\in Z_E\}-\nu\{(\theta,t_E)\in Z_E\}\ge\Delta$. By one-sided Hoeffding bounds at deviation $\Delta/4$, outside an event of probability at most $2|\cH|e^{-n\Delta^2/8}$, the empirical frequencies of $Z_E$ along $(\theta^k,r_E^k)_k$ and along $(\theta^k,t_E^k)_k$ differ by at least $\Delta/2$ for every $E\in\cH$. The two indicators can differ in market $k$ only if $r_j^k\neq t_j^k$ for some $j\in E$. So on this event $\sum_{j\in E}\dH(r_j^{1:n},t_j^{1:n})\ge n\Delta/2$, and some $j\in E$ has $\dH(r_j^{1:n},t_j^{1:n})\ge dn$. Consequently the random group $\hat J=\{j:\dH(r_j^{1:n},t_j^{1:n})<dn\}$ contains no member of $\cH$ and belongs to $\cC$; on the exceptional event, replace it by $\emptyset$. The resulting random group has a law in $\Delta(\cC)$, so by the definition of $\beta$ some player $i$ is excluded from it with probability at least $L$. Hence
+\[
+\Pr\{\dH(r_i^{1:n},t_i^{1:n})\ge dn\}\ge L-2|\cH|e^{-n\Delta^2/8}.
+\]
+Marginals are unchanged, so the correctness indicators of each of the $2m$ vectors $r_j^{1:n}$ and $t_j^{1:n}$ are i.i.d.\ with mean $\alpha$. With probability at least $1-2mb_n$, all of them have accuracy at least $\alpha-\epsilon_\star$. Using only its recommendation and its own target forecasts, player $i$ can deviate by submitting the pair $(r_i^{1:n},t_i^{1:n})$. Its expected payment is then at least $L-2|\cH|e^{-n\Delta^2/8}-2mb_n$, while following pays at most $2b_n$. This proves the bound. The minimal regret is at most $R_n\le L$ by \cref{thm:limit}.
+\end{proof}
+
+The pair contract is calibrated to the size of the discrepancy through $d$ and $\epsilon_\star$. The next contract uses one payment rule for every number of players, every compatibility pattern and every perturbation size, at the price of an unspecified rate.
+
+\begin{proposition}[A universal Brier contract]\label{prop:brier}
+Let $\alpha\in(\frac12,1)$, $\kappa=(2\alpha-1)^2/4$, $\ell^*=\alpha(1-\alpha)$ and $\zeta_n=\sqrt{\log(n^2/\kappa)/(2n)}$. In the $n$-market game $\widehat G_n$ each player submits a probability vector $q\in\{1-\alpha,\frac12,\alpha\}^n$ and receives
+\[
+U_n(q,\theta^{1:n})=\frac1n\Big(1-\ell(q,\theta^{1:n})\Big)+\Big(1-\frac1n\Big)\ind\big\{\ell(q,\theta^{1:n})\le \ell^*-\zeta_n\big\},\qquad
+\ell(q,\theta^{1:n})=\frac1n\sum_{k=1}^n(q^k-\theta^k)^2.
+\]
+\begin{enumerate}[label=(\roman*),nosep]
+\item Under any binary forecasting structure with accuracy $\alpha$, the posterior vector $p(s_i^{1:n})$, with $p(s)^k=\alpha$ if $s^k=1$ and $1-\alpha$ otherwise, is the unique optimal report given $s_i^{1:n}$. It beats every other report by at least $\kappa/n^3$ in expectation.
+\item For every pair of binary forecasting structures with accuracy $\alpha$, every exact reproduction of the truthful outcome of $\widehat G_n$ under $\nu^{\otimes n}$ has regret at least $L-o(1)$, and the minimal regret converges to $L$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Given $s_i^{1:n}$, the states are conditionally independent and $\theta^k=1$ with probability $p(s_i^{1:n})^k$. The posterior report therefore has expected loss $\ell^*$, and every other report has expected loss at least $\ell^*+\kappa/n$: moving one coordinate from $\alpha$ or $1-\alpha$ to $\frac12$ adds $(\alpha-\frac12)^2=\kappa$ to that coordinate's expected loss, and moving it to the opposite value adds $4\kappa$. Each loss term lies in $[0,1]$, so by Hoeffding's inequality any report wins the bonus with probability at most $e^{-2n\zeta_n^2}=\kappa/n^2$. The posterior report therefore beats every other report by at least $\frac1n\cdot\frac\kappa n-(1-\frac1n)\frac\kappa{n^2}=\kappa/n^3$.
+
+(ii) An exact reproduction recommends to each player $j$ a posterior vector $p(r_j^{1:n})$, where $(\theta^{1:n},r^{1:n})$ has law $\mu^{\otimes n}$. The player also knows $p(t_j^{1:n})$. The average $\bar q=\frac12\big(p(r_j^{1:n})+p(t_j^{1:n})\big)$ is an admissible report. Coordinatewise, $(\frac{x+y}2-\theta)^2=\frac12(x-\theta)^2+\frac12(y-\theta)^2-\frac14(x-y)^2$, so
+\[
+\ell(\bar q,\theta^{1:n})=\tfrac12\ell\big(p(r_j^{1:n}),\theta^{1:n}\big)+\tfrac12\ell\big(p(t_j^{1:n}),\theta^{1:n}\big)-\kappa\,\dH(r_j^{1:n},t_j^{1:n})/n.
+\]
+Let $d$ be as in \cref{prop:pair-contract}. Each of the $2m$ losses $\ell(p(r_j^{1:n}),\theta^{1:n})$ and $\ell(p(t_j^{1:n}),\theta^{1:n})$ is an average of $n$ i.i.d.\ terms with mean $\ell^*$, so all of them are at most $\ell^*+\kappa d/2$ with probability at least $1-2me^{-n\kappa^2d^2/2}$. On that event, a player with $\dH(r_j^{1:n},t_j^{1:n})\ge dn$ who reports $\bar q$ has loss at most $\ell^*-\kappa d/2$. This is at most $\ell^*-\zeta_n$ once $n$ is so large that $\zeta_n\le\kappa d/2$. The argument of \cref{prop:pair-contract} yields a player $i$ with $\Pr\{\dH(r_i^{1:n},t_i^{1:n})\ge dn\}\ge L-2|\cH|e^{-n\Delta^2/8}$. That player's deviation earns at least
+\[
+\Big(1-\frac1n\Big)\Big(L-2|\cH|e^{-n\Delta^2/8}-2me^{-n\kappa^2d^2/2}\Big).
+\]
+Following earns at most $\frac1n+\frac\kappa{n^2}$ by part (i), because the recommended reports have their source law. The minimal regret is at most $R_n\le L$.
+\end{proof}
+
+For $\alpha=3/4$ the grid is $\{\frac14,\frac12,\frac34\}$, $\ell^*=3/16$ and $\zeta_n=\sqrt{\log(16n^2)/(2n)}$.
+
+Two features of these contracts deserve emphasis. First, the bonus in \cref{prop:brier} is almost never paid in the source equilibrium: truthful reporting earns it with probability at most $\kappa/n^2$. The margins that make truthful reporting strictly optimal shrink with $n$, polynomially in \cref{prop:brier} and exponentially in \cref{prop:pair-contract}. Some such sensitivity to aggregate outcomes is unavoidable. By \cref{prop:lipschitz} below, games whose payoffs respond only slightly to each individual market cannot exhibit the amplification. Second, the deviation is natural. A firm that holds two different forecasts of comparable quality, the one implicit in its recommendation and its own, can beat the best single forecast by averaging them. The bonus rewards precisely the ability to forecast better than any single original forecast allows.

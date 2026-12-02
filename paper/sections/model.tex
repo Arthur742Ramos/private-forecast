@@ -1,0 +1,81 @@
+% ===========================================================================
+\section{Model}\label{sec:model}
+
+\subsection{Information structures and couplings}
+
+There is a finite set $I$ of $m\ge1$ players and a finite set $\Theta$ of states with prior $\pi\in\Delta(\Theta)$. An information structure assigns to each player a finite set of signals and specifies a joint law of the state and the signal profile whose marginal on $\Theta$ is $\pi$. We compare a \emph{source} structure $\mu\in\Delta(\Theta\times S)$, $S=\prod_{i\in I}S_i$, with a \emph{target} structure $\nu\in\Delta(\Theta\times T)$, $T=\prod_{i\in I}T_i$. Typical profiles are $s=(s_i)_{i\in I}$ and $t=(t_i)_{i\in I}$, and $s_{-i}$ denotes the signals of the players other than $i$. Laws on finite sets are identified with their probability mass functions, and $\TV(p,q)=\frac12\sum_x|p(x)-q(x)|$ is the total-variation distance.
+
+\begin{definition}[Couplings and simulation errors]\label{def:eta}
+A \emph{coupling} of $\mu$ and $\nu$ is a law $\gamma\in\Delta(\Theta\times S\times T)$ whose marginal on $(\theta,s)$ is $\mu$ and whose marginal on $(\theta,t)$ is $\nu$. The set of couplings is denoted $\Cpl(\mu,\nu)$. For $\gamma\in\Cpl(\mu,\nu)$ and $i\in I$, let $\gamma_i\in\Delta(\Theta\times S\times T_i)$ be the marginal of $(\theta,s,t_i)$. A \emph{private kernel} for player $i$ is a map $g_i:S_i\to\Delta(T_i)$, and $\mu\otimes g_i$ denotes the law $(\mu\otimes g_i)(\theta,s,t_i)=\mu(\theta,s)\,g_i(t_i\mid s_i)$. The \emph{simulation error} of player $i$ is
+\[
+e_i(\gamma,g_i)=\TV\big(\gamma_i,\ \mu\otimes g_i\big),
+\]
+and
+\[
+\eta(\mu,\nu)=\min_{\gamma\in\Cpl(\mu,\nu)}\ \min_{(g_i)_{i\in I}}\ \max_{i\in I}\ e_i(\gamma,g_i).
+\]
+\end{definition}
+
+The set of couplings is nonempty, since it contains the law under which $s$ and $t$ are conditionally independent given $\theta$, and the minimum exists by compactness and continuity. Couplings with prescribed marginals are a standard tool in probability \citep{strassen1965existence,lindvall1992lectures}. The simulation error $e_i(\gamma,g_i)$ is zero exactly when, under $\gamma$, player $i$'s target signal is conditionally independent of $(\theta,s_{-i})$ given $s_i$, with conditional law $g_i(\cdot\mid s_i)$. In that case the player could have generated its new signal by privately garbling its old one. A coupling with $e_i=0$ for every player exists if and only if $\mu$ is \emph{individually sufficient} for $\nu$ in the sense of \citet{bergemann2016bce}. The garbling noise of different players may be correlated in $\gamma$; only each player's own conditional behavior is restricted.
+
+\subsection{Games, Bayes correlated equilibrium and replication}
+
+A (base) \emph{game} $G=((A_i)_{i\in I},(u_i)_{i\in I})$ has finite nonempty action sets and payoff functions $u_i:\Theta\times A\to[0,1]$, where $A=\prod_iA_i$. Payoffs depend on the state and on the action profile, not on signals. Under the structure $\mu$, a \emph{decision rule} is a map $\sigma:\Theta\times S\to\Delta(A)$. It induces the \emph{outcome} $\omega_\sigma\in\Delta(\Theta\times A)$, $\omega_\sigma(\theta,a)=\sum_s\mu(\theta,s)\,\sigma(a\mid\theta,s)$. The rule is \emph{obedient}, and is then a Bayes correlated equilibrium of $(G,\mu)$, if
+\begin{equation}\label{eq:obedience}
+\E_{\mu,\sigma}\big[u_i(\theta,\delta_i(s_i,a_i),a_{-i})-u_i(\theta,a)\big]\le0
+\qquad\text{for all $i\in I$ and all $\delta_i:S_i\times A_i\to A_i$.}
+\end{equation}
+We write $\BCE(G,\mu)$ for the set of obedient rules. Because the deviation may depend on $(s_i,a_i)$, \eqref{eq:obedience} is equivalent to obedience conditional on every signal-recommendation pair of positive probability. Obedience against randomized deviations follows, since a randomized deviation is a mixture of pure ones.
+
+Under $\nu$, a decision rule $\tau:\Theta\times T\to\Delta(A)$ \emph{reproduces} $\sigma$ if $\omega_\tau=\omega_\sigma$, that is, if it induces exactly the same joint law of states and actions. A reproducing rule always exists: $\tau(a\mid\theta,t)=\omega_\sigma(a\mid\theta)$ ignores the target signals. But it need not be obedient. The \emph{regret} of $\tau$ in $G$ is the largest ex-ante gain a player can obtain by deviating on the basis of its own target signal and recommendation:
+\[
+\Reg_G(\tau)=\max_{i\in I}\ \max_{\delta_i:T_i\times A_i\to A_i}\ \E_{\nu,\tau}\big[u_i(\theta,\delta_i(t_i,a_i),a_{-i})-u_i(\theta,a)\big].
+\]
+
+\begin{definition}[Replication cost]\label{def:R}
+The \emph{replication cost} of replacing $\mu$ by $\nu$ is
+\[
+R(\mu,\nu)=\sup_{G}\ \sup_{\sigma\in\BCE(G,\mu)}\ \min_{\tau:\ \omega_\tau=\omega_\sigma}\ \Reg_G(\tau),
+\]
+where $G$ ranges over all finite games with payoffs in $[0,1]$.
+\end{definition}
+
+Thus $R(\mu,\nu)\le\varepsilon$ means that, whatever the game and whatever the BCE outcome under $\mu$, the outcome can be reproduced exactly under $\nu$ by recommendations that are $\varepsilon$-obedient ex ante. The minimum over reproducing rules exists because these rules form a compact polytope and regret is continuous. Since payoffs lie in $[0,1]$, we have $0\le R\le1$. Three features of the definition deserve comment. Reproduction is exact: the mediator may not trade a small change in the outcome for better incentives. Gains are measured ex ante, so conditional on rare signals a player may gain more. And the measure is a worst case over games, in the spirit of the qualitative comparison of \citet{bergemann2016bce}.
+
+\begin{theorem}[Replication equals simulation; \citealp{freitasramos2026lean}]\label{thm:identity}
+For all finite structures $\mu$ and $\nu$ with the same state marginal, $R(\mu,\nu)=\eta(\mu,\nu)$.
+\end{theorem}
+
+The theorem is proved and formally verified in the companion development of \citet{freitasramos2026lean}; \cref{app:identity} gives a self-contained proof. The inequality $R\le\eta$ is a simulation argument. A mediator under $\nu$ draws a source profile from a coupling and applies the source rule. A player's deviation gain is then bounded by the distance between its actual information and a private simulation of it, and obedience in the source applies to the simulation. The reverse inequality uses linear-programming duality to extract, for every coupling, a player and a statistical test that detects that player's simulation error. It then builds a game in which passing the test is a profitable deviation. To make a player's own source signal payoff-relevant without letting the player misreport it, each player reports its signal together with a tag drawn from a random table held by another player. A false report then passes the check with probability at most $1/N$ for a large number $N$ of tags, as in one-time authentication codes \citep{gilbert1974codes,carter1979universal,wegman1981new,simmons1985authentication}. With a single player no reports are needed, and the identity reduces to the statement that the operational cost equals a prior-weighted Le Cam deficiency \citep{lecam1964sufficiency,torgersen1991comparison}.
+
+\begin{remark}\label{rem:identity-consequences}
+(a) $R(\mu,\nu)=0$ if and only if $\mu$ is individually sufficient for $\nu$, and then every source outcome is reproduced by an obedient rule. This recovers the characterization of BCE inclusion in \citet{bergemann2016bce}.
+(b) $R$ is not symmetric. In the leading example (\cref{ex:two-firm}), replacing independent private forecasts by a common forecast costs $3/28$ in one market, while replacing a common forecast by independent private forecasts of the same accuracy costs $1/16$ (\cref{app:computations}).
+(c) The companion development also proves a triangle inequality, $R(\mu,\xi)\le R(\mu,\nu)+R(\nu,\xi)$, for structures with a common state marginal.
+\end{remark}
+
+\subsection{Independent markets and persistent states}\label{sec:repetition}
+
+Our main application concerns many independent copies of one comparison. In $n$ \emph{independent markets} the state is a vector $\theta^{1:n}=(\theta^1,\dots,\theta^n)$ with independent components drawn from $\pi$, and each player observes one signal per market. The source and target structures are the product laws $\mu^{\otimes n}$ and $\nu^{\otimes n}$, where $\mu^{\otimes n}(\theta^{1:n},s^{1:n})=\prod_{k=1}^n\mu(\theta^k,s^k)$; player $i$ observes $s_i^{1:n}=(s_i^1,\dots,s_i^n)$. We write
+\[
+R_n=R(\mu^{\otimes n},\nu^{\otimes n}),\qquad\eta_n=\eta(\mu^{\otimes n},\nu^{\otimes n}).
+\]
+Nothing else is restricted to be a product. Games are arbitrary finite games on the block, with payoffs in $[0,1]$ for the block as a whole; in particular, a game may evaluate a vector of forecasts as a whole. Couplings may correlate markets, and private kernels may depend on a player's entire vector of signals. By \cref{thm:identity}, $R_n=\eta_n$ for every $n$.
+
+In the \emph{persistent-state} model a single state $\theta\sim\pi$ is drawn once, and each player receives $n$ signals that are conditionally independent given $\theta$: $\mu^{(n)}(\theta,s^{1:n})=\pi(\theta)\prod_{k=1}^n\mu(s^k\mid\theta)$, and similarly for $\nu^{(n)}$. We write $\Rfix_n=R(\mu^{(n)},\nu^{(n)})$. This model is studied in \cref{sec:persistent}.
+
+The next lemma collects two elementary properties of products. The companion development proves them for two factors \citep{freitasramos2026lean}; we include the short argument.
+
+\begin{lemma}[Monotonicity and a product bound]\label{lem:product}
+Let $(\mu,\nu)$ and $(\mu',\nu')$ be pairs of finite structures, each with a common state marginal. Then
+\[
+\max\{R(\mu,\nu),R(\mu',\nu')\}\ \le\ R(\mu\otimes\mu',\nu\otimes\nu')\ \le\ 1-\big(1-R(\mu,\nu)\big)\big(1-R(\mu',\nu')\big).
+\]
+In particular, $R_n$ is nondecreasing in $n$, and $R_n\le1-(1-R_1)^n$.
+\end{lemma}
+
+\begin{proof}
+By \cref{thm:identity} it suffices to prove the inequalities for $\eta$. For the lower bound, let $\Gamma$ be a coupling of $\mu\otimes\mu'$ and $\nu\otimes\nu'$, and let $G_i$ be private kernels from $S_i\times S_i'$ to $\Delta(T_i\times T_i')$. The marginal $\gamma$ of $\Gamma$ on the first factor $(\theta,s,t)$ is a coupling of $\mu$ and $\nu$. Because $\mu'$ is independent of the first factor, the marginal of $(\mu\otimes\mu')\otimes G_i$ on $(\theta,s,t_i)$ equals $\mu\otimes g_i$, where $g_i(t_i\mid s_i)=\sum_{s_i'}\mu'(s_i')\,G_i(\{t_i\}\times T_i'\mid s_i,s_i')$ is a private kernel. Total variation does not increase under marginalization, so player $i$'s error under $(\Gamma,G_i)$ is at least $e_i(\gamma,g_i)$. The same argument applies to the second factor.
+
+For the upper bound, take optimal couplings and kernels for the two factors and form their products. For product laws, $1-\TV(p\otimes p',q\otimes q')\ge(1-\TV(p,q))(1-\TV(p',q'))$: couple each factor maximally and the two factors independently. Hence every player's error is at most $1-(1-\eta(\mu,\nu))(1-\eta(\mu',\nu'))$.
+\end{proof}

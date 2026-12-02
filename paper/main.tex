@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[round,authoryear]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{aliascnt}
+\usepackage[capitalise,nameinlink,noabbrev]{cleveref}
+
+% Theorem-like environments share one counter; aliased counters let
+% cleveref print the right name (Lemma, Example, ...).
+\newcommand{\sharedtheorem}[2]{%
+  \newaliascnt{#1}{theorem}%
+  \newtheorem{#1}[#1]{#2}%
+  \aliascntresetthe{#1}%
+  \crefname{#1}{#2}{#2s}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\crefname{theorem}{Theorem}{Theorems}
+\sharedtheorem{proposition}{Proposition}
+\sharedtheorem{lemma}{Lemma}
+\sharedtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\sharedtheorem{definition}{Definition}
+\sharedtheorem{example}{Example}
+\theoremstyle{remark}
+\sharedtheorem{remark}{Remark}
+\numberwithin{equation}{section}
+\crefname{equation}{}{}
+
+% ---------------------------------------------------------------------------
+% Notation
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\Cpl}{\Pi}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\dH}{d_{\mathrm{H}}}
+\newcommand{\Reg}{\operatorname{Reg}}
+\newcommand{\BCE}{\operatorname{BCE}}
+\newcommand{\acc}{\operatorname{acc}}
+\newcommand{\Rfix}{R^{\mathrm{fix}}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator*{\argmax}{arg\,max}
+
+% Where the paper-specific Lean package can be obtained (fill in before circulating).
+\newcommand{\PaperLeanLocation}{\textbf{[repository URL to be added]}}
+
+\title{Private Forecasts across Independent Markets:\\[0.4em]
+\large Replication and the Incentive Cost of Preserving\\ Bayes Correlated Equilibrium Outcomes}
+\author{}
+\date{Draft, December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent
+Suppose every firm's private forecasting experiment stays exactly the same, but the correlation among firms' forecasts changes, for instance because firms start buying data from a common vendor. How far must incentives give way if every Bayes correlated equilibrium outcome of the original environment is to be reproduced exactly in the new one? We measure this replication cost by the smallest ex-ante deviation gain that must be tolerated, uniformly over games with payoffs in $[0,1]$, and show that it equals a statistical quantity: the smallest achievable worst-case distance from private simulability in a coupling of the two information structures. Across $n$ independent markets the cost converges exponentially fast to one minus a fractional covering value, the smallest achievable maximum probability of leaving a firm out of a randomly chosen group whose forecasts can be simulated simultaneously. With two firms the limit is $0$, $1/2$ or $1$. Arbitrarily small changes in correlation that leave every firm's own forecast unchanged produce every rational limit below one, so audits of any fixed number of firms can miss most of the payoff range. Separable forecasting contracts with strictly truthful reports attain these limits. Perturbations of size $\varepsilon$ matter on the scale $n\varepsilon^2$, the amplification disappears for games that are additive across markets, and with repeated forecasts of one persistent state the limit is instead the error of a finite classification problem.
+\end{abstract}
+
+\medskip
+\noindent\textbf{Keywords:} Bayes correlated equilibrium; comparison of information structures; correlated information; individual sufficiency; independent repetition; fractional covering; scoring rules.
+
+\noindent\textbf{JEL classification:} C72, D82, D83.
+
+\thispagestyle{empty}
+\newpage
+\setcounter{page}{1}
+
+\input{sections/introduction}
+\input{sections/model}
+\input{sections/limit}
+\input{sections/realization}
+\input{sections/contracts}
+\input{sections/scale}
+\input{sections/persistent}
+\input{sections/conclusion}
+
+\appendix
+\crefalias{section}{appendix}
+\crefalias{subsection}{appendix}
+\input{sections/appendix-identity}
+\input{sections/appendix-computations}
+\input{sections/appendix-formal}
+
+\bibliographystyle{ecta}
+{\raggedright\bibliography{references}}
+
+\end{document}

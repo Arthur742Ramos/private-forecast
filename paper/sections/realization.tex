@@ -1,0 +1,102 @@
+% ===========================================================================
+\section{Which limits are possible}\label{sec:realization}
+
+\Cref{thm:limit} reduces the asymptotic question to the compatibility family. This section shows that every downward-closed family arises, even from binary forecasts whose joint laws differ by an arbitrarily small change in correlation, and derives the consequences for the possible values of the limit.
+
+\subsection{Binary forecasts and rigidity}
+
+\begin{definition}[Binary forecasting structures]\label{def:binary}
+Let $\Theta=\{0,1\}$ with the uniform prior. A structure is a \emph{binary forecasting structure with accuracy $\alpha\in(\frac12,1)$} if every player's signal is binary and is correct with probability $\alpha$ in each state, $\Pr(s_i=\theta\mid\theta)=\alpha$ for all $i$ and $\theta$. Two binary forecasting structures with the same accuracy have identical one-player experiments; we say that such a pair has \emph{unchanged marginals}.
+\end{definition}
+
+\begin{lemma}[Rigidity]\label{lem:rigidity}
+(a) Suppose that player $i$'s signal is binary, that its experiment is the same under $\mu$ and $\nu$, and that $\Pr(s_i=\theta\mid\theta)=\alpha\neq\frac12$ in both states, which have positive probability. If $e_i(\gamma,g_i)=0$, then $g_i$ is the identity kernel and $t_i=s_i$ holds $\gamma$-almost surely.
+
+(b) Consequently, if $\mu$ and $\nu$ are binary forecasting structures with the same accuracy, then $J\in\cC(\mu,\nu)$ if and only if the law of $(\theta,s_J)$ under $\mu$ equals the law of $(\theta,t_J)$ under $\nu$.
+\end{lemma}
+
+\begin{proof}
+(a) If $e_i=0$, the law of $(\theta,t_i)$ is obtained by applying $g_i$ to the law of $(\theta,s_i)$. In matrix form, $M=MG$, where $M=\big(\begin{smallmatrix}\alpha&1-\alpha\\1-\alpha&\alpha\end{smallmatrix}\big)$ is the state-to-signal matrix and $G$ is the matrix of $g_i$. Since $\det M=2\alpha-1\neq0$, $G$ is the identity, and $\gamma_i=\mu\otimes g_i$ puts all its mass on $\{t_i=s_i\}$.
+
+(b) If all members of $J$ are fitted in one coupling, part (a) gives $t_J=s_J$ almost surely, so the two laws coincide. Conversely, if they coincide, draw $(\theta,s_J)\sim\mu$, set $t_J=s_J$, and draw $s_{-J}$ and $t_{-J}$ independently from their conditional laws given $(\theta,s_J)$ under $\mu$ and given $(\theta,t_J)$ under $\nu$. This is a coupling in which every $i\in J$ has $e_i=0$ with the identity kernel.
+\end{proof}
+
+\subsection{Realization}
+
+For $x\in\{0,1\}^m$ and $\theta\in\{0,1\}$ let $P_\theta(x)=\prod_{i=1}^m\alpha^{\ind\{x_i=\theta\}}(1-\alpha)^{\ind\{x_i\neq\theta\}}$ be the law of $m$ conditionally independent forecasts with accuracy $\alpha$, and for $E\subseteq\{1,\dots,m\}$ let $\chi_E(x)=(-1)^{\sum_{i\in E}x_i}$ be the corresponding Walsh character \citep{odonnell2014analysis}.
+
+\begin{theorem}[Realization of compatibility families]\label{thm:realization}
+Let $\alpha\in(\frac12,1)$, $I=\{1,\dots,m\}$, let $\cD$ be a downward-closed family of subsets of $I$ containing $\emptyset$, and let $\cH$ be the family of minimal subsets of $I$ that are not in $\cD$. Let $\mu(\theta,s)=\frac12P_\theta(s)$ and, for $0<\varepsilon<(1-\alpha)^m/\max\{1,|\cH|\}$,
+\[
+\nu_\varepsilon(\theta,t)=\tfrac12Q_\theta(t),\qquad Q_\theta(t)=P_\theta(t)+\varepsilon(-1)^\theta\sum_{E\in\cH}\chi_E(t).
+\]
+Then $\nu_\varepsilon$ has full support and $\TV(\mu,\nu_\varepsilon)\le2^{m-1}|\cH|\,\varepsilon$; for every $J\in\cD$ the laws of $(\theta,s_J)$ and $(\theta,t_J)$ coincide; and $\cC(\mu,\nu_\varepsilon)=\cD$. If $\cD$ contains every singleton, $\nu_\varepsilon$ is a binary forecasting structure with accuracy $\alpha$.
+\end{theorem}
+
+\begin{proof}
+Every $E\in\cH$ is nonempty, so $\sum_t\chi_E(t)=0$ and $Q_\theta$ sums to one. Moreover $|\varepsilon\sum_E\chi_E(t)|\le\varepsilon|\cH|<(1-\alpha)^m\le P_\theta(t)$, so $Q_\theta$ is positive. The total-variation bound follows by summing $\frac12\varepsilon|\cH|$ over the $2^{m+1}$ points $(\theta,t)$ and halving. Summing $\chi_E$ over the coordinates outside $J$ gives zero unless $E\subseteq J$, in which case it gives $2^{m-|J|}\chi_E(t_J)$. Hence the marginal of $Q_\theta$ on $t_J$ is
+\begin{equation}\label{eq:projection}
+Q_\theta(t_J)=P_\theta(t_J)+\varepsilon(-1)^\theta2^{m-|J|}\sum_{E\in\cH,\ E\subseteq J}\chi_E(t_J).
+\end{equation}
+If $J\in\cD$, no member of $\cH$ is contained in $J$, because $\cD$ is downward closed. So the laws of $(\theta,s_J)$ and $(\theta,t_J)$ coincide, and the gluing construction of \cref{lem:rigidity}(b) shows $J\in\cC$.
+
+Conversely, let $J\notin\cD$. Then $J$ contains some $E\in\cH$, and it suffices to show that $E\notin\cC$. If $E=\{i\}$, \eqref{eq:projection} shows that $t_i$ is correct with probability $\alpha+2^{m-1}\varepsilon>\alpha$ in each state. Under the uniform prior no guess of the state based on $s_i$ is correct with probability above $\alpha$. A private garbling of $s_i$ is such a guess, so it cannot reproduce $t_i$, and $\{i\}\notin\cC$. If $|E|\ge2$, every proper subset of $E$ lies in $\cD$, so by \eqref{eq:projection} each $i\in E$ has the same experiment under both structures. By \cref{lem:rigidity}(a), fitting all members of $E$ in one coupling would force $t_E=s_E$ almost surely, and hence equality of the laws of $(\theta,s_E)$ and $(\theta,t_E)$. But $\cH$ is an antichain, so $E$ is the only member of $\cH$ contained in $E$, and by \eqref{eq:projection} the two laws differ by the nonzero term $\varepsilon(-1)^\theta2^{m-|E|}\chi_E(t_E)$. Hence $E\notin\cC$. The last statement follows from \eqref{eq:projection} with $|J|=1$.
+\end{proof}
+
+\begin{corollary}[Possible limits and audits]\label{cor:spectrum}
+\leavevmode
+\begin{enumerate}[label=(\alph*),nosep]
+\item The set of limits $L(\mu,\nu)$ over all finite player sets and all pairs of finite structures is $\Q\cap[0,1]$.
+\item If every player's state-signal experiment is the same under $\mu$ and $\nu$, then $L\le1-1/m$. The set of such limits is $\Q\cap[0,1)$, and each is attained by full-support binary forecasting structures at arbitrarily small total-variation distance.
+\item If every group of $k$ of the $m$ players is compatible, then $R_n\le1-k/m$ for all $n$. The bound is asymptotically sharp even when the joint law of the state and the signals of every $k$ players is the same under $\mu$ and $\nu$ and both structures have full support.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) $L$ is rational because $\beta$ is the value of a linear program with rational data. For the family $\cD_k=\{J:|J|\le k\}$ on $m$ players, the uniform lottery over $k$-subsets includes each player with probability $k/m$. No lottery does better, because $\sum_i\lambda\{J\ni i\}=\E_\lambda|J|\le k$. So $\beta(\cD_k)=k/m$. Every rational number in $[0,1]$ equals $1-k/m$ for some $0\le k\le m$, and \cref{thm:realization} realizes $\cD_k$.
+(b) If one-player experiments coincide, every singleton is compatible, and the uniform lottery over singletons gives $\beta\ge1/m$. For $k\ge1$ the family $\cD_k$ contains every singleton, so \cref{thm:realization} produces binary forecasting structures with accuracy $\alpha$, at distance $O(\varepsilon)$.
+(c) The bound follows from \cref{thm:limit} and $\beta\ge k/m$, and sharpness from \cref{thm:realization} applied to $\cD_k$.
+\end{proof}
+
+Part (c) has a regulatory reading. Suppose an auditor can verify, for any group of $k$ firms, that the joint distribution of demand and of the group's forecasts is unchanged. With $m$ firms the auditor can still miss a long-run incentive cost of $1-k/m$ of the payoff range; keeping every pair's joint experiment unchanged permits a limiting cost of $1-2/m$. In a single market, by contrast, small changes have small costs. Coupling the full old and new forecast profiles maximally conditional on the state, with identity kernels, gives $R_1\le\TV(\mu,\nu)$, which is of order $\varepsilon$ in \cref{thm:realization}.
+
+\subsection{A network of shared forecasts}
+
+The following model generates compatibility families from a network and uses only ordinary forecast draws. Let $\mathcal G=(I,\cE_{\mathcal G})$ be a finite simple graph on the players with at least one edge, and let $\alpha\in(\frac12,1)$ and $\varepsilon\in(0,1)$. In the source structure $\mu$ the players receive conditionally independent forecasts with accuracy $\alpha$. In the target structure $\nu$, with probability $1-\varepsilon$ forecasts are generated in the same way. With probability $\varepsilon$ an edge is selected uniformly at random; its two endpoints receive one common forecast draw and all other players receive independent draws, all with accuracy $\alpha$. The selection is not observed. Both structures have full support, and they form a pair of binary forecasting structures with unchanged marginals.
+
+\begin{proposition}[Fractional chromatic number]\label{prop:graph}
+In the network model, $\cC(\mu,\nu)$ is the family of independent sets of $\mathcal G$, and
+\[
+L(\mu,\nu)=1-\frac1{\chi_f(\mathcal G)},
+\]
+where $\chi_f(\mathcal G)$ is the fractional chromatic number of $G$: the minimum total weight of a family of independent sets that covers every vertex with weight at least one.
+\end{proposition}
+
+\begin{proof}
+If $J$ is independent, every selected edge has at most one endpoint in $J$. The forecasts of $J$ are then conditionally independent with accuracy $\alpha$ under both structures, and $J\in\cC$ by \cref{lem:rigidity}(b). If $J$ contains an edge $\{u,v\}$, then conditionally on the state the covariance of $t_u$ and $t_v$ equals $\varepsilon\alpha(1-\alpha)/|\cE_{\mathcal G}|>0$, because the two forecasts are dependent only when that edge is selected. Under $\mu$, $s_u$ and $s_v$ are conditionally independent, so the laws differ and $J\notin\cC$. Finally, if $\lambda$ is a lottery on independent sets with $\min_i\lambda\{J\ni i\}=\beta$, then $\lambda/\beta$ is a fractional cover of total weight $1/\beta$. Conversely, normalizing a fractional cover of total weight $w$ yields a lottery with $\min_i\lambda\{J\ni i\}\ge1/w$. Hence $1/\beta=\chi_f(\mathcal G)$ \citep{scheinerman1997fractional}.
+\end{proof}
+
+\begin{example}[Five firms on a cycle]\label{ex:five-cycle}
+Let $\mathcal G$ be the cycle on five firms (\cref{fig:five-cycle}). Every independent set has at most two vertices, and the five pairs of non-adjacent vertices cover every vertex twice. Hence $\chi_f(\mathcal G)=5/2$ and $L=3/5$. With $\alpha=3/4$ and sharing probability $\varepsilon=1/16$, the one-market laws are at total-variation distance $189/16384<0.012$, and the exact one-market cost is $R_1=9/4720\approx0.0019$ (\cref{app:computations}). An almost imperceptible change in a single market thus becomes a limiting incentive cost of $60\%$ of the payoff range. The limit $3/5$ holds for every sharing probability $\varepsilon\in(0,1)$, however small.
+\end{example}
+
+\begin{figure}[t]
+\centering
+\begin{minipage}{0.34\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.25,
+  firm/.style={circle,draw,minimum size=6.5mm,inner sep=0pt,font=\small},
+  sel/.style={firm,fill=blue!15,very thick}]
+\node[sel]  (A) at (90:1)  {A};
+\node[firm] (B) at (18:1)  {B};
+\node[sel]  (C) at (-54:1) {C};
+\node[firm] (D) at (-126:1){D};
+\node[firm] (E) at (162:1) {E};
+\draw (A)--(B)--(C)--(D)--(E)--(A);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.6\textwidth}\small
+Each edge can carry one shared forecast draw. Firms A and C never share a draw, so their original forecasts can be matched together. Rotating this pair gives five compatible pairs, every firm belongs to two of them, and no three firms can be matched together.
+\end{minipage}
+\caption{The five-firm forecast network. Choosing a non-adjacent pair uniformly at random covers each firm with probability $2/5$, so the limiting cost is $1-2/5=3/5$.}\label{fig:five-cycle}
+\end{figure}

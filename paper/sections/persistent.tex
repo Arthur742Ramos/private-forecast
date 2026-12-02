@@ -1,0 +1,29 @@
+% ===========================================================================
+\section{Forecasts about one persistent state}\label{sec:persistent}
+
+Independent markets renew the state in every market. Suppose instead that a single state $\theta\sim\pi$ is drawn once and that each player receives $n$ conditionally independent forecasts of it, as in the persistent-state model of \cref{sec:repetition}. For each player $i$, let
+\[
+\phi_i(\theta)=\mu(s_i\in\cdot\mid\theta)\in\Delta(S_i),\qquad \psi_i(\theta)=\nu(t_i\in\cdot\mid\theta)\in\Delta(T_i)
+\]
+be its one-period source and target experiments in state $\theta$. On the states with positive prior probability these are random variables with finitely many values. Let
+\[
+\rho_i=1-\sum_{a}\max_{b}\ \pi\{\theta:\ \phi_i(\theta)=a,\ \psi_i(\theta)=b\}
+\]
+be the error of the best prediction of $\psi_i(\theta)$ from $\phi_i(\theta)$.
+
+\begin{theorem}[Persistent state]\label{thm:persistent}
+For every pair of finite structures with a common prior there are constants $c,C>0$ such that, for all $n\ge1$,
+\[
+\Big|\Rfix_n-\max_{i\in I}\rho_i\Big|\le Ce^{-cn}.
+\]
+\end{theorem}
+
+\begin{proof}
+By \cref{thm:identity} we work with simulation errors. Distinct laws on a finite set are at positive distance from one another. By Hoeffding's inequality, classifying an i.i.d.\ sample by the nearest candidate law therefore identifies the law that generated $n$ observations with error probability at most $C'e^{-c'n}$, and with no error if there is only one candidate.
+
+\emph{Lower bound.} Fix a coupling, kernels and a player $i$. Under the actual coupling, $t_i^{1:n}$ is an i.i.d.\ sample from $\psi_i(\theta)$ given $\theta$, so a classifier $\hat b(t_i^{1:n})$ satisfies $\Pr\{\hat b(t_i^{1:n})=\psi_i(\theta)\}\ge1-C'e^{-c'n}$. Under a private simulation, the law of $s_i^{1:n}$ depends on $\theta$ only through $\phi_i(\theta)$, and the simulated $t_i^{1:n}$ is generated from $s_i^{1:n}$. Conditionally on $\phi_i(\theta)$, the simulated $t_i^{1:n}$ is therefore independent of $\theta$, and any function of it equals $\psi_i(\theta)$ with probability at most $\sum_a\max_b\pi\{\phi_i=a,\psi_i=b\}=1-\rho_i$. The event $\{\hat b(t_i^{1:n})=\psi_i(\theta)\}$ depends only on $(\theta,t_i^{1:n})$, so player $i$'s simulation error is at least $\rho_i-C'e^{-c'n}$.
+
+\emph{Upper bound.} Use the coupling under which the source and target signals are conditionally independent given $\theta$. Player $i$'s kernel classifies $s_i^{1:n}$ to obtain an estimate $\hat a$ of $\phi_i(\theta)$, predicts $\hat b$, a most likely value of $\psi_i$ given $\phi_i=\hat a$, and outputs an i.i.d.\ sample of length $n$ from $\hat b$. Conditionally on $\theta$ and on the source signals, the actual target vector of player $i$ is an i.i.d.\ sample from $\psi_i(\theta)$, and it coincides in law with the simulated vector whenever $\hat b=\psi_i(\theta)$. The simulation error is therefore at most $\Pr\{\hat b\neq \psi_i(\theta)\}\le\rho_i+C'e^{-c'n}$, and this holds for all players in the same coupling.
+\end{proof}
+
+In the leading example each firm's forecasts identify the state, so $\phi_i$ and $\psi_i$ are both one-to-one functions of $\theta$. Then $\rho_i=0$ and $\Rfix_n\to0$, whereas $R_n\to\frac12$ with independent markets. With a persistent state the players eventually learn everything their own forecasts can reveal. The correlation between players' forecasts, which drives the independent-market limit, then becomes irrelevant, and only the players' own experiments matter. The limit is positive only if some distinction between states that matters for a player's target forecasts is invisible to its source forecasts. This is the approximate-replication counterpart, for a fixed prior and several players, of the large-sample comparisons of \citet{torgersen1970comparison}, \citet{moscarini2002law} and \citet{mu2021blackwell}.
