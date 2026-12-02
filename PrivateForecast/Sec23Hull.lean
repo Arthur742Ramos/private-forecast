@@ -53,8 +53,7 @@ theorem exists_lottery_of_halfspace [Nonempty I] (u : I → ℝ)
     refine ⟨convex_lotterySet, fun x _ y _ a b _ _ hab ↦ le_of_eq ?_⟩
     simp only [f, smul_eq_mul, Finset.mul_sum, ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun i _ ↦ ?_
-    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, mul_add, Finset.sum_add_distrib,
-      Finset.mul_sum]
+    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, mul_add, Finset.sum_add_distrib]
     have e1 : ∑ J, c i J * (a * x J) = a * ∑ J, c i J * x J := by
       rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun J _ ↦ by ring
     have e2 : ∑ J, c i J * (b * y J) = b * ∑ J, c i J * y J := by
