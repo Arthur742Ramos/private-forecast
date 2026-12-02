@@ -428,7 +428,10 @@ theorem lipschitz_block_games (P : Information Ω (Profile S)) (Q : Information 
         (Regret.outcome (power P n) (prodRule σ1 n)) ≤ 2 * Lip * e := by
     rintro e ⟨_, C, g, hg⟩
     refine (fixedMinimum_le G _ _ _ (prodRule (C.rule σ1 fa) n) (hrep C)).trans ?_
-    sorry
+    rw [Regret.maximum_le_iff]
+    intro i d
+    exact (lipschitz_gain C σ1 i G hσ hL (hLip i) (g i) fa d).trans
+      (mul_le_mul_of_nonneg_left (hg i) (by positivity))
   let C0 := independentCoupling P Q hprior (point (fun i ↦ Classical.arbitrary (T i)))
   have hne := Comparison.free_nonempty P Q (fun i s ↦ s i) (fun i t ↦ t i)
     (fun i ↦ point (Classical.arbitrary (T i))) C0
@@ -448,10 +451,12 @@ theorem lipschitz_block_games (P : Information Ω (Profile S)) (Q : Information 
       rw [div_le_iff₀ (by positivity)] at h
       linarith
   refine ⟨hfm, ?_⟩
-  obtain ⟨τ, hτ, hmin, -⟩ := Regret.fixedMinimum_attained G (fun i t ↦ t i) (power Q n) _
-    ⟨_, hrep C0⟩
+  obtain ⟨τ, hτ, hmin, -⟩ := Regret.fixedMinimum_attained G (fun i t ↦ t i) (power Q n)
+    (Regret.outcome (power P n) (prodRule σ1 n)) ⟨prodRule (C0.rule σ1 fa) n, hrep C0⟩
   refine ⟨τ, hτ, fun i d ↦ ?_⟩
-  exact (Regret.gain_le_maximum G _ _ τ i d).trans (hmin.le.trans hfm)
+  have h1 := Regret.gain_le_maximum G (fun i t ↦ t i) (power Q n) τ i d
+  rw [hmin] at h1
+  exact h1.trans hfm
 
 /-- Averages of per-market payoffs satisfy the Lipschitz condition with `C = 1`. -/
 theorem additive_lipschitz (G : Game I Ω Act) (n : ℕ) (i : I) (k : Fin n)
