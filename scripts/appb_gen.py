@@ -97,15 +97,15 @@ def leading3():
     P = [(V[k % 8], V[k // 8]) for k in range(64)]
     out = []
     out.append(table("qCd", "The coupling on the diagonal: `γ(θ, s, (u, u))`.",
-                     [[c["Cd"][th, s, u] for u in V] for th in V for s in P],
-                     ("(θ : Vec) (s : Prof) (u : Vec)", "64 * encV θ + encP s", "encV u")))
+                     [[c["Cd"][th, s, u] for s in P for u in V] for th in V],
+                     ("(θ : Vec) (s : Prof) (u : Vec)", "encV θ", "8 * encP s + encV u")))
     out.append(table("qg", "The private kernels `g_i(z | r)`.",
                      [[c["g"][i, r, z] for z in V] for i in range(2) for r in V],
                      ("(i : Fin 2) (r z : Vec)", "8 * i.val + encV r", "encV z")))
     out.append(table("qF", "The dual tests `F_i(θ, s, z)`.",
-                     [[c["F"][i, th, s, z] for z in V] for i in range(2) for th in V for s in P],
+                     [[c["F"][i, th, s, z] for s in P for z in V] for i in range(2) for th in V],
                      ("(i : Fin 2) (θ : Vec) (s : Prof) (z : Vec)",
-                      "512 * i.val + 64 * encV θ + encP s", "encV z")))
+                      "8 * i.val + encV θ", "8 * encP s + encV z")))
     out.append(table("qphi", "The dual potential `φ(θ, s)`.",
                      [[c["phi"][th, s] for s in P] for th in V],
                      ("(θ : Vec) (s : Prof)", "encV θ", "encP s")))
