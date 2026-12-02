@@ -82,6 +82,44 @@ def leading2_canon():
     return canon
 
 
+def fivecycle_canon():
+    G = []
+    for rot in range(5):
+        for refl in [False, True]:
+            perm = tuple(((-j if refl else j) + rot) % 5 for j in range(5))
+            for f in [0, 1]:
+                G.append((perm, f))
+
+    def prof(g, s):
+        perm, f = g
+        return tuple(s[perm[j]] ^ f for j in range(5))
+
+    def image(g, key):
+        perm, f = g
+        tag = key[0]
+        if tag in ("phi", "psi"):
+            return (tag, key[1] ^ f, prof(g, key[2]))
+        if tag in ("F", "u"):
+            i, th, s, z = key[1:]
+            return (tag, perm.index(i), th ^ f, prof(g, s), z ^ f)
+        if tag == "kap":
+            return ("kap", perm.index(key[1]), key[2] ^ f)
+        if tag == "C":
+            return ("C", key[1] ^ f, prof(g, key[2]), prof(g, key[3]))
+        if tag == "g":
+            return ("g", perm.index(key[1]), key[2] ^ f, key[3] ^ f)
+        if tag == "w":
+            return ("w", perm.index(key[1]))
+        return key
+    memo = {}
+
+    def canon(key):
+        if key not in memo:
+            memo[key] = min(image(g, key) for g in G)
+        return memo[key]
+    return canon
+
+
 def fivecycle():
     acc = lambda th, b: Fr(3, 4) if b == th else Fr(1, 4)
     eps = Fr(1, 16)
@@ -304,7 +342,7 @@ def certificates(name):
     if name == "leading2":
         D, cn, target, dden, pden = leading2(), leading2_canon(), Fr(39, 206), 10**6, 10**8
     else:
-        D, cn, target, dden, pden = fivecycle(), (lambda k: k), Fr(9, 4720), 10**6, 10**7
+        D, cn, target, dden, pden = fivecycle(), fivecycle_canon(), Fr(9, 4720), 10**6, 10**8
     V, r = solve_dual(D, cn)
     cert, val = exact_dual(D, V, r, dden)
     assert val == target, (val, target)

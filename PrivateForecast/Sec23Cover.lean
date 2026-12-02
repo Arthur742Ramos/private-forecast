@@ -168,9 +168,9 @@ theorem coverValue_rat (𝒞 : Finset I → Prop) : ∃ q : ℚ, coverValue 𝒞
     intro i y; rw [hlin]; simp [a, sub_eq_add_neg, ← Finset.sum_neg_distrib, rat_cast_ite, ite_mul]
     exact Finset.sum_congr rfl fun J _ ↦ by split_ifs <;> simp
   have hA4 : ∀ y, lin (a (Sum.inr (Sum.inr (Sum.inr true)))) y = ∑ J, y (some J) := by
-    intro y; rw [hlin]; simp [a, rat_cast_ite, ite_mul]
+    intro y; rw [hlin]; simp [a]
   have hA5 : ∀ y, lin (a (Sum.inr (Sum.inr (Sum.inr false)))) y = -∑ J, y (some J) := by
-    intro y; rw [hlin]; simp [a, Finset.sum_neg_distrib, rat_cast_ite, ite_mul]
+    intro y; rw [hlin]; simp [a, Finset.sum_neg_distrib]
   -- pointedness
   have hpt : ∀ d : Option (Finset I) → ℝ, (∀ k, lin (a k) d = 0) → d = 0 := by
     intro d hd
@@ -198,7 +198,7 @@ theorem coverValue_rat (𝒞 : Finset I → Prop) : ∃ q : ℚ, coverValue 𝒞
               support := fun J hJ ↦ by
                 have h1 := hy (Sum.inr (Sum.inl J))
                 have h2 := hy (Sum.inl J)
-                rw [hA2, if_neg hJ] at h1; rw [hA1] at h2
+                rw [hA2, ite_eq_right_iff.mpr (fun h ↦ absurd h hJ)] at h1; rw [hA1] at h2
                 simp [b] at h1 h2
                 linarith }, fun i ↦ ?_⟩
     have := hy (Sum.inr (Sum.inr (Sum.inl i)))

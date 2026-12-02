@@ -37,6 +37,7 @@ def simDiff (C : Coupling P Q) (i : I) (g : S i → Law (T i)) (θ : Ω) (s : Pr
     (z : T i) : ℝ :=
   (∑ t, if t i = z then C.weight θ s t else 0) - g (s i) z * P.weight θ s
 
+omit [∀ i, DecidableEq (S i)] in
 theorem sum_simDiff (C : Coupling P Q) (i : I) (g : S i → Law (T i)) (θ : Ω) (s : Profile S) :
     ∑ z, simDiff C i g θ s z = 0 := by
   unfold simDiff
@@ -71,6 +72,7 @@ theorem test_le_simError (C : Coupling P Q) (i : I) (g : S i → Law (T i)) (w :
         rw [hsum, add_zero, simError_eq]
         rfl
 
+omit [∀ i, DecidableEq (S i)] in
 /-- Coupling part of the dual: `∑ γ ∑_i F_i ≥ ∑ φ μ + ∑ ψ ν`. -/
 theorem coupling_term_ge (C : Coupling P Q) (F : ∀ i, Ω → Profile S → T i → ℝ)
     (φ : Ω → Profile S → ℝ) (ψ : Ω → Profile T → ℝ)
@@ -103,6 +105,7 @@ theorem coupling_term_ge (C : Coupling P Q) (F : ∀ i, Ω → Profile S → T i
   exact sum_le_sum fun θ _ ↦ sum_le_sum fun s _ ↦ sum_le_sum fun t _ ↦
     mul_le_mul_of_nonneg_right (hpt θ s t) (C.nonneg θ s t)
 
+omit [∀ i, DecidableEq (T i)] in
 /-- Kernel part of the dual. -/
 theorem kernel_term_le (i : I) (g : S i → Law (T i)) (F : Ω → Profile S → T i → ℝ)
     (κ : S i → ℝ)
@@ -184,4 +187,18 @@ theorem le_eta_of_certificate [Nonempty I] (ft : ∀ i, Law (T i)) (C₀ : Coupl
   linarith
 
 end Certificate
+
+/-! ## Packed rational tables
+
+Certificate tables are stored as one natural number per row (elaborating long list literals
+of rationals is slow); entry `c` of a row is `((row >>> (w c)) % 2^w - O) / D`. These
+definitions are evaluated by the kernel (`decide +kernel`, GMP-accelerated `Nat` arithmetic). -/
+
+/-- The `k`-th `w`-bit digit of `N`. -/
+def entry (N w k : ℕ) : ℕ := (N >>> (w * k)) % 2 ^ w
+
+/-- Entry `(r, c)` of a packed table with digit width `w`, offset `O` and denominator `D`. -/
+def lookQ (tbl : List ℕ) (w : ℕ) (O : ℤ) (D : ℕ) (r c : ℕ) : ℚ :=
+  (((entry (tbl.getD r 0) w c : ℤ) - O : ℤ) : ℚ) / D
+
 end PrivateForecast
