@@ -21,10 +21,9 @@ down.
 **Proposed:**
 > The identity R = η is formally verified in Lean 4 (de Moura and Ullrich, 2021; The mathlib
 > Community, 2020). A separate formalization verifies every theorem, proposition, lemma and
-> corollary of this paper, together with the exact values R₁ = 3/28, R₂ = 39/206 and the
-> five-cycle value R₁ = 9/4720; Appendix C lists what is checked where.
-
-(If R₃ = 501541/2126080 is also certified, add it to this list. See the note in Appendix C.)
+> corollary of this paper, together with the exact values R₁ = 3/28, R₂ = 39/206,
+> R₃ = 501541/2126080 and the five-cycle value R₁ = 9/4720; Appendix C lists what is checked
+> where.
 
 ## 2. Lemma 2.5
 
@@ -156,14 +155,12 @@ K = 2^m|H|²/(1 − α)^m and C = √(2K), constants that depend only on D and �
 > - Propositions 5.1 and 5.2, Corollary 6.1, Remark 6.2, Propositions 6.3–6.5, and Theorem 7.1.
 >
 > The operational statements of Sections 5 and 6.3 use the game, obedience, reproduction and
-> regret definitions of the public development described above. The exact values R₂ = 39/206
-> and, for the five-cycle, R₁ = 9/4720 are certified inside Lean by exact primal and dual
+> regret definitions of the public development described above. The exact values R₂ = 39/206,
+> R₃ = 501541/2126080 and, for the five-cycle, R₁ = 9/4720 are certified inside Lean by exact primal and dual
 > solutions of the linear program of Appendix B, checked by kernel computation in rational
 > arithmetic. An audit of the axioms confirms that all proofs depend only on propext,
 > Classical.choice and Quot.sound.
 >
-> **Results certified outside Lean.** The values R₃ and R₄ of Table 2 are certified by the
-> exact computations of Appendix B but are not checked in Lean; the linear programs are too
-> large for proof checking by kernel computation.
-
-(Adjust the last paragraph if R₃ is certified in Lean.)
+> **Results certified outside Lean.** The value R₄ of Table 2 is certified by the exact
+> computation of Appendix B but is not checked in Lean; its linear program is too large for
+> proof checking by kernel computation.

@@ -1,4 +1,5 @@
 import PrivateForecast.AppBFiveData
+import PrivateForecast.Sec23Product
 
 /-!
 # Appendix B: the five-cycle, one market (`R₁ = 9/4720`)
@@ -87,17 +88,33 @@ end
 end AppB5
 
 open Network in
+theorem fiveCycle_prior :
+    (netSource (3 / 4) (by norm_num) (by norm_num) : QIS.Information Bool (Fin 5 → Bool)).prior =
+      (netTarget (3 / 4) (by norm_num) (by norm_num) fiveCycle (1 / 16) (by norm_num)
+        (by norm_num) fiveCycle_hasEdge).prior := by
+  funext θ
+  rw [(netSource_binaryForecast (3 / 4) (by norm_num) (by norm_num)).prior,
+    (netTarget_binaryForecast (3 / 4) (by norm_num) (by norm_num) fiveCycle (1 / 16)
+      (by norm_num) (by norm_num) fiveCycle_hasEdge).prior]
+
+open Network in
 /-- **Appendix B, Table 2 (Example 4.6).** On the five-cycle with `α = 3/4` and `ε = 1/16`,
 the one-market replication cost is `R₁ = 9/4720`. -/
 theorem cost_fiveCycle :
     cost (netSource (3 / 4) (by norm_num) (by norm_num) : QIS.Information Bool (Fin 5 → Bool))
       (netTarget (3 / 4) (by norm_num) (by norm_num) fiveCycle (1 / 16) (by norm_num)
         (by norm_num) fiveCycle_hasEdge) = 9 / 4720 := by
-  rw [cost, QIS.operational_eq_statistical]
-  · exact AppB5.eta_fiveCycle
-  · funext θ
-    rw [(netSource_binaryForecast (3 / 4) (by norm_num) (by norm_num)).prior,
-      (netTarget_binaryForecast (3 / 4) (by norm_num) (by norm_num) fiveCycle (1 / 16)
-        (by norm_num) (by norm_num) fiveCycle_hasEdge).prior]
+  rw [cost, QIS.operational_eq_statistical _ _ fiveCycle_prior]
+  exact AppB5.eta_fiveCycle
+
+open Network in
+/-- The same value as `marketCost _ _ 1` (one market of the product construction). -/
+theorem marketCost_fiveCycle_one :
+    marketCost (netSource (3 / 4) (by norm_num) (by norm_num) :
+        QIS.Information Bool (Fin 5 → Bool))
+      (netTarget (3 / 4) (by norm_num) (by norm_num) fiveCycle (1 / 16) (by norm_num)
+        (by norm_num) fiveCycle_hasEdge) 1 = 9 / 4720 := by
+  rw [marketCost_one _ _ fiveCycle_prior]
+  exact cost_fiveCycle
 
 end PrivateForecast

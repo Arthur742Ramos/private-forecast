@@ -101,9 +101,12 @@ All names are in namespace `PrivateForecast`.
 |---|---|---|
 | R₁ = 3/28 and reverse 1/16 (Example 3.5) | `cost_leading`, `cost_reverse` | `LeadingExample.lean` |
 | R₂ = 39/206 | `marketCost_leading_two` | `AppBLeading2.lean` |
-| Five-cycle R₁ = 9/4720 | `cost_fiveCycle` | `AppBFiveCycle.lean` |
+| R₃ = 501541/2126080 | `marketCost_leading_three` | `AppBLeading3.lean` |
+| Five-cycle R₁ = 9/4720 | `cost_fiveCycle`, `marketCost_fiveCycle_one` | `AppBFiveCycle.lean` |
 | General LP-certificate lemma | `sum_weighted_simError_ge`, `le_eta_of_certificate` | `AppBCertificate.lean` |
 
-R₃ and R₄ are certified by the exact computations of Appendix B but are not checked in Lean,
-because the linear programs are too large for proof checking by kernel computation. The scripts
-`scripts/appb_*.py` regenerate the certificate tables; they need numpy and scipy.
+R₄ is certified by the exact computations of Appendix B but is not checked in Lean. Its
+pointwise checks are about 16 times larger than those for R₃, whose data file already takes about
+two minutes to check. `scripts/appb_exact.py` (standard library only) solves the
+symmetry-reduced linear programs exactly and re-checks the expanded certificates.
+`scripts/appb_gen.py` regenerates the Lean tables.

@@ -122,9 +122,6 @@ def qnud (θ : Vec) (u : Vec) : ℚ := ∏ k : Fin 3, 1 / 2 * qacc (θ k) (u k)
 
 /-! ## Finite checks, by kernel evaluation -/
 
-set_option profiler true
-set_option profiler.threshold 500
-
 theorem qCd_nonneg : ∀ θ s u, 0 ≤ qCd θ s u := by decide +kernel
 theorem qCd_left : ∀ θ s, ∑ u, qCd θ s u = qmu θ s := by decide +kernel
 theorem qCd_right : ∀ θ u, ∑ s, qCd θ s u = qnud θ u := by decide +kernel
@@ -136,8 +133,8 @@ theorem qF_bounds : ∀ i θ s z, 0 ≤ qF i θ s z ∧ qF i θ s z ≤ 1 / 2 :=
 theorem q_pointwise : ∀ θ s u, qphi θ s + qpsid θ u ≤ qF 0 θ s u + qF 1 θ s u := by
   decide +kernel
 theorem qphi_nonpos : ∀ θ s, qphi θ s ≤ 0 := by decide +kernel
-theorem q_kernel_slice : ∀ r z,
-    ∑ θ, ∑ s : Prof, (if s 0 = r then qF 0 θ s z * qmu θ s else 0) ≤ qkap 0 r := by
+theorem q_kernel : ∀ i r z,
+    ∑ θ, ∑ s : Prof, (if s i = r then qF i θ s z * qmu θ s else 0) ≤ qkap i r := by
   decide +kernel
 theorem q_value : ∑ θ, ∑ s, qphi θ s * qmu θ s + ∑ θ, ∑ u, qpsid θ u * qnud θ u -
     ∑ i, ∑ r, qkap i r = 501541 / 2126080 := by decide +kernel
