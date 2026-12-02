@@ -1,5 +1,7 @@
-import PrivateForecast.LeadingExample
-import PrivateForecast.UpperBound
+module
+
+public import PrivateForecast.LeadingExample
+public import PrivateForecast.UpperBound
 
 /-!
 # Compatibility in the leading example
@@ -7,6 +9,9 @@ import PrivateForecast.UpperBound
 Every single firm is compatible (set the common forecast equal to that firm's forecast), but
 the pair of both firms is not (Lemma 4.2).
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators
 

@@ -1,5 +1,7 @@
-import PrivateForecast.Sec4Rigidity
-import PrivateForecast.Realization
+module
+
+public import PrivateForecast.Sec4Rigidity
+public import PrivateForecast.Realization
 
 /-!
 # Theorem 4.3: realization of compatibility families
@@ -13,6 +15,9 @@ With `Realization.source` (`μ`) and `Realization.target` (`ν_ε`):
 * `realization`: Theorem 4.3 bundled (full support, TV bound, unchanged `(θ, s_J)` laws on `𝒟`,
   `𝒞 = 𝒟`, binary forecasting structure).
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators
 open Finset

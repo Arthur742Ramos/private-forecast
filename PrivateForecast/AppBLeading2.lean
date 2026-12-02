@@ -1,5 +1,7 @@
-import PrivateForecast.AppBLeading2Data
-import PrivateForecast.UpperBound
+module
+
+public import PrivateForecast.AppBLeading2Data
+public import PrivateForecast.UpperBound
 
 /-!
 # Appendix B: Example 3.5 with two markets (`R₂ = 39/206`)
@@ -13,6 +15,9 @@ The certificate tables and their finite checks (by kernel evaluation in `ℚ`) a
   with probability `81/2060`) have simulation error `39/206` for both firms;
 * lower bound: the dual certificate of `le_eta_of_certificate`.
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators
 open Finset

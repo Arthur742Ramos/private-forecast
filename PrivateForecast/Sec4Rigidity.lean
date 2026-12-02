@@ -1,4 +1,6 @@
-import PrivateForecast.UpperBound
+module
+
+public import PrivateForecast.UpperBound
 
 /-!
 # Binary forecasting structures, gluing and rigidity (Definition 4.1, Lemma 4.2)
@@ -10,6 +12,9 @@ import PrivateForecast.UpperBound
 * `rigidity_abstract` / `rigidity` (Lemma 4.2(a)).
 * `BinaryForecast P α` (Definition 4.1) and `compatible_iff_margAt_eq` (Lemma 4.2(b)).
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators
 open Finset

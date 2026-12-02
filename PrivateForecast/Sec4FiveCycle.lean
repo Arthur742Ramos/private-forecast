@@ -1,5 +1,7 @@
-import PrivateForecast.Sec4Network
-import PrivateForecast.Limit
+module
+
+public import PrivateForecast.Sec4Network
+public import PrivateForecast.Limit
 
 /-!
 # Example 4.6: five firms on a cycle
@@ -10,6 +12,9 @@ import PrivateForecast.Limit
 * `fiveCycle_limitValue`: `L(μ, ν) = 3/5`, and `fiveCycle_tendsto`: `R_n → 3/5`.
 * `fiveCycle_tv`: with `α = 3/4`, `ε = 1/16`, `TV(μ, ν) = 189/16384`.
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators Topology
 open Finset Filter

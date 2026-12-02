@@ -1,4 +1,6 @@
-import PrivateForecast.Defs
+module
+
+public import PrivateForecast.Defs
 
 /-!
 # Section 6.3: tools for games played across independent markets
@@ -17,6 +19,9 @@ Generic finite-product lemmas used for Propositions 6.4 and 6.5.
 * `deviate_le_follow`, `obedient_of_deviate_le`, `randomized_le_follow`: obedience against
   global pure and randomized deviations (randomized deviations are mixtures of pure ones).
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators
 open Finset

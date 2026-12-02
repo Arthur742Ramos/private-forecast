@@ -1,5 +1,7 @@
-import PrivateForecast.Sec23Cover
-import PrivateForecast.Sec23Vectors
+module
+
+public import PrivateForecast.Sec23Cover
+public import PrivateForecast.Sec23Vectors
 
 /-!
 # Remark 3.4(b), membership form
@@ -11,6 +13,9 @@ import PrivateForecast.Sec23Vectors
 * `achievable_mem_hull`: there are `c, C > 0` such that for every `n ≥ 1` and every achievable
   `v`, the vector `v + C e^{-cn} · 1` lies in that upward closure.
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators
 open Finset

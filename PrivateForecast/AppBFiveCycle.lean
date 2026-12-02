@@ -1,5 +1,7 @@
-import PrivateForecast.AppBFiveData
-import PrivateForecast.Sec23Product
+module
+
+public import PrivateForecast.AppBFiveData
+public import PrivateForecast.Sec23Product
 
 /-!
 # Appendix B: the five-cycle, one market (`R₁ = 9/4720`)
@@ -8,6 +10,9 @@ Example 4.6 with `α = 3/4` and `ε = 1/16`: `cost μ ν = η(μ, ν) = 9/4720` 
 `cost_fiveCycle`. The certificate tables and their finite checks (by kernel evaluation in `ℚ`)
 are in `PrivateForecast/AppBFiveData.lean`; here they are cast to `ℝ`.
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators
 open Finset

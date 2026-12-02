@@ -1,8 +1,13 @@
-import PrivateForecast.Sec5Pair
+module
+
+public import PrivateForecast.Sec5Pair
 
 /-!
 # The universal Brier contract, part (ii) (Proposition 5.2(ii))
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators Topology
 open Finset Filter

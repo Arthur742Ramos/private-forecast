@@ -1,4 +1,6 @@
-import PrivateForecast.Empirical
+module
+
+public import PrivateForecast.Empirical
 
 /-!
 # Tail bounds for the empirical deviations (proof of Theorem 3.2, lower bound)
@@ -10,6 +12,9 @@ import PrivateForecast.Empirical
   Conditionally on the player's own source and target blocks the hidden market data are
   independent with laws `p_i(· | s_i^k)`, which is what makes the cell centred.
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators
 open Finset

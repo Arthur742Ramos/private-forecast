@@ -1,4 +1,6 @@
-import PrivateForecast.UpperBound
+module
+
+public import PrivateForecast.UpperBound
 
 /-!
 # Separation of non-compatible groups (proof of Theorem 3.2, lower bound, first step)
@@ -14,6 +16,9 @@ compatible, the total deviation `Phi J` is bounded below on the probability simp
 positive constant. Consequently there is `ξ > 0` such that no probability table is
 `ξ`-close in every cell to being a coupling that witnesses a non-compatible group.
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators
 open Finset

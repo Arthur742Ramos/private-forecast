@@ -1,5 +1,7 @@
-import PrivateForecast.LowerBound
-import PrivateForecast.UpperBound
+module
+
+public import PrivateForecast.LowerBound
+public import PrivateForecast.UpperBound
 
 /-!
 # Theorem 3.2: the independent-market limit
@@ -7,6 +9,9 @@ import PrivateForecast.UpperBound
 `L - C e^{-cn} ≤ R_n ≤ L (1 - K^{-n})` for all `n ≥ 1`, and therefore `R_n → L`, where
 `L = 1 - β(𝒞)` and `𝒞` is the family of compatible groups.
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators Topology
 open Finset Filter

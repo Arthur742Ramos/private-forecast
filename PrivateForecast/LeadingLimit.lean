@@ -1,5 +1,7 @@
-import PrivateForecast.Corollaries
-import PrivateForecast.LeadingCompat
+module
+
+public import PrivateForecast.Corollaries
+public import PrivateForecast.LeadingCompat
 
 /-!
 # Example 3.5: `lim R_n = 1/2`
@@ -8,6 +10,9 @@ Each firm is compatible alone but the pair is not, so `𝒞 = {∅, {1}, {2}}`, 
 two-player corollary gives `R_n → 1/2`. Together with `cost_leading` (`R_1 = 3/28`) this checks
 both values stated in Example 3.5.
 -/
+
+@[expose] public section
+
 
 open scoped Topology
 open Finset Filter

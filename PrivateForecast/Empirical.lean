@@ -1,4 +1,6 @@
-import PrivateForecast.Transfer
+module
+
+public import PrivateForecast.Transfer
 
 /-!
 # Empirical laws of the market-level triples
@@ -8,6 +10,9 @@ triples `(θ^k, s^k, t^k)`. This file computes the deviations of `Separation.lea
 empirical law and bounds the probability that they exceed a threshold `ξ`
 (the two Hoeffding displays in the proof of Theorem 3.2).
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators
 open Finset

@@ -1,4 +1,6 @@
-import PrivateForecast.Hoeffding
+module
+
+public import PrivateForecast.Hoeffding
 
 /-!
 # A universal Brier contract (Proposition 5.2)
@@ -18,6 +20,9 @@ Fix an accuracy `α ∈ (1/2, 1)` and put `κ = (2α - 1)² / 4`, `ℓ* = α (1 
 * `truthful_optimal`, `truthful_unique`, `isOptimal_iff`: the posterior report is the unique
   optimal report.
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators
 open Finset

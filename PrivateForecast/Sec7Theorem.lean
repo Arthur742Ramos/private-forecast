@@ -1,6 +1,8 @@
-import PrivateForecast.Sec7Basic
-import PrivateForecast.LeadingExample
-import PrivateForecast.Transfer
+module
+
+public import PrivateForecast.Sec7Basic
+public import PrivateForecast.LeadingExample
+public import PrivateForecast.Transfer
 
 /-!
 # Section 7: forecasts about one persistent state (Theorem 7.1)
@@ -18,6 +20,9 @@ import PrivateForecast.Transfer
   (`|R_n^fix - maxᵢ ρᵢ| ≤ C e^{-cn}`), `tendsto_fixCost` (`R_n^fix → maxᵢ ρᵢ`).
 * `rho_leading`, `tendsto_fixCost_leading`: in Example 3.5, `ρᵢ = 0` and `R_n^fix → 0`.
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators Topology
 open Finset Filter

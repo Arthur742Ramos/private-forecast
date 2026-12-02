@@ -1,4 +1,6 @@
-import PrivateForecast.AppBCertificate
+module
+
+public import PrivateForecast.AppBCertificate
 
 /-!
 # Appendix B: certificate data for Example 3.5 with two markets (`R₂ = 39/206`)
@@ -16,6 +18,9 @@ restricted to solutions invariant under the flips of each market, the swap of th
 and the swap of the two firms, and made exact with rationals). All finite conditions are
 verified in `ℚ` by kernel evaluation (`decide +kernel`).
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators
 open Finset

@@ -1,4 +1,6 @@
-import PrivateForecast.Defs
+module
+
+public import PrivateForecast.Defs
 
 /-!
 # Realization of compatibility families (Theorem 4.3)
@@ -24,6 +26,9 @@ prior as `source` (`source_prior`, `target_prior`, `source_pos`, `target_pos`); 
 correct with probability `α`) and `marginal_target_ne_of_mem_minimalOut` (laws differ on every
 `E ∈ 𝓗`).
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators
 open Finset

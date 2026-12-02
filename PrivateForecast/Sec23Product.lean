@@ -1,4 +1,6 @@
-import PrivateForecast.UpperBound
+module
+
+public import PrivateForecast.UpperBound
 
 /-!
 # Lemma 2.5 (products) and Remark 2.4
@@ -14,6 +16,9 @@ import PrivateForecast.UpperBound
 * **Remark 2.4(a)** `cost_eq_zero_iff`: `R(μ,ν) = 0 ↔` the grand coalition is compatible
   (individual sufficiency). **Remark 2.4(c)** `cost_triangle`: `R(μ,ξ) ≤ R(μ,ν) + R(ν,ξ)`.
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators
 open Finset

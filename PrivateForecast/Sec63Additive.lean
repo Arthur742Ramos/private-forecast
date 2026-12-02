@@ -1,4 +1,6 @@
-import PrivateForecast.Sec63Tools
+module
+
+public import PrivateForecast.Sec63Tools
 
 /-!
 # Section 6.3: Proposition 6.4 (additive games)
@@ -14,6 +16,9 @@ player choose one action per market and pays the average of the one-market payof
 * `le_fixedMinimum_additive`: lower bound (market projections and their uniform mixture).
 * `additive_games`: Proposition 6.4.
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators
 open Finset

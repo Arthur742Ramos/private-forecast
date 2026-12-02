@@ -1,4 +1,6 @@
-import PrivateForecast.Tails
+module
+
+public import PrivateForecast.Tails
 
 /-!
 # Lower bound of the independent-market limit (Theorem 3.2, lower half)
@@ -10,6 +12,9 @@ always compatible, so its law is a lottery over compatible groups and some playe
 `Ĵ` with probability at most `β`. The tail bounds and the event-transfer lemma then give
 `e_i(Γ, G_i) ≥ L - C e^{-cn}`.
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators
 open Finset

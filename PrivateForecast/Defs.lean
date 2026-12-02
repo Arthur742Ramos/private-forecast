@@ -1,4 +1,6 @@
-import QIS
+module
+
+public import QIS
 
 /-!
 # Basic objects of the paper
@@ -16,6 +18,9 @@ Definitions shared by the rest of the development.
 * `power P n` is the law `μ^{⊗ n}` of `n` independent markets and `marketCost P Q n` is
   `R_n = R(μ^{⊗ n}, ν^{⊗ n})`.
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators
 open Finset

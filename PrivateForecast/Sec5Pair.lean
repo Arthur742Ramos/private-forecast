@@ -1,8 +1,13 @@
-import PrivateForecast.Sec5Basic
+module
+
+public import PrivateForecast.Sec5Basic
 
 /-!
 # Pair-forecast contracts (Proposition 5.1)
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators Topology
 open Finset Filter

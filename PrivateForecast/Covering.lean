@@ -1,4 +1,6 @@
-import PrivateForecast.Defs
+module
+
+public import PrivateForecast.Defs
 
 /-!
 # The covering value `β(𝒞)`
@@ -30,6 +32,9 @@ players, which governs the independent-market limit `L = 1 - β` of the paper
 * Example 4.6, the five-cycle: the family of independent sets of the cycle `C₅` has covering
   value `2/5` (`coverValue_fiveCycle`).
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators
 open Finset

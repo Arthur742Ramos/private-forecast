@@ -1,4 +1,6 @@
-import PrivateForecast.Covering
+module
+
+public import PrivateForecast.Covering
 
 /-!
 # Upper bound of the independent-market limit (Theorem 3.2, upper half)
@@ -9,6 +11,9 @@ let every player of `J` use the product of its witnessing kernels; players outsi
 output a uniformly distributed vector. Each player's simulation error is then at most
 `λ{J ∌ i} (1 - |T_i|^{-n})`, which gives `R_n ≤ L (1 - K^{-n})`.
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators
 open Finset

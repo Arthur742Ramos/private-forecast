@@ -1,6 +1,6 @@
 name = "private-forecast"
 version = "0.1.0"
-defaultTargets = ["PrivateForecast"]
+defaultTargets = ["PrivateForecast", "Challenge", "Solution"]
 
 [leanOptions]
 autoImplicit = false
@@ -12,3 +12,11 @@ rev = "cd4a67a518e8558a037786c8a67b9788b398ec06"
 
 [[lean_lib]]
 name = "PrivateForecast"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

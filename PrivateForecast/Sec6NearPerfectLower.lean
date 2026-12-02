@@ -1,4 +1,6 @@
-import PrivateForecast.Sec6NearPerfect
+module
+
+public import PrivateForecast.Sec6NearPerfect
 
 /-!
 # Proposition 6.3: the lower bound
@@ -14,6 +16,9 @@ firm `i`'s own vector, the markets of `H` are i.i.d. with probability `d` (`sum_
 Under the coupling the common vector satisfies `t_1 = t_2`, so `H ≠ ∅` forces `H` to meet some
 `U_i`, and `E|U_i| ≤ 2 n (1 - α)` (Markov).
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators Topology
 open Finset Filter

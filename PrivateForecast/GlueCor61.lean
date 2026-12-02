@@ -1,5 +1,7 @@
-import PrivateForecast.GlueSec5
-import PrivateForecast.Sec4Realization
+module
+
+public import PrivateForecast.GlueSec5
+public import PrivateForecast.Sec4Realization
 
 /-!
 # Corollary 6.1, second half
@@ -15,6 +17,9 @@ containing every singleton and with `𝓗 ≠ ∅`:
   games of Proposition 5.1 calibrated to `ε_n` (i.e. with `d_n = ∆_n / (2 max_{E∈𝓗}|E|)`)
   and `R_n = R(μ^{⊗n}, ν_{ε_n}^{⊗n})` both converge to `L(𝒟) = 1 - β(𝒟)`.
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators Topology
 open Finset Filter

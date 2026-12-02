@@ -1,5 +1,7 @@
-import PrivateForecast.Sec4Rigidity
-import PrivateForecast.Realization
+module
+
+public import PrivateForecast.Sec4Rigidity
+public import PrivateForecast.Realization
 
 /-!
 # A network of shared forecasts (Section 4.3, Proposition 4.5)
@@ -21,6 +23,9 @@ Main results:
   two members of `J` are adjacent (`network_compatible_iff_isIndepSet`: iff `J` is an
   independent set of `G`).
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators
 open Finset

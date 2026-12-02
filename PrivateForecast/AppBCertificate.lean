@@ -1,4 +1,6 @@
-import PrivateForecast.LeadingExample
+module
+
+public import PrivateForecast.LeadingExample
 
 /-!
 # LP certificates for `η` (Appendix B)
@@ -18,6 +20,9 @@ primal and dual certificates for it.
 All remaining conditions are finite and are checked by kernel computation in `ℚ` in the
 files that use this one.
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators
 open Finset
