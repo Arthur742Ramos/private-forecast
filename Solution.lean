@@ -100,6 +100,37 @@ def IsBinaryForecast (P : Information Bool (I → Bool)) (α : ℝ) : Prop :=
 
 end Binary
 
+section Persistent
+variable {I Ω : Type} [Fintype I] [DecidableEq I] [Fintype Ω]
+  {S T : I → Type} [∀ i, Fintype (S i)] [∀ i, Fintype (T i)]
+  [∀ i, DecidableEq (S i)] [∀ i, DecidableEq (T i)]
+
+/-- `Pn` is the persistent-state law `μ^{(n)}`: one state `θ` is drawn from the prior and every
+player then receives `n` forecasts of it, conditionally independent across periods, each
+period distributed as under `P` given `θ`. -/
+def IsPersistentPower (P : Information Ω ((i : I) → S i)) (n : ℕ)
+    (Pn : Information Ω ((i : I) → Fin n → S i)) : Prop :=
+  ∀ θ s, Pn.weight θ s = P.prior θ * ∏ k, (P.weight θ (fun i ↦ s i k) / P.prior θ)
+
+/-- Player `i`'s one-period forecasting experiment in state `θ`: the conditional law of its
+signal given `θ` (the zero function when `θ` has prior probability zero). -/
+def ownExperiment (P : Information Ω ((i : I) → S i)) (i : I) (θ : Ω) : S i → ℝ :=
+  fun a ↦ (∑ s, if s i = a then P.weight θ s else 0) / P.prior θ
+
+/-- The probability that the predictor `h` recovers player `i`'s target experiment
+`ψᵢ(θ)` from its source experiment `ϕᵢ(θ)`. -/
+def predictionAccuracy (P : Information Ω ((i : I) → S i)) (Q : Information Ω ((i : I) → T i))
+    (i : I) (h : (S i → ℝ) → (T i → ℝ)) : ℝ := by
+  classical
+  exact ∑ θ, if h (ownExperiment P i θ) = ownExperiment Q i θ then P.prior θ else 0
+
+/-- `ρᵢ`: the error of the best prediction of `ψᵢ(θ)` from `ϕᵢ(θ)` (Section 7). -/
+def predictionError (P : Information Ω ((i : I) → S i)) (Q : Information Ω ((i : I) → T i))
+    (i : I) : ℝ :=
+  1 - sSup (Set.range (predictionAccuracy P Q i))
+
+end Persistent
+
 end PrivateForecast.Palomar
 
 namespace PrivateForecast.Palomar
@@ -505,5 +536,221 @@ theorem brierContract {I : Type} [Fintype I] [DecidableEq I] [Nonempty I]
           (G n).follow (Qn n) τ (Classical.arbitrary I) := by
         simp [Game.deviate, Game.follow, Function.update_eq_self]
       linarith
+
+
+section AdditiveBridge
+
+theorem sameOutcome_iff {Ω S T A : Type} [Fintype Ω] [Fintype S] [Fintype T] [Fintype A]
+    (P : Information Ω S) (Q : Information Ω T) (σ : Ω → S → Law A) (τ : Ω → T → Law A) :
+    Comparison.sameOutcome P Q σ τ ↔ Regret.outcome Q τ = Regret.outcome P σ :=
+  ⟨fun h ↦ funext fun ω ↦ funext fun a ↦ h ω a, fun h ω a ↦ congrFun (congrFun h ω) a⟩
+
+theorem reproducible_iff {I Ω T : Type} [Fintype I] [DecidableEq I] [Nonempty I] [Fintype Ω]
+    [Fintype T] {New Act : I → Type} [∀ i, Fintype (New i)] [∀ i, Fintype (Act i)]
+    [∀ i, Nonempty (Act i)] (G : Game I Ω Act) (o : (i : I) → T → New i) (Q : Information Ω T)
+    (ν : Ω → ((i : I) → Act i) → ℝ) (hne : ∃ τ, Regret.outcome Q τ = ν) (e : ℝ) :
+    (∃ τ, Regret.outcome Q τ = ν ∧ ∀ i d, G.deviate o Q τ i d - G.follow Q τ i ≤ e) ↔
+      Regret.fixedMinimum G o Q ν ≤ e := by
+  obtain ⟨τ₀, hτ₀, hmax, hmin⟩ := Regret.fixedMinimum_attained G o Q ν hne
+  constructor
+  · rintro ⟨τ, hτ, hg⟩
+    rw [← hmax]
+    exact (hmin τ hτ).trans ((Regret.maximum_le_iff G o Q τ e).2 hg)
+  · intro h
+    exact ⟨τ₀, hτ₀, (Regret.maximum_le_iff G o Q τ₀ e).1 (hmax.trans_le h)⟩
+
+end AdditiveBridge
+
+theorem additiveGames {I Ω : Type} [Fintype I] [DecidableEq I] [Nonempty I] [Fintype Ω]
+    {S T Act : I → Type} [∀ i, Fintype (S i)] [∀ i, Fintype (T i)] [∀ i, Fintype (Act i)]
+    [∀ i, Nonempty (Act i)] [∀ i, Nonempty (T i)]
+    (G : Game I Ω Act) (P : Information Ω ((i : I) → S i)) (Q : Information Ω ((i : I) → T i))
+    (hprior : P.prior = Q.prior) (σ : Ω → ((i : I) → S i) → Law ((i : I) → Act i))
+    (hσ : G.Obedient (fun i s ↦ s i) P σ) {n : ℕ} (hn : 0 < n)
+    (Pn : Information (Fin n → Ω) ((i : I) → Fin n → S i))
+    (Qn : Information (Fin n → Ω) ((i : I) → Fin n → T i))
+    (hPn : IsMarketPower P n Pn) (hQn : IsMarketPower Q n Qn)
+    (Gn : Game I (Fin n → Ω) (fun i ↦ Fin n → Act i))
+    (hGn : ∀ i θ a, Gn.utility i θ a = (∑ k, G.utility i (θ k) (fun j ↦ a j k)) / n)
+    (σn : (Fin n → Ω) → ((i : I) → Fin n → S i) → Law ((i : I) → Fin n → Act i))
+    (hσn : ∀ θ s a, σn θ s a = ∏ k, σ (θ k) (fun j ↦ s j k) (fun j ↦ a j k)) :
+    Gn.Obedient (fun i s ↦ s i) Pn σn ∧
+      ∀ e : ℝ,
+        (∃ τ, Comparison.sameOutcome P Q σ τ ∧ ∀ i (d : T i → Act i → Act i),
+            G.deviate (fun j t ↦ t j) Q τ i d - G.follow Q τ i ≤ e) ↔
+        (∃ τn, Comparison.sameOutcome Pn Qn σn τn ∧
+          ∀ i (d : (Fin n → T i) → (Fin n → Act i) → Fin n → Act i),
+            Gn.deviate (fun j t ↦ t j) Qn τn i d - Gn.follow Qn τn i ≤ e) := by
+  classical
+  have eG : Gn = Sec63.additive G n := by
+    have he : Gn.utility = (Sec63.additive G n).utility := funext fun i ↦ funext fun θ ↦
+      funext fun a ↦ hGn i θ a
+    cases Gn
+    cases he
+    rfl
+  have eσ : σn = Sec63.prodRule σ n := by
+    funext θ s
+    have he : (σn θ s).weight = (Sec63.prodRule σ n θ s).weight := funext fun a ↦ hσn θ s a
+    generalize σn θ s = l at he
+    cases l
+    cases he
+    rfl
+  subst eG eσ
+  rw [eq_power hPn, eq_power hQn]
+  obtain ⟨hob, heq⟩ := Sec63.additive_games_of_prior G P Q hprior σ hσ hn
+  refine ⟨hob, fun e ↦ ?_⟩
+  let fa : Law ((i : I) → Act i) := point (fun i ↦ Classical.arbitrary (Act i))
+  let C := independentCoupling P Q hprior (point (fun i ↦ Classical.arbitrary (T i)))
+  have hne1 : ∃ τ, Regret.outcome Q τ = Regret.outcome P σ :=
+    ⟨C.rule σ fa, funext fun ω ↦ funext fun a ↦ C.rule_preserves_outcome σ fa ω a⟩
+  obtain ⟨τ1, hτ1⟩ := hne1
+  have hne2 := Sec63.outcome_prodRule_eq P Q σ τ1 hτ1 n
+  simp only [sameOutcome_iff]
+  rw [reproducible_iff G _ Q _ ⟨τ1, hτ1⟩ e,
+    reproducible_iff (Sec63.additive G n) _ (power Q n) _ ⟨_, hne2⟩ e, heq]
+
+
+section PersistentBridge
+open Persistent
+
+theorem law_coe_injective {X : Type} [Fintype X] {a b : Law X} (h : (a : X → ℝ) = b) :
+    a = b := by
+  cases a
+  cases b
+  change _ = _ at h
+  subst h
+  rfl
+
+variable {I Ω : Type} [Fintype I] [DecidableEq I] [Fintype Ω]
+  {S T : I → Type} [∀ i, Fintype (S i)] [∀ i, Fintype (T i)]
+  [∀ i, DecidableEq (S i)] [∀ i, DecidableEq (T i)]
+
+theorem eq_fixPower {P : Information Ω ((i : I) → S i)} {n : ℕ}
+    {Pn : Information Ω ((i : I) → Fin n → S i)} (h : IsPersistentPower P n Pn) :
+    Pn = fixPower P n := by
+  have he : Pn.weight = (fixPower P n).weight := funext fun θ ↦ funext fun s ↦ h θ s
+  cases Pn
+  cases he
+  rfl
+
+theorem ownExperiment_eq [∀ i, Nonempty (S i)] (P : Information Ω ((i : I) → S i)) (i : I) {θ : Ω}
+    (hθ : P.prior θ ≠ 0) : ownExperiment P i θ = ⇑(phi P i θ) := by
+  funext a
+  rw [phi_apply P i hθ]
+  unfold ownExperiment marg
+  congr 1
+
+variable [∀ i, Nonempty (S i)] [∀ i, Nonempty (T i)]
+
+theorem predictionError_eq (P : Information Ω ((i : I) → S i))
+    (Q : Information Ω ((i : I) → T i)) (hprior : P.prior = Q.prior) (i : I) :
+    predictionError P Q i = rho P Q i := by
+  classical
+  have hacc : ∀ h, predictionAccuracy P Q i h =
+      ∑ θ, P.prior θ * (if h ⇑(phi P i θ) = ⇑(phi Q i θ) then 1 else 0) := by
+    intro h
+    unfold predictionAccuracy
+    refine Finset.sum_congr rfl fun θ _ ↦ ?_
+    by_cases hθ : P.prior θ = 0
+    · simp [hθ]
+    · have hθ' : Q.prior θ ≠ 0 := hprior ▸ hθ
+      rw [ownExperiment_eq P i hθ, ownExperiment_eq Q i hθ']
+      split_ifs <;> simp
+  have hub : ∀ h, predictionAccuracy P Q i h ≤ 1 - rho P Q i := by
+    intro h
+    rw [hacc, sum_prior_eq P Q i (fun a b ↦ if h ⇑a = ⇑b then 1 else 0)]
+    refine sum_jointMass_le P Q i _ (fun a b ↦ by split_ifs <;> norm_num) fun a ↦ ?_
+    by_cases hex : ∃ b0 ∈ laws Q i, h ⇑a = ⇑b0
+    · obtain ⟨b0, hb0, hb0e⟩ := hex
+      have hiff : ∀ b : Law (T i), (h ⇑a = ⇑b) ↔ b = b0 := fun b ↦
+        ⟨fun e ↦ law_coe_injective (e.symm.trans hb0e), fun e ↦ e ▸ hb0e⟩
+      simp only [hiff, Finset.sum_ite_eq', hb0, if_true, le_refl]
+    · push Not at hex
+      rw [Finset.sum_eq_zero fun b hb ↦ if_neg (hex b hb)]
+      norm_num
+  let pick : (S i → ℝ) → T i → ℝ := fun f ↦
+    if hf : ∃ a ∈ laws P i, ⇑a = f then ⇑(pred P Q i (Classical.choose hf)) else 0
+  have hpick : ∀ a ∈ laws P i, pick ⇑a = ⇑(pred P Q i a) := by
+    intro a ha
+    have hf : ∃ a' ∈ laws P i, ⇑a' = ⇑a := ⟨a, ha, rfl⟩
+    simp only [pick, dif_pos hf]
+    rw [law_coe_injective (Classical.choose_spec hf).2]
+  have hacc2 : predictionAccuracy P Q i pick = 1 - rho P Q i := by
+    rw [hacc, sum_prior_eq P Q i (fun a b ↦ if pick ⇑a = ⇑b then 1 else 0), rho, sub_sub_cancel]
+    refine Finset.sum_congr rfl fun a ha ↦ ?_
+    rw [bestMass_eq P Q i a]
+    have hiff : ∀ b : Law (T i), (pick ⇑a = ⇑b) ↔ pred P Q i a = b := fun b ↦ by
+      rw [hpick a ha]
+      exact ⟨fun e ↦ law_coe_injective e, fun e ↦ e ▸ rfl⟩
+    simp only [hiff, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, pred_mem, if_true]
+  have hS : sSup (Set.range (predictionAccuracy P Q i)) = 1 - rho P Q i := by
+    apply le_antisymm
+    · exact csSup_le (Set.range_nonempty _) (by rintro _ ⟨h, rfl⟩; exact hub h)
+    · exact le_csSup ⟨1 - rho P Q i, by rintro _ ⟨h, rfl⟩; exact hub h⟩ ⟨pick, hacc2⟩
+  unfold predictionError
+  rw [hS]
+  ring
+
+end PersistentBridge
+
+theorem persistentState {I Ω : Type} [Fintype I] [DecidableEq I] [Nonempty I] [Fintype Ω]
+    {S T : I → Type} [∀ i, Fintype (S i)] [∀ i, Fintype (T i)]
+    [∀ i, DecidableEq (S i)] [∀ i, DecidableEq (T i)]
+    [∀ i, Nonempty (S i)] [∀ i, Nonempty (T i)]
+    (P : Information Ω ((i : I) → S i)) (Q : Information Ω ((i : I) → T i))
+    (hprior : P.prior = Q.prior) :
+    ∃ c > 0, ∃ C > 0,
+      ∀ (Pn : (n : ℕ) → Information Ω ((i : I) → Fin n → S i))
+        (Qn : (n : ℕ) → Information Ω ((i : I) → Fin n → T i)),
+        (∀ n, IsPersistentPower P n (Pn n)) → (∀ n, IsPersistentPower Q n (Qn n)) →
+        (∀ n : ℕ, 1 ≤ n →
+          |cost (Pn n) (Qn n) - univ.sup' univ_nonempty (predictionError P Q)| ≤
+            C * Real.exp (-c * n)) ∧
+        Tendsto (fun n ↦ cost (Pn n) (Qn n)) atTop
+          (𝓝 (univ.sup' univ_nonempty (predictionError P Q))) := by
+  have hm : univ.sup' univ_nonempty (predictionError P Q) = Persistent.maxRho P Q := by
+    unfold Persistent.maxRho
+    congr 1
+    funext i
+    exact predictionError_eq P Q hprior i
+  obtain ⟨c, hc, C, hC, h⟩ := Persistent.persistent_abs P Q hprior
+  refine ⟨c, hc, C, hC, fun Pn Qn hPn hQn ↦ ?_⟩
+  have hseq : (fun n ↦ cost (Pn n) (Qn n)) = Persistent.fixCost P Q := by
+    funext n
+    rw [eq_fixPower (hPn n), eq_fixPower (hQn n)]
+  rw [hm]
+  refine ⟨fun n hn ↦ ?_, ?_⟩
+  · have e : cost (Pn n) (Qn n) = Persistent.fixCost P Q n := congrFun hseq n
+    rw [e]
+    exact h n hn
+  · rw [hseq]
+    exact Persistent.tendsto_fixCost P Q hprior
+
+theorem leadingExamplePersistent (P Q : Information Bool (Fin 2 → Bool))
+    (hP : ∀ θ s, P.weight θ s =
+      1 / 2 * ((if s 0 = θ then 3 / 4 else 1 / 4) * (if s 1 = θ then 3 / 4 else 1 / 4)))
+    (hQ : ∀ θ t, Q.weight θ t =
+      1 / 2 * (if t 0 = t 1 then (if t 0 = θ then 3 / 4 else 1 / 4) else 0))
+    (Pn : (n : ℕ) → Information Bool (Fin 2 → Fin n → Bool))
+    (Qn : (n : ℕ) → Information Bool (Fin 2 → Fin n → Bool))
+    (hPn : ∀ n, IsPersistentPower P n (Pn n)) (hQn : ∀ n, IsPersistentPower Q n (Qn n)) :
+    Tendsto (fun n ↦ cost (Pn n) (Qn n)) atTop (𝓝 0) := by
+  have eP : P = privateForecasts := by
+    have he : P.weight = privateForecasts.weight := funext fun θ ↦ funext fun s ↦ hP θ s
+    cases P
+    cases he
+    rfl
+  have eQ : Q = commonForecast := by
+    have he : Q.weight = commonForecast.weight := funext fun θ ↦ funext fun t ↦ hQ θ t
+    cases Q
+    cases he
+    rfl
+  subst eP eQ
+  have hseq : (fun n ↦ cost (Pn n) (Qn n)) =
+      Persistent.fixCost privateForecasts commonForecast := by
+    funext n
+    rw [eq_fixPower (hPn n), eq_fixPower (hQn n)]
+  rw [hseq]
+  exact Persistent.tendsto_fixCost_leading
 
 end PrivateForecast.Palomar

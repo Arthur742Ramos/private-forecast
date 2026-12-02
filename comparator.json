@@ -10,7 +10,10 @@
     "PrivateForecast.Palomar.limitSpectrum",
     "PrivateForecast.Palomar.auditSharpness",
     "PrivateForecast.Palomar.brierContract_exists",
-    "PrivateForecast.Palomar.brierContract"
+    "PrivateForecast.Palomar.brierContract",
+    "PrivateForecast.Palomar.additiveGames",
+    "PrivateForecast.Palomar.persistentState",
+    "PrivateForecast.Palomar.leadingExamplePersistent"
   ],
   "definition_names": [],
   "permitted_axioms": [

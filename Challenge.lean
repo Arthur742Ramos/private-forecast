@@ -273,6 +273,37 @@ def IsBinaryForecast (P : Information Bool (I → Bool)) (α : ℝ) : Prop :=
 
 end Binary
 
+section Persistent
+variable {I Ω : Type} [Fintype I] [DecidableEq I] [Fintype Ω]
+  {S T : I → Type} [∀ i, Fintype (S i)] [∀ i, Fintype (T i)]
+  [∀ i, DecidableEq (S i)] [∀ i, DecidableEq (T i)]
+
+/-- `Pn` is the persistent-state law `μ^{(n)}`: one state `θ` is drawn from the prior and every
+player then receives `n` forecasts of it, conditionally independent across periods, each
+period distributed as under `P` given `θ`. -/
+def IsPersistentPower (P : Information Ω ((i : I) → S i)) (n : ℕ)
+    (Pn : Information Ω ((i : I) → Fin n → S i)) : Prop :=
+  ∀ θ s, Pn.weight θ s = P.prior θ * ∏ k, (P.weight θ (fun i ↦ s i k) / P.prior θ)
+
+/-- Player `i`'s one-period forecasting experiment in state `θ`: the conditional law of its
+signal given `θ` (the zero function when `θ` has prior probability zero). -/
+def ownExperiment (P : Information Ω ((i : I) → S i)) (i : I) (θ : Ω) : S i → ℝ :=
+  fun a ↦ (∑ s, if s i = a then P.weight θ s else 0) / P.prior θ
+
+/-- The probability that the predictor `h` recovers player `i`'s target experiment
+`ψᵢ(θ)` from its source experiment `ϕᵢ(θ)`. -/
+def predictionAccuracy (P : Information Ω ((i : I) → S i)) (Q : Information Ω ((i : I) → T i))
+    (i : I) (h : (S i → ℝ) → (T i → ℝ)) : ℝ := by
+  classical
+  exact ∑ θ, if h (ownExperiment P i θ) = ownExperiment Q i θ then P.prior θ else 0
+
+/-- `ρᵢ`: the error of the best prediction of `ψᵢ(θ)` from `ϕᵢ(θ)` (Section 7). -/
+def predictionError (P : Information Ω ((i : I) → S i)) (Q : Information Ω ((i : I) → T i))
+    (i : I) : ℝ :=
+  1 - sSup (Set.range (predictionAccuracy P Q i))
+
+end Persistent
+
 /-!
 ## Part 3: advertised results
 -/
@@ -447,6 +478,71 @@ theorem brierContract {I : Type} [Fintype I] [DecidableEq I] [Nonempty I]
       ∃ (i : I) (d : (Fin n → Bool) → (Fin n → Brier.Grid) → Fin n → Brier.Grid),
         limitValue P Q - ε ≤
           (G n).deviate (fun j t ↦ t j) (Qn n) τ i d - (G n).follow (Qn n) τ i := by
+  sorry
+
+
+/-- **Proposition 6.4 (additive games).** Let `σ` be a Bayes correlated equilibrium of a
+one-market game `G` under `P`, where `P` and `Q` share a state prior, and let `n ≥ 1`. In the
+additive block game `Gn`, whose payoff is the average of the one-market payoffs, the product
+rule `σn` (independent copies of `σ` across markets) is a Bayes correlated equilibrium under the
+`n`-market source law, and its outcome can be reproduced under the `n`-market target law with
+all deviation gains at most `e` exactly when the one-market outcome can be reproduced under `Q`
+with all deviation gains at most `e`. Additive games therefore do not amplify the cost. -/
+theorem additiveGames {I Ω : Type} [Fintype I] [DecidableEq I] [Nonempty I] [Fintype Ω]
+    {S T Act : I → Type} [∀ i, Fintype (S i)] [∀ i, Fintype (T i)] [∀ i, Fintype (Act i)]
+    [∀ i, Nonempty (Act i)] [∀ i, Nonempty (T i)]
+    (G : Game I Ω Act) (P : Information Ω ((i : I) → S i)) (Q : Information Ω ((i : I) → T i))
+    (hprior : P.prior = Q.prior) (σ : Ω → ((i : I) → S i) → Law ((i : I) → Act i))
+    (hσ : G.Obedient (fun i s ↦ s i) P σ) {n : ℕ} (hn : 0 < n)
+    (Pn : Information (Fin n → Ω) ((i : I) → Fin n → S i))
+    (Qn : Information (Fin n → Ω) ((i : I) → Fin n → T i))
+    (hPn : IsMarketPower P n Pn) (hQn : IsMarketPower Q n Qn)
+    (Gn : Game I (Fin n → Ω) (fun i ↦ Fin n → Act i))
+    (hGn : ∀ i θ a, Gn.utility i θ a = (∑ k, G.utility i (θ k) (fun j ↦ a j k)) / n)
+    (σn : (Fin n → Ω) → ((i : I) → Fin n → S i) → Law ((i : I) → Fin n → Act i))
+    (hσn : ∀ θ s a, σn θ s a = ∏ k, σ (θ k) (fun j ↦ s j k) (fun j ↦ a j k)) :
+    Gn.Obedient (fun i s ↦ s i) Pn σn ∧
+      ∀ e : ℝ,
+        (∃ τ, Comparison.sameOutcome P Q σ τ ∧ ∀ i (d : T i → Act i → Act i),
+            G.deviate (fun j t ↦ t j) Q τ i d - G.follow Q τ i ≤ e) ↔
+        (∃ τn, Comparison.sameOutcome Pn Qn σn τn ∧
+          ∀ i (d : (Fin n → T i) → (Fin n → Act i) → Fin n → Act i),
+            Gn.deviate (fun j t ↦ t j) Qn τn i d - Gn.follow Qn τn i ≤ e) := by
+  sorry
+
+
+/-- **Theorem 7.1 (persistent state).** If the forecasts in different periods concern one
+persistent state rather than independent states, the replication cost converges exponentially
+fast to `maxᵢ ρᵢ`, the largest error of predicting a player's new one-period experiment from
+its old one. The limit does not depend on how forecasts are correlated across players. -/
+theorem persistentState {I Ω : Type} [Fintype I] [DecidableEq I] [Nonempty I] [Fintype Ω]
+    {S T : I → Type} [∀ i, Fintype (S i)] [∀ i, Fintype (T i)]
+    [∀ i, DecidableEq (S i)] [∀ i, DecidableEq (T i)]
+    [∀ i, Nonempty (S i)] [∀ i, Nonempty (T i)]
+    (P : Information Ω ((i : I) → S i)) (Q : Information Ω ((i : I) → T i))
+    (hprior : P.prior = Q.prior) :
+    ∃ c > 0, ∃ C > 0,
+      ∀ (Pn : (n : ℕ) → Information Ω ((i : I) → Fin n → S i))
+        (Qn : (n : ℕ) → Information Ω ((i : I) → Fin n → T i)),
+        (∀ n, IsPersistentPower P n (Pn n)) → (∀ n, IsPersistentPower Q n (Qn n)) →
+        (∀ n : ℕ, 1 ≤ n →
+          |cost (Pn n) (Qn n) - univ.sup' univ_nonempty (predictionError P Q)| ≤
+            C * Real.exp (-c * n)) ∧
+        Tendsto (fun n ↦ cost (Pn n) (Qn n)) atTop
+          (𝓝 (univ.sup' univ_nonempty (predictionError P Q))) := by
+  sorry
+
+/-- **Section 7, leading example.** With one persistent state, the leading example's cost
+converges to `0`, whereas with independent markets it converges to `1/2`. -/
+theorem leadingExamplePersistent (P Q : Information Bool (Fin 2 → Bool))
+    (hP : ∀ θ s, P.weight θ s =
+      1 / 2 * ((if s 0 = θ then 3 / 4 else 1 / 4) * (if s 1 = θ then 3 / 4 else 1 / 4)))
+    (hQ : ∀ θ t, Q.weight θ t =
+      1 / 2 * (if t 0 = t 1 then (if t 0 = θ then 3 / 4 else 1 / 4) else 0))
+    (Pn : (n : ℕ) → Information Bool (Fin 2 → Fin n → Bool))
+    (Qn : (n : ℕ) → Information Bool (Fin 2 → Fin n → Bool))
+    (hPn : ∀ n, IsPersistentPower P n (Pn n)) (hQn : ∀ n, IsPersistentPower Q n (Qn n)) :
+    Tendsto (fun n ↦ cost (Pn n) (Qn n)) atTop (𝓝 0) := by
   sorry
 
 end PrivateForecast.Palomar
