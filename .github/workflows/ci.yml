@@ -71,7 +71,14 @@ jobs:
         run: python3 scripts/check-lean-sources.py
       - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
         with:
-          build: true
+          build: false
+      - name: Build the memory-heavy certificate module alone
+        # Kernel evaluation of the R_3 certificate (PrivateForecast.AppBLeading3Data) peaks at
+        # about 7.5 GB, so it is built on its own before Lake runs other jobs alongside it;
+        # otherwise the 16 GB runner runs out of memory.
+        run: lake build PrivateForecast.AppBLeading3Data
+      - name: Build the library, Challenge and Solution
+        run: lake build
 
   docs:
     name: Build API documentation
@@ -86,6 +93,14 @@ jobs:
       - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
         with:
           build: false
+      - name: Build the memory-heavy certificate module alone
+        working-directory: docbuild
+        # Kernel evaluation of the R_3 certificate (PrivateForecast.AppBLeading3Data) peaks at
+        # about 7.5 GB, so it is built on its own before Lake runs other jobs alongside it;
+        # otherwise the 16 GB runner runs out of memory.
+        env:
+          MATHLIB_NO_CACHE_ON_UPDATE: "1"
+        run: lake build PrivateForecast.AppBLeading3Data
       - name: Build doc-gen4 output
         working-directory: docbuild
         env:
@@ -119,5 +134,12 @@ jobs:
           sudo apt-get update -qq >/dev/null
           sudo apt-get install -y -qq bubblewrap >/dev/null
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Build the memory-heavy certificate module alone
+        # Kernel evaluation of the R_3 certificate (PrivateForecast.AppBLeading3Data) peaks at
+        # about 7.5 GB, so it is built on its own before Lake runs other jobs alongside it;
+        # otherwise the 16 GB runner runs out of memory.
+        run: |
+          lake exe cache get
+          lake build PrivateForecast.AppBLeading3Data
       - name: Run the toolchain's lake comparator
         run: ./scripts/verify-comparator.sh
