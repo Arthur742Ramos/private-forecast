@@ -23,7 +23,7 @@ theorem one_le_sum₂ {α β : Type} [Fintype α] [Fintype β] (p : α → β �
     [∀ a b, Decidable (p a b)] (h : ∃ a b, p a b) :
     (1 : ℝ) ≤ ∑ a, ∑ b, if p a b then 1 else 0 := by
   obtain ⟨a, b, hab⟩ := h
-  calc (1 : ℝ) = if p a b then 1 else 0 := by rw [if_pos hab]
+  calc (1 : ℝ) = if p a b then 1 else 0 := by rw [ite_eq_left hab]
     _ ≤ ∑ b, if p a b then 1 else 0 :=
         single_le_sum (f := fun b ↦ if p a b then (1 : ℝ) else 0)
           (fun b _ ↦ by split <;> norm_num) (mem_univ b)
@@ -170,8 +170,8 @@ theorem exists_large_error [Nonempty I] [∀ i, Nonempty (T i)] {ξ : ℝ} (hξ 
       ((if θ k = ω ∧ market t k = b then 1 else 0) - Q.weight ω b)|)
     simp only [MS, MT]
     by_cases hG : GoodA P Q ξ (emp θ s t)
-    · simp only [indA, if_pos hG]; linarith
-    · simp only [indA, if_neg hG]
+    · simp only [indA, ite_eq_left hG]; linarith
+    · simp only [indA, ite_eq_right hG]
       rcases not_and_or.mp hG with h1 | h2
       · push Not at h1
         obtain ⟨ω, a, h⟩ := h1
@@ -239,10 +239,10 @@ theorem exists_large_error [Nonempty I] [∀ i, Nonempty (T i)] {ξ : ℝ} (hξ 
       if ξ < |devBblock P i θ s z ω a z₀| then 1 else 0 := by
     intro θ s z
     by_cases hG : ∀ ω a z₀, |devBblock P i θ s z ω a z₀| ≤ ξ
-    · simp only [FB, if_pos hG]
+    · simp only [FB, ite_eq_left hG]
       exact sum_nonneg fun ω _ ↦ sum_nonneg fun a _ ↦ sum_nonneg fun z₀ _ ↦ by
         split <;> norm_num
-    · simp only [FB, if_neg hG]
+    · simp only [FB, ite_eq_right hG]
       push Not at hG
       exact one_le_sum₃ (fun ω a z₀ ↦ ξ < |devBblock P i θ s z ω a z₀|) hG
   have hB : ∑ θ, ∑ s, ∑ z, (power P n).weight θ s * G i (s i) z * FB θ s z ≤

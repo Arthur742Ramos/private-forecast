@@ -39,8 +39,8 @@ theorem ind_lt_le {n : ℕ} (hn : 0 < n) {ξ v : ℝ} :
       rw [abs_mul, abs_of_pos (by positivity : (0 : ℝ) < 1 / n), one_div, inv_mul_eq_div,
         lt_div_iff₀ hn'] at h
       linarith
-    rw [if_pos h, if_pos this]
-  · rw [if_neg h]; split <;> norm_num
+    rw [ite_eq_left h, ite_eq_left this]
+  · rw [ite_eq_right h]; split <;> norm_num
 
 /-- Tail bound for one marginal cell of the empirical law under `μ^{⊗ n}`. -/
 theorem marginal_tail {U : I → Type} [∀ i, Fintype (U i)] [∀ i, DecidableEq (U i)]
@@ -67,8 +67,8 @@ theorem marginal_tail {U : I → Type} [∀ i, Fintype (U i)] [∀ i, DecidableE
       congr 1
       have : (x k = (ω₀, a₀)) ↔ ((x k).1 = ω₀ ∧ (x k).2 = a₀) := Prod.ext_iff
       by_cases h : (x k).1 = ω₀ ∧ (x k).2 = a₀
-      · rw [if_pos (this.mpr h)]; exact if_pos h
-      · rw [if_neg (fun h' ↦ h (this.mp h'))]; exact if_neg h
+      · rw [ite_eq_left (this.mpr h)]; exact ite_eq_left h
+      · rw [ite_eq_right (fun h' ↦ h (this.mp h'))]; exact ite_eq_right h
     simp_rw [e]
     exact ind_lt_le hn
   · simp only [p, f, mul_sub, mul_ite, mul_one, mul_zero, Finset.sum_sub_distrib,
@@ -144,15 +144,15 @@ theorem cellTerm_mean (i : I) (ω₀ : Ω) (a₀ : Profile S) (c : Prop) [Decida
       unfold cellTerm restricted
       by_cases hy : y = (ω₀, a₀)
       · subst hy
-        simp only [hc, and_true, if_true]
+        simp only [hc, and_true, ite_true]
         field_simp
       · by_cases hyi : y.2 i = a₀ i
-        · simp only [hyi, hc, and_self, if_true, if_neg hy]
+        · simp only [hyi, hc, and_self, ite_true, ite_eq_right hy]
           ring
-        · simp only [hyi, false_and, if_false, if_neg hy]
+        · simp only [hyi, false_and, ite_false, ite_eq_right hy]
           ring
     simp_rw [h1]
-    rw [Finset.sum_sub_distrib, Finset.sum_ite_eq', if_pos (mem_univ _), ← Finset.sum_mul,
+    rw [Finset.sum_sub_distrib, Finset.sum_ite_eq', ite_eq_left (mem_univ _), ← Finset.sum_mul,
       ← Finset.sum_div, sum_restricted, div_self hr, one_mul, sub_self]
   · refine sum_eq_zero fun y _ ↦ ?_
     unfold cellTerm restricted
@@ -223,8 +223,8 @@ theorem simulated_tail {n : ℕ} (hn : 0 < n) (i : I) (G : (Fin n → S i) → L
           · rintro ⟨h1, h2⟩; exact Prod.ext h1 h2
           · rintro h; exact ⟨congrArg Prod.fst h, congrArg Prod.snd h⟩
         by_cases h : x k = (ω₀, a₀)
-        · rw [if_pos h, if_pos (hc.mpr h)]; rfl
-        · rw [if_neg h, if_neg (fun h' ↦ h (hc.mp h'))]; rfl
+        · rw [ite_eq_left h, ite_eq_left (hc.mpr h)]; rfl
+        · rw [ite_eq_right h, ite_eq_right (fun h' ↦ h (hc.mp h'))]; rfl
       have := ind_lt_le (n := n) hn (ξ := ξ) (v := n * devBblock P i (fun k ↦ (x k).1)
         ((marketEquiv S n).symm fun k ↦ (x k).2) z ω₀ a₀ z₀)
       rw [← mul_assoc, one_div_mul_cancel (by exact_mod_cast hn.ne'), one_mul] at this

@@ -126,13 +126,13 @@ theorem devB_emp {n : ℕ} (θ : Fin n → Ω) (s : Profile (fun i ↦ Fin n →
     · simp only [and_true]
       by_cases h : θ k = ω' ∧ market s k = a'
       · by_cases h3 : t i k = z₀
-        · simp only [if_pos h, if_pos (show θ k = ω' ∧ market s k = a' ∧ t i k = z₀ from
-            ⟨h.1, h.2, h3⟩), if_pos (show market t k i = z₀ from h3)]
+        · simp only [ite_eq_left h, ite_eq_left (show θ k = ω' ∧ market s k = a' ∧ t i k = z₀ from
+            ⟨h.1, h.2, h3⟩), ite_eq_left (show market t k i = z₀ from h3)]
           ring
-        · simp only [if_neg (show ¬ (θ k = ω' ∧ market s k = a' ∧ t i k = z₀) from
-            fun h' ↦ h3 h'.2.2), if_neg (show ¬ market t k i = z₀ from h3)]
+        · simp only [ite_eq_right (show ¬ (θ k = ω' ∧ market s k = a' ∧ t i k = z₀) from
+            fun h' ↦ h3 h'.2.2), ite_eq_right (show ¬ market t k i = z₀ from h3)]
           ring
-      · simp only [if_neg h, if_neg (show ¬ (θ k = ω' ∧ market s k = a' ∧ t i k = z₀) from
+      · simp only [ite_eq_right h, ite_eq_right (show ¬ (θ k = ω' ∧ market s k = a' ∧ t i k = z₀) from
           fun h' ↦ h ⟨h'.1, h'.2.1⟩)]
         ring
     · intro b _ hb
@@ -168,14 +168,14 @@ theorem devB_emp {n : ℕ} (θ : Fin n → Ω) (s : Profile (fun i ↦ Fin n →
   by_cases h3 : t i k = z₀
   · by_cases h1 : θ k = ω ∧ market s k = a
     · have h2 : s i k = a i := congrFun h1.2 i
-      simp only [if_pos (show θ k = ω ∧ market s k = a ∧ t i k = z₀ from ⟨h1.1, h1.2, h3⟩),
-        if_pos (show s i k = a i ∧ t i k = z₀ from ⟨h2, h3⟩), if_pos h1]
+      simp only [ite_eq_left (show θ k = ω ∧ market s k = a ∧ t i k = z₀ from ⟨h1.1, h1.2, h3⟩),
+        ite_eq_left (show s i k = a i ∧ t i k = z₀ from ⟨h2, h3⟩), ite_eq_left h1]
       ring
-    · simp only [if_neg (show ¬ (θ k = ω ∧ market s k = a ∧ t i k = z₀) from
-        fun h ↦ h1 ⟨h.1, h.2.1⟩), if_neg h1]
+    · simp only [ite_eq_right (show ¬ (θ k = ω ∧ market s k = a ∧ t i k = z₀) from
+        fun h ↦ h1 ⟨h.1, h.2.1⟩), ite_eq_right h1]
       ring
-  · simp only [if_neg (show ¬ (θ k = ω ∧ market s k = a ∧ t i k = z₀) from fun h ↦ h3 h.2.2),
-      if_neg (show ¬ (s i k = a i ∧ t i k = z₀) from fun h ↦ h3 h.2)]
+  · simp only [ite_eq_right (show ¬ (θ k = ω ∧ market s k = a ∧ t i k = z₀) from fun h ↦ h3 h.2.2),
+      ite_eq_right (show ¬ (s i k = a i ∧ t i k = z₀) from fun h ↦ h3 h.2)]
     ring
 
 end Emp
