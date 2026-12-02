@@ -14,6 +14,57 @@ The family $\cC$ contains the empty group and is closed under taking subsets. A 
 
 The number $L$ is the smallest achievable value of $\max_i\lambda\{J\not\ni i\}$: the largest probability with which some player is left out of a randomly chosen compatible group. The maximum defining $\beta$ is attained, since $\Delta(\cC)$ is compact. When every singleton is compatible, $1/\beta$ is the fractional covering number of $I$ by $\cC$ \citep{lovasz1975ratio,scheinerman1997fractional}. Membership of a group in $\cC$ is the feasibility of a finite linear program in $(\gamma,(g_i)_{i\in J})$, and, given $\cC$, $\beta$ is the value of a finite linear program with $0$--$1$ coefficients. In particular, $L$ is rational even when $\mu$ and $\nu$ are not.
 
+\subsection{The leading example}\label{sec:example}
+
+\begin{example}[Private versus common forecasts]\label{ex:two-firm}
+There are two firms and a fair binary demand state. In the source structure each firm receives a forecast that is correct with probability $3/4$, and the two forecast errors are independent given the state. In the target structure both firms observe one common forecast that is correct with probability $3/4$. Each singleton is compatible: set the common forecast equal to that firm's original forecast and draw the other firm's original forecast from its conditional law. The pair is not compatible. The binary channel with accuracy $3/4$ is invertible, so a private kernel that reproduces it must be the identity (\cref{lem:rigidity} below). Compatibility of both firms would therefore force both original forecasts to equal the common one, but the original forecasts differ with probability $2\cdot\frac34\cdot\frac14=\frac38$. Hence $\cC=\{\emptyset,\{1\},\{2\}\}$ and $\beta=\frac12$, and \cref{thm:limit,cor:two-player} below give $R_n\to\frac12$.
+\end{example}
+
+\Cref{tab:two-firm} reports the exact values of $R_n$ for $n\le4$, computed as described in \cref{app:computations}. The upper bound in the table comes from the coupling that makes the common forecast vector equal to one firm's entire vector of original forecasts, with the firm chosen by a fair coin (see the proof of \cref{prop:near-perfect}). It improves on the general bound $\frac12(1-2^{-n})$ of \cref{thm:limit} below. The values approach the limit slowly. Over $n\le4$ the product $\sqrt n\,(\frac12-R_n)$ increases from $0.39$ to $0.46$, so the gap behaves roughly like $n^{-1/2}$ and the exponential regime guaranteed by \cref{thm:limit} is not visible at these sizes. In the reverse direction, replacing a common forecast by independent private forecasts of the same accuracy, the one-market cost is $1/16$, and the limit is again $\frac12$ by the same compatibility argument.
+
+\begin{table}[t]
+\centering
+\caption{Replication cost in the two-firm example (\cref{ex:two-firm})}\label{tab:two-firm}
+\begin{tabular}{@{}r l c c c@{}}
+\toprule
+$n$ & $R_n$ (exact) & $R_n$ (decimal) & $\tfrac12\big(1-(5/8)^n\big)$ & $\sqrt n\,(\tfrac12-R_n)$\\
+\midrule
+1 & $3/28$ & $0.1071$ & $0.1875$ & $0.393$\\
+2 & $39/206$ & $0.1893$ & $0.3047$ & $0.439$\\
+3 & $501541/2126080$ & $0.2359$ & $0.3779$ & $0.457$\\
+4 & $83457711693/310947966464$ & $0.2684$ & $0.4237$ & $0.463$\\
+\midrule
+$\infty$ & $1/2$ & $0.5$ & $0.5$ & \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{minipage}{0.92\textwidth}\footnotesize
+\emph{Notes:} Exact optimal values of the linear program for $\eta_n=R_n$, certified by exact dual solutions (\cref{app:computations}). The fourth column is the upper bound from choosing one firm's forecasts as the common forecast vector.
+\end{minipage}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.78\textwidth, height=5.4cm,
+  xlabel={number of markets $n$}, ylabel={replication cost},
+  xmin=0.5, xmax=10.5, ymin=0, ymax=0.56,
+  xtick={1,...,10}, ytick={0,0.1,0.2,0.3,0.4,0.5},
+  legend pos=south east, legend cell align=left, legend style={font=\footnotesize},
+  grid=major, grid style={gray!20}]
+\addplot[only marks, mark=*, mark size=1.8pt] coordinates {(1,0.107143) (2,0.189320) (3,0.235899) (4,0.268398)};
+\addlegendentry{$R_n$, exact}
+\addplot[domain=1:10, samples=10, mark=o, mark size=1.5pt, dashed] {0.5*(1-(5/8)^x)};
+\addlegendentry{upper bound $\tfrac12(1-(5/8)^n)$}
+\addplot[domain=0.5:10.5, samples=2, thick, gray] {0.5};
+\addlegendentry{limit $L=\tfrac12$}
+\end{axis}
+\end{tikzpicture}
+\caption{Replication cost of replacing independent private forecasts by a common forecast (\cref{ex:two-firm}).}\label{fig:two-firm}
+\end{figure}
+
 \subsection{The limit theorem}
 
 \begin{theorem}[Independent-market limit]\label{thm:limit}
@@ -72,54 +123,3 @@ Combining the two displays, $\max_ie_i(\Gamma,G_i)\ge L-2(d_\mu+d_\nu+\max_id_i)
 (b) The same argument describes all players' errors jointly. Call a vector $v\in[0,1]^I$ \emph{achievable} with $n$ markets if some coupling and kernels give $e_i\le v_i$ for every $i$. Up to exponentially small terms in each coordinate, the achievable vectors are the coordinatewise upward closure of the convex hull of the vectors $(\ind\{i\notin J\})_{i\in I}$, $J\in\cC$. Precisely, for every $n$ and every $\lambda\in\Delta(\cC)$ the vector $(\lambda\{J\not\ni i\}(1-K^{-n}))_{i\in I}$ is achievable, by the construction in the upper bound; conversely, there are $c,C>0$ such that for every $n\ge1$ and every achievable $v$ the vector $v+Ce^{-cn}\mathbf 1$ lies in that upward closure, by the random-group argument with weights on the players and a minimax step. The scalar statement of \cref{thm:limit} concerns the largest coordinate, which is what the regret measures.
 (c) Only the family $\cC$ matters in the limit; the magnitude of the one-market discrepancy does not. \Cref{sec:realization} exploits this to obtain large limits from small perturbations.
 \end{remark}
-
-\subsection{The leading example}\label{sec:example}
-
-\begin{example}[Private versus common forecasts]\label{ex:two-firm}
-There are two firms and a fair binary demand state. In the source structure each firm receives a forecast that is correct with probability $3/4$, and the two forecast errors are independent given the state. In the target structure both firms observe one common forecast that is correct with probability $3/4$. Each singleton is compatible: set the common forecast equal to that firm's original forecast and draw the other firm's original forecast from its conditional law. The pair is not compatible. The binary channel with accuracy $3/4$ is invertible, so a private kernel that reproduces it must be the identity (\cref{lem:rigidity} below). Compatibility of both firms would therefore force both original forecasts to equal the common one, but the original forecasts differ with probability $2\cdot\frac34\cdot\frac14=\frac38$. Hence $\cC=\{\emptyset,\{1\},\{2\}\}$, $\beta=\frac12$, and $R_n\to\frac12$ by \cref{cor:two-player}.
-\end{example}
-
-\Cref{tab:two-firm} reports the exact values of $R_n$ for $n\le4$, computed as described in \cref{app:computations}. The upper bound in the table comes from the coupling that makes the common forecast vector equal to one firm's entire vector of original forecasts, with the firm chosen by a fair coin (see the proof of \cref{prop:near-perfect}). It improves on the bound $\frac12(1-2^{-n})$ of \cref{thm:limit}. The values approach the limit slowly. Over $n\le4$ the product $\sqrt n\,(\frac12-R_n)$ increases from $0.39$ to $0.46$, so the gap behaves roughly like $n^{-1/2}$ and the exponential regime guaranteed by \cref{thm:limit} is not visible at these sizes. In the reverse direction, replacing a common forecast by independent private forecasts of the same accuracy, the one-market cost is $1/16$, and the limit is again $\frac12$ by the same compatibility argument.
-
-\begin{table}[t]
-\centering
-\caption{Replication cost in the two-firm example (\cref{ex:two-firm})}\label{tab:two-firm}
-\begin{tabular}{@{}r l c c c@{}}
-\toprule
-$n$ & $R_n$ (exact) & $R_n$ (decimal) & $\tfrac12\big(1-(5/8)^n\big)$ & $\sqrt n\,(\tfrac12-R_n)$\\
-\midrule
-1 & $3/28$ & $0.1071$ & $0.1875$ & $0.393$\\
-2 & $39/206$ & $0.1893$ & $0.3047$ & $0.439$\\
-3 & $501541/2126080$ & $0.2359$ & $0.3779$ & $0.457$\\
-4 & $83457711693/310947966464$ & $0.2684$ & $0.4237$ & $0.463$\\
-\midrule
-$\infty$ & $1/2$ & $0.5$ & $0.5$ & \\
-\bottomrule
-\end{tabular}
-
-\medskip
-\begin{minipage}{0.92\textwidth}\footnotesize
-\emph{Notes:} Exact optimal values of the linear program for $\eta_n=R_n$, certified by exact dual solutions (\cref{app:computations}). The fourth column is the upper bound from choosing one firm's forecasts as the common forecast vector.
-\end{minipage}
-\end{table}
-
-\begin{figure}[t]
-\centering
-\begin{tikzpicture}
-\begin{axis}[
-  width=0.78\textwidth, height=5.4cm,
-  xlabel={number of markets $n$}, ylabel={replication cost},
-  xmin=0.5, xmax=10.5, ymin=0, ymax=0.56,
-  xtick={1,...,10}, ytick={0,0.1,0.2,0.3,0.4,0.5},
-  legend pos=south east, legend cell align=left, legend style={font=\footnotesize},
-  grid=major, grid style={gray!20}]
-\addplot[only marks, mark=*, mark size=1.8pt] coordinates {(1,0.107143) (2,0.189320) (3,0.235899) (4,0.268398)};
-\addlegendentry{$R_n$, exact}
-\addplot[domain=1:10, samples=10, mark=o, mark size=1.5pt, dashed] {0.5*(1-(5/8)^x)};
-\addlegendentry{upper bound $\tfrac12(1-(5/8)^n)$}
-\addplot[domain=0.5:10.5, samples=2, thick, gray] {0.5};
-\addlegendentry{limit $L=\tfrac12$}
-\end{axis}
-\end{tikzpicture}
-\caption{Replication cost of replacing independent private forecasts by a common forecast (\cref{ex:two-firm}).}\label{fig:two-firm}
-\end{figure}

@@ -54,3 +54,13 @@ symbols. Against the source, these are already correct:
 - **Theorem 3.2, lower bound:** the formal proof uses c = ξ²/2, a cruder Hoeffding range, rather
   than the paper's c = 2ξ². This is fine for "there are constants".
 - **Theorem 7.1:** ρᵢ = 0 in the leading example needs only that ϕᵢ is one-to-one.
+
+## Title, abstract length and order of Section 3
+
+- **Title:** now *The Incentive Cost of Correlated Forecasts: Reproducing Bayes Correlated
+  Equilibrium Outcomes across Independent Markets*. The old title, *Private Forecasts across
+  Independent Markets*, named the setting but not the result.
+- **Abstract:** cut to about 150 words, the limit at Econometrica and Theoretical Economics.
+- **Keywords:** "common data sources" is added and "independent repetition" is dropped.
+- **Section 3:** the leading example (§3.2) now comes before the limit theorem (§3.3), so the
+  formula is met first in a concrete case.
