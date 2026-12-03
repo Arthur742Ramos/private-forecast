@@ -16,13 +16,13 @@ lake build
 The repository follows the layout of the
 [Palomar starter template](https://github.com/PalomarRegistry/PalomarTemplate).
 
-- `Challenge.lean` is the statement surface a reader audits. It imports only Mathlib and
+- `PrivateForecastPalomar/Challenge.lean` is the statement surface a reader audits. It imports only Mathlib and
   states twelve results in namespace `PrivateForecast.Palomar`. Part 1 repeats, verbatim, the
   statement surface of the companion library (information structures, couplings, games,
   obedience, exact reproduction and the replication cost). Part 2 defines compatibility, the
   covering value, the limit `L` and the n-market and persistent-state laws. Part 3 states the
   results.
-- `Solution.lean` repeats the Part 2 definitions, identifies them with the library's, and
+- `PrivateForecastPalomar/Solution.lean` repeats the Part 2 definitions, identifies them with the library's, and
   proves every advertised statement from the library.
 - `comparator.json` lists the twelve advertised theorems and the permitted axioms
   (`propext`, `Quot.sound`, `Classical.choice`).
@@ -75,9 +75,9 @@ then open the [submission form](https://submit.palomar-registry.org/) with the f
 40-character SHA of the commit to submit.
 
 - The toolchain is `leanprover/lean4:v4.35.0`.
-- Every Lean file uses the module system. The library and `Solution.lean` contain no `sorry`, no
+- Every Lean file uses the module system. The library and `PrivateForecastPalomar/Solution.lean` contain no `sorry`, no
   `native_decide` and no custom axioms; the only `sorry`s are the deliberate statement-only ones
-  in `Challenge.lean`. Every main theorem depends only on `propext`, `Classical.choice` and
+  in `PrivateForecastPalomar/Challenge.lean`. Every main theorem depends only on `propext`, `Classical.choice` and
   `Quot.sound`.
 - The finite certificates of Appendix B are checked by `decide +kernel` on rational arithmetic,
   which adds no axioms.

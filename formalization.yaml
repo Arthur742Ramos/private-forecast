@@ -69,12 +69,12 @@ related_formalizations:
       Pinned at commit cd4a67a518e8558a037786c8a67b9788b398ec06. That library proves that the
       replication cost equals the optimal joint simulation error (Theorem 2.3 of the paper)
       and supplies the definitions of information structures, couplings, games, obedience and
-      exact reproduction. Part 1 of Challenge.lean repeats its statement surface verbatim.
+      exact reproduction. Part 1 of PrivateForecastPalomar/Challenge.lean repeats its statement surface verbatim.
 
 status:
   scope: >-
     Finite state, signal, player and action sets with a common prior; payoffs in [0,1];
-    real-valued probabilities. Challenge.lean advertises twelve statements: Theorem 3.2 (both
+    real-valued probabilities. PrivateForecastPalomar/Challenge.lean advertises twelve statements: Theorem 3.2 (both
     bounds and convergence), Corollary 3.3, the leading example (compatibility, R_1 = 3/28,
     reverse cost 1/16, R_2, R_3, limit 1/2), Theorem 4.3, Corollary 4.4 (possible limits and
     audits), Proposition 5.2 (existence of the Brier contract, strict truthfulness, obedience,
@@ -131,10 +131,10 @@ review:
   status: self-assessed
   reviewers: [none]
   notes: >-
-    lake comparator accepts Solution.lean against Challenge.lean with Lean's kernel and the
+    lake comparator accepts PrivateForecastPalomar/Solution.lean against PrivateForecastPalomar/Challenge.lean with Lean's kernel and the
     toolchain's independent kernels nanoda and con-ron, using only propext, Classical.choice
     and Quot.sound. The agent checked the advertised statements against the paper; the
-    author's own audit of Challenge.lean is pending. No independent mathematical review has
+    author's own audit of PrivateForecastPalomar/Challenge.lean is pending. No independent mathematical review has
     been performed.
 
 alignment:
@@ -142,62 +142,62 @@ alignment:
   statements:
     - source: Section 2.3 (independent markets)
       lean: PrivateForecast.Palomar.marketPower_exists
-      module: Challenge
+      module: PrivateForecastPalomar.Challenge
       status: proved
       note: The n-market law exists for every n.
     - source: Theorem 3.2
       lean: PrivateForecast.Palomar.independentMarketLimit
-      module: Challenge
+      module: PrivateForecastPalomar.Challenge
       status: proved
       note: Both bounds for n ≥ 1 and convergence to the limit.
     - source: Corollary 3.3
       lean: PrivateForecast.Palomar.twoPlayerTrichotomy
-      module: Challenge
+      module: PrivateForecastPalomar.Challenge
       status: proved
       note: The three cases with two players.
     - source: Example 3.5, Remark 2.4(b) and Appendix B
       lean: PrivateForecast.Palomar.leadingExample
-      module: Challenge
+      module: PrivateForecastPalomar.Challenge
       status: proved
       note: Compatibility, R_1 = 3/28, reverse cost 1/16, R_2 = 39/206, R_3 = 501541/2126080, limit 1/2.
     - source: Theorem 4.3
       lean: PrivateForecast.Palomar.realization
-      module: Challenge
+      module: PrivateForecastPalomar.Challenge
       status: proved
       note: Stated existentially for every total-variation radius.
     - source: Corollary 4.4(a), (b)
       lean: PrivateForecast.Palomar.limitSpectrum
-      module: Challenge
+      module: PrivateForecastPalomar.Challenge
       status: proved
       note: Every rational limit in [0,1) from nearby binary forecasting structures.
     - source: Corollary 4.4(c)
       lean: PrivateForecast.Palomar.auditSharpness
-      module: Challenge
+      module: PrivateForecastPalomar.Challenge
       status: proved
       note: Groups of at most k of m players keep their joint experiments while the limit is 1 - k/m.
     - source: Proposition 5.2, payments
       lean: PrivateForecast.Palomar.brierContract_exists
-      module: Challenge
+      module: PrivateForecastPalomar.Challenge
       status: proved
       note: The universal Brier contract is a family of games with payoffs in [0,1].
     - source: Proposition 5.2
       lean: PrivateForecast.Palomar.brierContract
-      module: Challenge
+      module: PrivateForecastPalomar.Challenge
       status: proved
       note: Strict truthfulness, obedience and the asymptotic lower bound on deviation gains.
     - source: Proposition 6.4
       lean: PrivateForecast.Palomar.additiveGames
-      module: Challenge
+      module: PrivateForecastPalomar.Challenge
       status: proved
       note: Additive block games have the one-market minimal regret.
     - source: Theorem 7.1
       lean: PrivateForecast.Palomar.persistentState
-      module: Challenge
+      module: PrivateForecastPalomar.Challenge
       status: proved
       note: Two-sided exponential bound and convergence to the largest prediction error.
     - source: Section 7, leading example
       lean: PrivateForecast.Palomar.leadingExamplePersistent
-      module: Challenge
+      module: PrivateForecastPalomar.Challenge
       status: proved
       note: With one persistent state the leading example's cost tends to 0.
 

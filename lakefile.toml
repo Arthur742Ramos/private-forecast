@@ -15,8 +15,8 @@ name = "PrivateForecast"
 
 [[lean_lib]]
 name = "Challenge"
-roots = ["Challenge"]
+roots = ["PrivateForecastPalomar.Challenge"]
 
 [[lean_lib]]
 name = "Solution"
-roots = ["Solution"]
+roots = ["PrivateForecastPalomar.Solution"]

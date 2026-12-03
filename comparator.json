@@ -1,6 +1,6 @@
 {
-  "challenge_module": "Challenge",
-  "solution_module": "Solution",
+  "challenge_module": "PrivateForecastPalomar.Challenge",
+  "solution_module": "PrivateForecastPalomar.Solution",
   "theorem_names": [
     "PrivateForecast.Palomar.marketPower_exists",
     "PrivateForecast.Palomar.independentMarketLimit",
