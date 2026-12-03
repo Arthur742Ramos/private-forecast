@@ -1,5 +1,7 @@
-import PrivateForecast.Separation
-import PrivateForecast.Hoeffding
+module
+
+public import PrivateForecast.Separation
+public import PrivateForecast.Hoeffding
 
 /-!
 # Tools for the lower bound of Theorem 3.2
@@ -10,6 +12,9 @@ import PrivateForecast.Hoeffding
 * `concentration`: a two-sided Hoeffding bound for centred `[-1, 1]`-valued independent
   coordinates, in the form used below.
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators
 open Finset

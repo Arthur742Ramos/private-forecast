@@ -1,4 +1,6 @@
-import PrivateForecast.Hoeffding
+module
+
+public import PrivateForecast.Hoeffding
 
 /-!
 # A universal Brier contract (Proposition 5.2)
@@ -19,6 +21,9 @@ Fix an accuracy `α ∈ (1/2, 1)` and put `κ = (2α - 1)² / 4`, `ℓ* = α (1 
   optimal report.
 -/
 
+@[expose] public section
+
+
 open scoped BigOperators
 open Finset
 
@@ -32,6 +37,14 @@ inductive Grid
   | mid
   | high
   deriving DecidableEq
+
+instance : Fintype Grid :=
+  Fintype.ofList [.low, .mid, .high] fun
+    | .low => List.mem_cons_self
+    | .mid => List.mem_cons_of_mem _ List.mem_cons_self
+    | .high => List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self)
+
+instance : Nonempty Grid := ⟨.mid⟩
 
 /-- Numerical value of a grid point. -/
 def Grid.val (α : ℝ) : Grid → ℝ

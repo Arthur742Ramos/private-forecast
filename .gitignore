@@ -1,2 +1,4 @@
-.lake/
+/.cache/
+/.lake/
+/docbuild/.lake/
 __pycache__/

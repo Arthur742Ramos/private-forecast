@@ -1,5 +1,7 @@
-import PrivateForecast.Defs
-import PrivateForecast.Hoeffding
+module
+
+public import PrivateForecast.Defs
+public import PrivateForecast.Hoeffding
 
 /-!
 # Section 7: the persistent-state model (definitions and tools)
@@ -17,6 +19,9 @@ import PrivateForecast.Hoeffding
   sample `x` (ties broken arbitrarily), and `classify_error`: its error probability is
   exponentially small (Hoeffding).
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators
 open Finset

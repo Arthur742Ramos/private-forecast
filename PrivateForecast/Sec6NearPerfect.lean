@@ -1,4 +1,6 @@
-import PrivateForecast.Sec6Tools
+module
+
+public import PrivateForecast.Sec6Tools
 
 /-!
 # Section 6.2: an exact transition near perfect forecasts (Proposition 6.3)
@@ -18,6 +20,9 @@ Let `d = 2 α (1 - α)` be the probability that the two private forecasts disagr
 * `tendsto_nearPerfect`: **Proposition 6.3.** If `α_n = 1 - q_n` with `n q_n → λ` then
   `R_n → ½ (1 - e^{-2λ})`.
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators Topology
 open Finset Filter

@@ -1,6 +1,8 @@
-import PrivateForecast.Covering
-import PrivateForecast.Sec23LP
-import Mathlib.Combinatorics.SimpleGraph.Clique
+module
+
+public import PrivateForecast.Covering
+public import PrivateForecast.Sec23LP
+public import Mathlib.Combinatorics.SimpleGraph.Clique
 
 /-!
 # Section 3.1: attainment and rationality of `β`, fractional covering number
@@ -22,6 +24,9 @@ For a family `𝒞` of groups of a finite player set:
   `L = 1 - 1 / χ_f(G)` (combinatorial part of Proposition 4.5);
   `fracCoverNumber_fiveCycle`: `χ_f(C₅) = 5/2`.
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators
 open Finset

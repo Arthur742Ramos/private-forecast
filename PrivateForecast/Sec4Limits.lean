@@ -1,5 +1,7 @@
-import PrivateForecast.Sec4Realization
-import PrivateForecast.Corollaries
+module
+
+public import PrivateForecast.Sec4Realization
+public import PrivateForecast.Corollaries
 
 /-!
 # Corollary 4.4: possible limits and audits (realization parts)
@@ -14,6 +16,9 @@ import PrivateForecast.Corollaries
 * `sharp_D` (**(c)**, sharpness): for `𝒟_k` the bound `1 - k/m` is the limit, although every
   group of at most `k` players has an unchanged joint law and both structures have full support.
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators Topology
 open Finset Filter

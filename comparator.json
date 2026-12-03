@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PrivateForecast.Palomar.marketPower_exists",
+    "PrivateForecast.Palomar.independentMarketLimit",
+    "PrivateForecast.Palomar.twoPlayerTrichotomy",
+    "PrivateForecast.Palomar.leadingExample",
+    "PrivateForecast.Palomar.realization",
+    "PrivateForecast.Palomar.limitSpectrum",
+    "PrivateForecast.Palomar.auditSharpness",
+    "PrivateForecast.Palomar.brierContract_exists",
+    "PrivateForecast.Palomar.brierContract",
+    "PrivateForecast.Palomar.additiveGames",
+    "PrivateForecast.Palomar.persistentState",
+    "PrivateForecast.Palomar.leadingExamplePersistent"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

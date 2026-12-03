@@ -1,6 +1,8 @@
-import PrivateForecast.LeadingExample
-import PrivateForecast.Limit
-import PrivateForecast.Transfer
+module
+
+public import PrivateForecast.LeadingExample
+public import PrivateForecast.Limit
+public import PrivateForecast.Transfer
 
 /-!
 # Section 6: general tools
@@ -14,6 +16,9 @@ import PrivateForecast.Transfer
 * `sum_sq_div_power`: `Σ (ν^{⊗n})² / μ^{⊗n} = (Σ ν² / μ)^n`.
 * `marketCost_le_chi`: `R_n ≤ ½ √((1 + χ²(ν ‖ μ))^n - 1)` for `μ` of full support.
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators
 open Finset

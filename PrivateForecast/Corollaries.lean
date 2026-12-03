@@ -1,4 +1,6 @@
-import PrivateForecast.Limit
+module
+
+public import PrivateForecast.Limit
 
 /-!
 # Corollaries 3.3 and 4.4
@@ -9,6 +11,9 @@ import PrivateForecast.Limit
   `R_n ≤ 1 - k/m` for every `n`; if the compatible groups are exactly the groups of size at most
   `k` (the family `𝒟_k`), then `R_n → 1 - k/m`.
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators Topology
 open Finset Filter

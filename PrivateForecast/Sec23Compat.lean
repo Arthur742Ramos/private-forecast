@@ -1,5 +1,7 @@
-import PrivateForecast.Corollaries
-import PrivateForecast.Limit
+module
+
+public import PrivateForecast.Corollaries
+public import PrivateForecast.Limit
 
 /-!
 # Section 3.1: compatible singletons; Theorem 3.2: `R_n < L`
@@ -15,6 +17,9 @@ import PrivateForecast.Limit
   alphabet is a singleton (`K = 1`), the grand coalition is compatible and `L = 0`.
 * `marketCost_lt_limitValue`: **Theorem 3.2 add-on**, `R_n < L` for every `n` whenever `L > 0`.
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators
 open Finset

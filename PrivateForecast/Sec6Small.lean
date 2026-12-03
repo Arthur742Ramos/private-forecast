@@ -1,5 +1,7 @@
-import PrivateForecast.Sec6Tools
-import PrivateForecast.Realization
+module
+
+public import PrivateForecast.Sec6Tools
+public import PrivateForecast.Realization
 
 /-!
 # Section 6.1: small perturbations (Corollary 6.1, first half; Remark 6.2)
@@ -21,6 +23,9 @@ The proof uses `TV ≤ ½ √χ²` (Cauchy–Schwarz) and the exact tensorizatio
 `1 + χ²(ν^{⊗n} ‖ μ^{⊗n}) = (1 + χ²(ν ‖ μ))^n` in place of Pinsker's inequality and the
 additivity of relative entropy.
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators Topology
 open Finset Filter

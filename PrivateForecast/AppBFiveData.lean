@@ -1,5 +1,7 @@
-import PrivateForecast.AppBCertificate
-import PrivateForecast.Sec4FiveCycle
+module
+
+public import PrivateForecast.AppBCertificate
+public import PrivateForecast.Sec4FiveCycle
 
 /-!
 # Appendix B: certificate data for the five-cycle (`R₁ = 9/4720`)
@@ -15,6 +17,9 @@ The tables were computed by `scripts/appb_gen.py five` (an LP solved in floating
 exact with rationals and invariant under the dihedral symmetries and the flip). All finite
 conditions are verified in `ℚ` by kernel evaluation (`decide +kernel`), then cast to `ℝ`.
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators
 open Finset

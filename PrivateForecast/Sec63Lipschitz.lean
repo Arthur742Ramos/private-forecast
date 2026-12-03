@@ -1,4 +1,6 @@
-import PrivateForecast.Sec63Additive
+module
+
+public import PrivateForecast.Sec63Additive
 
 /-!
 # Section 6.3: Proposition 6.5 (Lipschitz block games)
@@ -24,6 +26,9 @@ block deviation payoff by `n · (C/n) · 2 e_i`; in the replacement world the bl
 a randomized source deviation (`randomized_le_follow`), so it gains nothing; and the follow
 payoff is exactly the source one.
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators
 open Finset

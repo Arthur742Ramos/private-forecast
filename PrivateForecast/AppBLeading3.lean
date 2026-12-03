@@ -1,5 +1,7 @@
-import PrivateForecast.AppBLeading3Data
-import PrivateForecast.UpperBound
+module
+
+public import PrivateForecast.AppBLeading3Data
+public import PrivateForecast.UpperBound
 
 /-!
 # Appendix B: Example 3.5 with three markets (`R₃ = 501541/2126080`)
@@ -10,6 +12,9 @@ evaluation in `ℚ`) are in `PrivateForecast/AppBLeading3Data.lean`; here they a
 Since `ν^{⊗3}(θ, t) = 0` unless `t₀ = t₁`, the coupling and the potential `ψ` are supported on
 the diagonal `t = (u, u)`.
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators
 open Finset

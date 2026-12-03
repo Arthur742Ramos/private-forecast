@@ -1,5 +1,7 @@
-import PrivateForecast.Limit
-import PrivateForecast.UpperBound
+module
+
+public import PrivateForecast.Limit
+public import PrivateForecast.UpperBound
 
 /-!
 # Remark 3.4(b): achievable error vectors
@@ -24,6 +26,9 @@ point mass recovers nothing new; the scalar bound is the case of the worst playe
 `exists_lottery_miss_le`: the law of the random group `Ĵ` of the lower-bound proof is a lottery on
 `𝒞` that misses every player `i` with probability at most `e_i + C e^{-cn}`.
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators
 open Finset

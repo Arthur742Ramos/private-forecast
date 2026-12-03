@@ -1,5 +1,7 @@
-import PrivateForecast.Limit
-import PrivateForecast.Contracts
+module
+
+public import PrivateForecast.Limit
+public import PrivateForecast.Contracts
 
 /-!
 # Section 5: common tools
@@ -7,6 +9,9 @@ import PrivateForecast.Contracts
 * `sum_power_reindex`, `power_tail_lower`, `power_tail_upper`: Hoeffding bounds for empirical
   averages of a `[0,1]`-valued market statistic under `μ^{⊗n}`.
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators Topology
 open Finset Filter

@@ -1,4 +1,6 @@
-import PrivateForecast.AppBCertificate
+module
+
+public import PrivateForecast.AppBCertificate
 
 /-!
 # Appendix B: certificate data for Example 3.5 with three markets (`R₃ = 501541/2126080`)
@@ -13,6 +15,9 @@ exactly. Since `ν^{⊗3}` vanishes unless both firms see the same common-foreca
 coupling and `ψ` are stored on the diagonal `t = (u, u)` only. All finite conditions are
 verified in `ℚ` by kernel evaluation (`decide +kernel`).
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators
 open Finset

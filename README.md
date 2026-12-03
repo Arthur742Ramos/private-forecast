@@ -11,9 +11,74 @@ R = η) and supplies the definitions of games, obedience, reproduction and regre
 lake build
 ```
 
+## Palomar submission
+
+The repository follows the layout of the
+[Palomar starter template](https://github.com/PalomarRegistry/PalomarTemplate).
+
+- `Challenge.lean` is the statement surface a reader audits. It imports only Mathlib and
+  states twelve results in namespace `PrivateForecast.Palomar`. Part 1 repeats, verbatim, the
+  statement surface of the companion library (information structures, couplings, games,
+  obedience, exact reproduction and the replication cost). Part 2 defines compatibility, the
+  covering value, the limit `L` and the n-market and persistent-state laws. Part 3 states the
+  results.
+- `Solution.lean` repeats the Part 2 definitions, identifies them with the library's, and
+  proves every advertised statement from the library.
+- `comparator.json` lists the twelve advertised theorems and the permitted axioms
+  (`propext`, `Quot.sound`, `Classical.choice`).
+- `formalization.yaml` records the description, sources, scope, automation disclosure,
+  fidelity notes and the alignment of each advertised statement with the paper.
+- `docbuild/` is the nested doc-gen4 project, and `.github/workflows/ci.yml` builds the
+  project and the documentation and runs the checks below.
+
+| Advertised statement | Paper |
+|---|---|
+| `marketPower_exists` | §2.3, the n-market law exists |
+| `independentMarketLimit` | Theorem 3.2 |
+| `twoPlayerTrichotomy` | Corollary 3.3 |
+| `leadingExample` | Example 3.5, Remark 2.4(b), Appendix B (R₁, R₂, R₃, reverse cost, limit) |
+| `realization` | Theorem 4.3 |
+| `limitSpectrum` | Corollary 4.4(a), (b) |
+| `auditSharpness` | Corollary 4.4(c) |
+| `brierContract_exists`, `brierContract` | Proposition 5.2 |
+| `additiveGames` | Proposition 6.4 |
+| `persistentState` | Theorem 7.1 |
+| `leadingExamplePersistent` | §7, leading example |
+
+Checks to run before submitting (Linux, with `bwrap` installed for the comparator sandbox):
+
+```bash
+python3 scripts/check-lean-sources.py
+```
+
+```bash
+lake build
+```
+
+```bash
+(cd docbuild && lake build PrivateForecast:docs Challenge:docs Solution:docs)
+```
+
+```bash
+ruby scripts/validate-formalization.rb
+```
+
+```bash
+./scripts/verify-comparator.sh
+```
+
+The last command runs `lake comparator` with Lean's kernel and the toolchain's independent
+kernels nanoda and con-ron, as Palomar does. The three scripts are copied from the Palomar
+template. To submit, read the
+[Palomar submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md),
+then open the [submission form](https://submit.palomar-registry.org/) with the full
+40-character SHA of the commit to submit.
+
 - The toolchain is `leanprover/lean4:v4.35.0`.
-- The package contains no `sorry`, no `native_decide` and no custom axioms. Every main theorem
-  depends only on `propext`, `Classical.choice` and `Quot.sound`.
+- Every Lean file uses the module system. The library and `Solution.lean` contain no `sorry`, no
+  `native_decide` and no custom axioms; the only `sorry`s are the deliberate statement-only ones
+  in `Challenge.lean`. Every main theorem depends only on `propext`, `Classical.choice` and
+  `Quot.sound`.
 - The finite certificates of Appendix B are checked by `decide +kernel` on rational arithmetic,
   which adds no axioms.
 

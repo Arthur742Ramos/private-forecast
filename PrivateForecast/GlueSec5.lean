@@ -1,5 +1,7 @@
-import PrivateForecast.Sec4Rigidity
-import PrivateForecast.Sec5Brier
+module
+
+public import PrivateForecast.Sec4Rigidity
+public import PrivateForecast.Sec5Brier
 
 /-!
 # Gluing for Section 5: unconditional Propositions 5.1 and 5.2(ii)
@@ -15,6 +17,9 @@ derive it from `compatible_of_margAt_eq` (Sec4Rigidity) and state the main resul
 * `Delta_pos'`, `dist_pos'`, `pairMinRegret_bounds'`, `tendsto_pairMinRegret'`,
   `tendsto_brierMinRegret'`: Propositions 5.1 and 5.2(ii) without `hglue`.
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators Topology
 open Finset Filter

@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Hoeffding's inequality with finite weights
@@ -15,6 +17,9 @@ across independent markets*. Coordinate `k` takes values in a finite type `X k` 
 * `hoeffding_average`, `hoeffding_average_lower`: the corollary for averages of
   `[0,1]`-valued coordinates, `exp(-2 n ξ²)`.
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators
 open Finset MeasureTheory ProbabilityTheory

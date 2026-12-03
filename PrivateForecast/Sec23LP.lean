@@ -1,6 +1,8 @@
-import PrivateForecast.Defs
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+module
+
+public import PrivateForecast.Defs
+public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-!
 # Linear programs with rational data have rational optimal values
@@ -16,6 +18,9 @@ coefficients; in particular `L` is rational").
   the maximum value is rational. The proof moves an optimal point to one with a maximal set of
   tight constraints (a vertex).
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators
 open Finset Matrix

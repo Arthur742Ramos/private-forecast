@@ -1,8 +1,13 @@
-import PrivateForecast.Sec5Pair
+module
+
+public import PrivateForecast.Sec5Pair
 
 /-!
 # The universal Brier contract, part (ii) (Proposition 5.2(ii))
 -/
+
+@[expose] public section
+
 
 open scoped BigOperators Topology
 open Finset Filter
@@ -13,9 +18,7 @@ open QIS
 
 namespace Brier
 
-instance : Fintype Grid := ⟨{.low, .mid, .high}, by intro x; cases x <;> simp⟩
 
-instance : Nonempty Grid := ⟨.mid⟩
 
 theorem posterior_injective {n : ℕ} : Function.Injective (posterior (n := n)) := by
   intro r r' h
