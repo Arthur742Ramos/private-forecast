@@ -5,9 +5,9 @@ public import PrivateForecast
 /-!
 # Proofs of the advertised statements
 
-The definitions of `Challenge.lean`, Part 2, are repeated verbatim below. Each is identified
+The definitions of `PrivateForecastPalomar/Challenge.lean`, Part 2, are repeated verbatim below. Each is identified
 with the corresponding definition of the library `PrivateForecast`, and the advertised theorems
-are derived from the library results. Part 1 of `Challenge.lean` comes from the companion
+are derived from the library results. Part 1 of `PrivateForecastPalomar/Challenge.lean` comes from the companion
 library `QIS`, imported through `PrivateForecast`.
 -/
 
