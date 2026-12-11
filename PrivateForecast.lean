@@ -11,6 +11,9 @@ public import PrivateForecast.AppCApprox
 public import PrivateForecast.AppCApproxExamples
 public import PrivateForecast.AppCApproxMarkets
 public import PrivateForecast.AppCBCE
+public import PrivateForecast.AppCDual
+public import PrivateForecast.AppCPrice
+public import PrivateForecast.AppCProperties
 public import PrivateForecast.Contracts
 public import PrivateForecast.Corollaries
 public import PrivateForecast.Covering
