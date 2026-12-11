@@ -211,7 +211,8 @@ listed parts are. Every listed declaration depends only on `propext`, `Classical
 | `prop:competition`(a) equilibrium and strictness | Lean | `Competition.obedient_private`, `Competition.strict_private`, `Competition.obedient_common`, `Competition.strict_common` | `AppCCompetition.lean` |
 | `prop:competition`(b) zero cost from private to common forecasts | Lean | `Competition.fixedMinimum_private_to_common` | `AppCCompetition.lean` |
 | `prop:competition`(c) least regret exactly `3κ/32`; equals `R(ν, μ) = 1/16` at `κ = 2/3` | Lean | `Competition.fixedMinimum_common_to_private`, `Competition.competition_attains_reverse` | `AppCCompetition.lean` |
-| `ex:agreement` (`R^dec = 0 < R`; `R = 0.075`) | not formalized | — (the value 0.075 is a floating-point LP result only) | — |
+| `ex:agreement`: `R^dec = η^dec = 0` via the coupling that keeps all forecasts (signals encoded as pairs of booleans; player 1's single forecast `x` is stored as `(x, x)`) | Lean | `Agreement.decCost_agreement`, `Agreement.condIndep_keep` | `AppCAgreement.lean` |
+| `ex:agreement`: `R > 0` and the value `R = 0.075` | not formalized | — (0.075 is a floating-point LP result only) | — |
 | `tab:two-firm`, `R₄` | not formalized | see the note above | — |
 
 Remarks:
