@@ -30,7 +30,8 @@ Main results:
   part (d)).
 
 The matching lower bound `R^dec ≥ η^dec` (a minimax argument), parts (a) and (c) and the "only
-if" half of (d) are not formalized here.
+if" half of (d) are in `PrivateForecast/AppCDecisionDual.lean` and
+`PrivateForecast/AppCDecisionTheorem.lean`.
 -/
 
 @[expose] public section
