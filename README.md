@@ -167,14 +167,17 @@ All names are in namespace `PrivateForecast`.
 | R₁ = 3/28 and reverse 1/16 (Example 3.5) | `cost_leading`, `cost_reverse` | `LeadingExample.lean` |
 | R₂ = 39/206 | `marketCost_leading_two` | `AppBLeading2.lean` |
 | R₃ = 501541/2126080 | `marketCost_leading_three` | `AppBLeading3.lean` |
+| R₄ = 83457711693/310947966464 | `marketCost_leading_four` | `AppBLeading4.lean`, `AppBLeading4Data.lean` |
 | Five-cycle R₁ = 9/4720 | `cost_fiveCycle`, `marketCost_fiveCycle_one` | `AppBFiveCycle.lean` |
 | General LP-certificate lemma | `sum_weighted_simError_ge`, `le_eta_of_certificate` | `AppBCertificate.lean` |
 
-R₄ is certified by the exact computations of Appendix B but is not checked in Lean. Its
-pointwise checks are about 16 times larger than those for R₃, whose data file already takes about
-two minutes to check. `scripts/appb_exact.py` (standard library only) solves the
-symmetry-reduced linear programs exactly and re-checks the expanded certificates.
-`scripts/appb_gen.py` regenerates the Lean tables.
+R₄ uses the same certificate scheme. `scripts/appb_exact.py` (standard library only) solves the
+symmetry-reduced linear programs exactly, in about 12 minutes for four markets. It expands the
+certificates to the full index sets and re-checks them exactly. `scripts/appb_gen.py`
+regenerates the Lean tables (`leading4` also emits the chunked checks). The kernel checks R₄ on
+the full, unreduced index sets: the reduction only shrinks the LP that produces the certificate.
+To keep the kernel's memory bounded, the R₄ checks are split into one declaration per state,
+and the kernel bounds into one per player, recommendation and target vector.
 
 ### Revised manuscript: additional results by label
 
@@ -213,7 +216,7 @@ listed parts are. Every listed declaration depends only on `propext`, `Classical
 | `prop:competition`(c) least regret exactly `3κ/32`; equals `R(ν, μ) = 1/16` at `κ = 2/3` | Lean | `Competition.fixedMinimum_common_to_private`, `Competition.competition_attains_reverse` | `AppCCompetition.lean` |
 | `ex:agreement`: `R^dec = η^dec = 0` via the coupling that keeps all forecasts (signals encoded as pairs of booleans; the player with a single forecast `x`, index `0` in Lean, stores it as `(x, x)`) | Lean | `Agreement.decCost_agreement`, `Agreement.condIndep_keep` | `AppCAgreement.lean` |
 | `ex:agreement`: `R > 0` and the value `R = 0.075` | not formalized | — (0.075 is a floating-point LP result only) | — |
-| `tab:two-firm`, `R₄` | not formalized | see the note above | — |
+| `tab:two-firm`, `R₄ = 83457711693/310947966464` | Lean | `marketCost_leading_four` (exact primal and dual certificates, kernel-checked on the full index sets) | `AppBLeading4.lean`, `AppBLeading4Data.lean` |
 
 Remarks:
 

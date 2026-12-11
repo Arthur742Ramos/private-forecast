@@ -73,10 +73,12 @@ jobs:
         with:
           build: false
       - name: Build the memory-heavy certificate module alone
-        # Kernel evaluation of the R_3 certificate (PrivateForecast.AppBLeading3Data) peaks at
-        # about 7.5 GB, so it is built on its own before Lake runs other jobs alongside it;
+        # Kernel evaluation of the R_3 and R_4 certificates (AppBLeading3Data, AppBLeading4Data)
+        # peaks at about 7.5-8.6 GB, so it is built on its own before Lake runs other jobs alongside it;
         # otherwise the 16 GB runner runs out of memory.
-        run: lake build PrivateForecast.AppBLeading3Data
+        run: |
+          lake build PrivateForecast.AppBLeading3Data
+          lake build PrivateForecast.AppBLeading4Data
       - name: Build the library, Challenge and Solution
         run: lake build
 
@@ -95,14 +97,15 @@ jobs:
           build: false
       - name: Build the library before generating documentation
         working-directory: docbuild
-        # Kernel evaluation of the R_3 certificate (PrivateForecast.AppBLeading3Data) peaks at
-        # about 7.5 GB, so it is built on its own first; the rest of the library is then built
+        # Kernel evaluation of the R_3 and R_4 certificates (AppBLeading3Data, AppBLeading4Data)
+        # peaks at about 7.5-8.6 GB, so it is built on its own first; the rest of the library is then built
         # before doc-gen4 starts, because compiling it alongside doc-gen4's own jobs exhausts
         # the 16 GB runner's memory.
         env:
           MATHLIB_NO_CACHE_ON_UPDATE: "1"
         run: |
           lake build PrivateForecast.AppBLeading3Data
+          lake build PrivateForecast.AppBLeading4Data
           lake build PrivateForecast Challenge Solution
       - name: Build doc-gen4 output
         working-directory: docbuild
@@ -155,11 +158,12 @@ jobs:
           sudo apt-get install -y -qq bubblewrap >/dev/null
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Build the memory-heavy certificate module alone
-        # Kernel evaluation of the R_3 certificate (PrivateForecast.AppBLeading3Data) peaks at
-        # about 7.5 GB, so it is built on its own before Lake runs other jobs alongside it;
+        # Kernel evaluation of the R_3 and R_4 certificates (AppBLeading3Data, AppBLeading4Data)
+        # peaks at about 7.5-8.6 GB, so it is built on its own before Lake runs other jobs alongside it;
         # otherwise the 16 GB runner runs out of memory.
         run: |
           lake exe cache get
           lake build PrivateForecast.AppBLeading3Data
+          lake build PrivateForecast.AppBLeading4Data
       - name: Run the toolchain's lake comparator
         run: ./scripts/verify-comparator.sh

@@ -7,6 +7,8 @@ public import PrivateForecast.AppBLeading2
 public import PrivateForecast.AppBLeading2Data
 public import PrivateForecast.AppBLeading3
 public import PrivateForecast.AppBLeading3Data
+public import PrivateForecast.AppBLeading4
+public import PrivateForecast.AppBLeading4Data
 public import PrivateForecast.AppCAgreement
 public import PrivateForecast.AppCApprox
 public import PrivateForecast.AppCApproxExamples
