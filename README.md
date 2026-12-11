@@ -202,20 +202,28 @@ listed parts are. Every listed declaration depends only on `propext`, `Classical
 | `prop:properties`(d) Lipschitz continuity | Lean | `Properties.cost_le_infoTV`, `Properties.abs_cost_sub_le` | `AppCProperties.lean` |
 | `prop:properties`(e) convexity in the target and its failure in the source | Lean | `Properties.cost_mix_target_le`, `Properties.SourceExample.not_convex_source` | `AppCProperties.lean` |
 | `prop:properties`(f) asymmetry and the symmetrized pseudometric | Lean | `Properties.cost_not_symm`, `Properties.symCost_triangle`, `Properties.symCost_eq_zero_iff` | `AppCProperties.lean` |
-| `thm:dual`, `≤` and attainment (the `≥` half is `QIS.Duality.strategic_certificate`) | Lean | `Dual.dual_le_cost`, `Dual.exists_dual_eq_cost`, `Dual.dual_form` | `AppCDual.lean` |
+| `thm:dual`: every pair `(w, f)` bounds `R` from below (`Dual.dual_le_cost`), and some pair attains `R` (`Dual.exists_dual_eq_cost`, built from `QIS.Duality.strategic_certificate`, which is the attainment direction, not the every-pair bound) | Lean | `Dual.dual_le_cost`, `Dual.exists_dual_eq_cost`, `Dual.dual_form` | `AppCDual.lean` |
+| `thm:dual`, the inner minimum over couplings is attained (max–min form) | Lean | `Dual.dualObjective_attained`, `Dual.dual_form_minmax` | `AppCDualAttain.lean` |
 | `prop:single`, value-loss form, attained with action set `T` | Lean | `SingleAgentValue.value_loss_le`, `SingleAgentValue.exists_value_loss_eq` | `AppCDual.lean` |
 | `thm:price`(a), assembled (strict `< 1 − 1/m` requires `m ≥ 2`) | Lean | `price_of_groups`, `price_of_garblings` | `AppCPrice.lean` |
 | `thm:price`(b), assembled for finite blocks | Lean | `price_sharp`, `margAt_power` | `AppCPrice.lean` |
 | `def:decision`: decision environments, `D_i`, `η^dec`, `R^dec` | Lean (definitions) | `Decision.BestReply`, `Decision.decRule`, `Decision.decError`, `Decision.etaDec`, `Decision.decCost` | `AppCDecision.lean` |
-| `thm:decision`: `R^dec ≤ η^dec`, `R^dec ≤ R`, `D_i ≤ e_i`, and (b) in the form "every coupling reproduces with regret ≤ maxᵢ D_i" | Partial | `Decision.decCost_le_etaDec`, `Decision.decCost_le_cost`, `Decision.decError_le_simError`, `Decision.maximum_rule_le_decError`, `Decision.decRule_obedient` | `AppCDecision.lean` |
+| `thm:decision`: `R^dec ≤ η^dec`, `R^dec ≤ R`, `D_i ≤ e_i`, and (b) in the form "every coupling reproduces with regret ≤ maxᵢ D_i" | Lean | `Decision.decCost_le_etaDec`, `Decision.decCost_le_cost`, `Decision.decError_le_simError`, `Decision.maximum_rule_le_decError`, `Decision.decRule_obedient` | `AppCDecision.lean` |
 | `thm:decision`(d), "if" direction | Lean | `Decision.decCost_eq_zero_of_condIndep` | `AppCDecision.lean` |
-| `thm:decision`: the lower bound `R^dec ≥ η^dec`, (a), (c), (d) "only if" | not formalized | — | — |
+| `thm:decision`: `R^dec = η^dec`, and `η^dec ≤ η = R` | Lean | `Decision.decCost_eq_etaDec`, `Decision.decision_theorem` | `AppCDecisionTheorem.lean` |
+| `thm:decision`, minimax step: attaining coupling and kernels, one weighted test certifying `η^dec` (via `QIS.Duality.common_test_certificate`, Sion) | Lean | `Decision.decision_certificate`, `Decision.etaDec_attained` | `AppCDecisionDual.lean`, `AppCDecisionTheorem.lean` |
+| `thm:decision`, dual form of `D_i` (`eq:dual-D`) with both minima attained | Lean | `Decision.decError_dual`, `Decision.score_sub_le_decError` | `AppCDecisionDual.lean` |
+| `thm:decision`(a): `D_i(γ)` is the largest value of the new signal over decision problems with finite `B` and payoffs in `[0, 1]`, attained at `B = Sᵢ × Tᵢ` | Lean | `Decision.decError_isGreatest`, `Decision.infoValue_le_decError` | `AppCDecisionDual.lean` |
+| `thm:decision`(b), for a coupling attaining `η^dec` | Lean | `Decision.optimal_coupling_works` | `AppCDecisionTheorem.lean` |
+| `thm:decision`(c): attained by the labelled environment with `|Sᵢ|² |Tᵢ|` actions | Lean | `Decision.exists_attaining_environment`, `Decision.card_labelActions`, `Decision.labelled_maximum_ge` | `AppCDecisionTheorem.lean` |
+| `thm:decision`(d), both directions (conditional independence in cross-multiplied form, so null signals need no posterior) | Lean | `Decision.etaDec_eq_zero_iff`, `Decision.decCost_eq_zero_iff`, `Decision.quadratic_condIndep` | `AppCDecisionTheorem.lean`, `AppCDecisionDual.lean` |
 | `prop:decision-example`: `R^dec = η^dec = 3/64` in both directions, attained at `c = 3/4`; lower bound `3/32·(2c − 1)` for `1/2 ≤ c ≤ 3/4`; strict optimality for `c < 3/4` | Lean | `DecisionExample.decCost_forward`, `DecisionExample.decCost_backward`, `DecisionExample.forward_lower`, `DecisionExample.backward_lower`, `DecisionExample.strict_reply` | `AppCDecisionExample.lean` |
 | `prop:competition`(a) equilibrium and strictness | Lean | `Competition.obedient_private`, `Competition.strict_private`, `Competition.obedient_common`, `Competition.strict_common` | `AppCCompetition.lean` |
 | `prop:competition`(b) zero cost from private to common forecasts | Lean | `Competition.fixedMinimum_private_to_common` | `AppCCompetition.lean` |
 | `prop:competition`(c) least regret exactly `3κ/32`; equals `R(ν, μ) = 1/16` at `κ = 2/3` | Lean | `Competition.fixedMinimum_common_to_private`, `Competition.competition_attains_reverse` | `AppCCompetition.lean` |
 | `ex:agreement`: `R^dec = η^dec = 0` via the coupling that keeps all forecasts (signals encoded as pairs of booleans; the player with a single forecast `x`, index `0` in Lean, stores it as `(x, x)`) | Lean | `Agreement.decCost_agreement`, `Agreement.condIndep_keep` | `AppCAgreement.lean` |
-| `ex:agreement`: `R > 0` and the value `R = 0.075` | not formalized | — (0.075 is a floating-point LP result only) | — |
+| `ex:agreement`: `R = 3/40` exactly (the value `0.075`), so `R > 0 = R^dec` | Lean | `Agreement.cost_agreement`, `Agreement.cost_agreement_pos`, `Agreement.decCost_lt_cost_agreement` (exact rational primal and dual certificates, weights `1/5` and `4/5`, kernel-checked; generated by `scripts/appc_agreement_gen.py`) | `AppCAgreementCost.lean`, `AppCAgreementData.lean` |
+| Approximate reproduction, alternative game for the constant example: `r_ε ≥ 1/4 − ε` in the guessing game, hence `R_ε ≥ 1/4 − ε`, strictly above `1/4 − 2ε` for `0 < ε ≤ 1/8` | Lean | `Approx.AlternativeGame.alternative_approxMinimum_ge`, `Approx.AlternativeGame.alternative_approxCost_ge`, `Approx.AlternativeGame.alternative_gt_constant` | `AppCApproxAlternative.lean` |
 | `tab:two-firm`, `R₄ = 83457711693/310947966464` | Lean | `marketCost_leading_four` (exact primal and dual certificates, kernel-checked on the full index sets) | `AppBLeading4.lean`, `AppBLeading4Data.lean` |
 
 Remarks:
@@ -227,3 +235,9 @@ Remarks:
   which is the class of games without payoff externalities.
 - `prop:additive` already carried the product source-rule hypothesis (`Sec63.additive_games`).
   It was checked against the revised statement and left unchanged.
+- Results that remain open are not formalization gaps: the exact best universal constant in
+  `R_ε ≥ R − C ε` (only `1 ≤ C ≤ 2` is proved), and the cost over all Bayes correlated
+  equilibria of games without payoff externalities (between `R^dec` and `R`).
+- The alternative game uses a profile encoding of the constant example's structures (player
+  `1`'s empty target signal is the constant `false`), so that the supremum `R_ε` applies; the
+  comparison with `ConstantExample` is between the two encodings of the same structures.
