@@ -14,6 +14,7 @@ public import PrivateForecast.AppCAgreementCost
 public import PrivateForecast.AppCAgreementData
 public import PrivateForecast.AppCApprox
 public import PrivateForecast.AppCApproxExamples
+public import PrivateForecast.AppCApproxAlternative
 public import PrivateForecast.AppCApproxMarkets
 public import PrivateForecast.AppCBCE
 public import PrivateForecast.AppCCompetition
@@ -22,6 +23,7 @@ public import PrivateForecast.AppCDecisionDual
 public import PrivateForecast.AppCDecisionTheorem
 public import PrivateForecast.AppCDecisionExample
 public import PrivateForecast.AppCDual
+public import PrivateForecast.AppCDualAttain
 public import PrivateForecast.AppCPrice
 public import PrivateForecast.AppCProperties
 public import PrivateForecast.Contracts
