@@ -10,6 +10,8 @@ public import PrivateForecast.AppBLeading3Data
 public import PrivateForecast.AppBLeading4
 public import PrivateForecast.AppBLeading4Data
 public import PrivateForecast.AppCAgreement
+public import PrivateForecast.AppCAgreementCost
+public import PrivateForecast.AppCAgreementData
 public import PrivateForecast.AppCApprox
 public import PrivateForecast.AppCApproxExamples
 public import PrivateForecast.AppCApproxMarkets
