@@ -20,7 +20,8 @@ source signal `x` is stored as `(x, x)` and its target signal as `(x, c)` with
   state given its old signal.
 * `decCost_agreement`: hence `R^dec = η^dec = 0` (by `Decision.decCost_eq_zero_of_condIndep`).
 
-The companion claim `R > 0` for this pair, and its numerical value, are not formalized here.
+The companion claims `R > 0` and `R = 3/40` (the value `0.075`) are in
+`PrivateForecast/AppCAgreementCost.lean`.
 -/
 
 @[expose] public section
