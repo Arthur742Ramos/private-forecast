@@ -175,3 +175,51 @@ pointwise checks are about 16 times larger than those for R₃, whose data file 
 two minutes to check. `scripts/appb_exact.py` (standard library only) solves the
 symmetry-reduced linear programs exactly and re-checks the expanded certificates.
 `scripts/appb_gen.py` regenerates the Lean tables.
+
+### Revised manuscript: additional results by label
+
+This table covers results of the revised manuscript (provenance `PALOMAR-2026-12-03-000098`)
+that the paper's verification appendix lists as proved on paper or as mixed. Rows are keyed by
+the manuscript's LaTeX labels, which stay fixed across revisions while section numbers move.
+Status `Lean` means the statement as written is a Lean declaration. `Partial` means only the
+listed parts are. Every listed declaration depends only on `propext`, `Classical.choice` and
+`Quot.sound`. All names are in namespace `PrivateForecast`.
+
+| Label | Status | Lean | File |
+|---|---|---|---|
+| `thm:approx`, fixed game: `max{0, r₀ − 2ε} ≤ r_ε ≤ (1 − ε) r₀`; `r_ε` is the true infimum, attained; `r₀` is exact reproduction | Lean | `Approx.fixed_bounds`, `Approx.approxMinimum_attained`, `Approx.approxMinimum_zero` | `AppCApprox.lean` |
+| `thm:approx`, supremum over games and BCE: `max{0, R − 2ε} ≤ R_ε ≤ (1 − ε) R`, `R₀ = R` | Lean | `Approx.approxCost_bounds`, `Approx.approxCost_zero` | `AppCApprox.lean` |
+| Existence of a BCE in every finite game (used by the upper bound) | Lean | `BCE.exists_obedient` | `AppCBCE.lean` |
+| `ex:approx-upper`: `R_ε = (1 − ε) R` for every ε | Lean | `Approx.UpperExample.approxCost_eq`, `Approx.UpperExample.cost_eq` | `AppCApproxExamples.lean` |
+| `rem:approx-constant`: the best universal constant lies in `[1, 2]` | Lean | `Approx.validConstant_two`, `Approx.one_le_of_validConstant` | `AppCApproxExamples.lean` |
+| Fixed-game sharpness of the lower bound (`r₀ = 1/4`, `r_ε = 1/4 − 2ε` on `[0, 1/8]`) | Lean | `Approx.ConstantExample.constant_example` | `AppCApproxExamples.lean` |
+| `cor:approx-markets`: two-sided bounds; `R_{n,εₙ} → L` when `εₙ → 0`; the leading example at ε = 1/100. No convergence claim at a fixed positive tolerance | Lean | `Approx.approx_markets_bounds`, `Approx.tendsto_approx_markets`, `Approx.leading_approx_one_percent` | `AppCApproxMarkets.lean` |
+| `prop:properties`(a), second half (zero cost gives inclusion of BCE outcome sets) | Lean | `Properties.bceOutcomes_subset_of_cost_zero`, `Properties.cost_zero_of_bceOutcomes_subset` | `AppCProperties.lean` |
+| `prop:properties`(c) monotonicity under garbling | Lean | `Properties.cost_mono_source`, `Properties.cost_mono_target` | `AppCProperties.lean` |
+| `prop:properties`(d) Lipschitz continuity | Lean | `Properties.cost_le_infoTV`, `Properties.abs_cost_sub_le` | `AppCProperties.lean` |
+| `prop:properties`(e) convexity in the target and its failure in the source | Lean | `Properties.cost_mix_target_le`, `Properties.SourceExample.not_convex_source` | `AppCProperties.lean` |
+| `prop:properties`(f) asymmetry and the symmetrized pseudometric | Lean | `Properties.cost_not_symm`, `Properties.symCost_triangle`, `Properties.symCost_eq_zero_iff` | `AppCProperties.lean` |
+| `thm:dual`, `≤` and attainment (the `≥` half is `QIS.Duality.strategic_certificate`) | Lean | `Dual.dual_le_cost`, `Dual.exists_dual_eq_cost`, `Dual.dual_form` | `AppCDual.lean` |
+| `prop:single`, value-loss form, attained with action set `T` | Lean | `SingleAgentValue.value_loss_le`, `SingleAgentValue.exists_value_loss_eq` | `AppCDual.lean` |
+| `thm:price`(a), assembled (strict `< 1 − 1/m` requires `m ≥ 2`) | Lean | `price_of_groups`, `price_of_garblings` | `AppCPrice.lean` |
+| `thm:price`(b), assembled for finite blocks | Lean | `price_sharp`, `margAt_power` | `AppCPrice.lean` |
+| `def:decision`: decision environments, `D_i`, `η^dec`, `R^dec` | Lean (definitions) | `Decision.BestReply`, `Decision.decRule`, `Decision.decError`, `Decision.etaDec`, `Decision.decCost` | `AppCDecision.lean` |
+| `thm:decision`: `R^dec ≤ η^dec`, `R^dec ≤ R`, `D_i ≤ e_i`, and (b) in the form "every coupling reproduces with regret ≤ maxᵢ D_i" | Partial | `Decision.decCost_le_etaDec`, `Decision.decCost_le_cost`, `Decision.decError_le_simError`, `Decision.maximum_rule_le_decError`, `Decision.decRule_obedient` | `AppCDecision.lean` |
+| `thm:decision`(d), "if" direction | Lean | `Decision.decCost_eq_zero_of_condIndep` | `AppCDecision.lean` |
+| `thm:decision`: the lower bound `R^dec ≥ η^dec`, (a), (c), (d) "only if" | not formalized | — | — |
+| `prop:decision-example`: `R^dec = η^dec = 3/64` in both directions, attained at `c = 3/4`; lower bound `3/32·(2c − 1)` for `1/2 ≤ c ≤ 3/4`; strict optimality for `c < 3/4` | Lean | `DecisionExample.decCost_forward`, `DecisionExample.decCost_backward`, `DecisionExample.forward_lower`, `DecisionExample.backward_lower`, `DecisionExample.strict_reply` | `AppCDecisionExample.lean` |
+| `prop:competition`(a) equilibrium and strictness | Lean | `Competition.obedient_private`, `Competition.strict_private`, `Competition.obedient_common`, `Competition.strict_common` | `AppCCompetition.lean` |
+| `prop:competition`(b) zero cost from private to common forecasts | Lean | `Competition.fixedMinimum_private_to_common` | `AppCCompetition.lean` |
+| `prop:competition`(c) least regret exactly `3κ/32`; equals `R(ν, μ) = 1/16` at `κ = 2/3` | Lean | `Competition.fixedMinimum_common_to_private`, `Competition.competition_attains_reverse` | `AppCCompetition.lean` |
+| `ex:agreement` (`R^dec = 0 < R`; `R = 0.075`) | not formalized | — (the value 0.075 is a floating-point LP result only) | — |
+| `tab:two-firm`, `R₄` | not formalized | see the note above | — |
+
+Remarks:
+
+- Obedience in Lean (`QIS.Game.Obedient`) is interim and the regret of a target rule is ex
+  ante over deviations that depend on the player's own new signal and own recommendation.
+  `Properties.within_of_obedient` relates the interim and ex-ante forms.
+- Decision environments are stated with the payoff `u i θ (a i)` built in (`Decision.decGame`),
+  which is the class of games without payoff externalities.
+- `prop:additive` already carried the product source-rule hypothesis (`Sec63.additive_games`).
+  It was checked against the revised statement and left unchanged.
