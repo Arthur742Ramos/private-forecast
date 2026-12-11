@@ -7,6 +7,10 @@ public import PrivateForecast.AppBLeading2
 public import PrivateForecast.AppBLeading2Data
 public import PrivateForecast.AppBLeading3
 public import PrivateForecast.AppBLeading3Data
+public import PrivateForecast.AppCApprox
+public import PrivateForecast.AppCApproxExamples
+public import PrivateForecast.AppCApproxMarkets
+public import PrivateForecast.AppCBCE
 public import PrivateForecast.Contracts
 public import PrivateForecast.Corollaries
 public import PrivateForecast.Covering
