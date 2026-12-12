@@ -114,7 +114,7 @@ plays a best reply to its own signal. The entry compares exactly three theorems,
 
 | Theorem | Plain-language content | Source |
 |---|---|---|
-| `decisionEnvironments` | With a common prior, every decision environment can be reproduced exactly under the target with every ex-ante deviation gain at most `η^dec`; one explicit environment, where player `i` chooses among the `|Sᵢ|² |Tᵢ|` actions `Sᵢ × (Sᵢ × Tᵢ)` with payoffs in `[0,1]`, forces a gain of at least `η^dec` on every exact reproduction; and `η^dec ≤ R`. So the cost over decision environments equals `η^dec` and is attained. | revised manuscript, `thm:decision` |
+| `decisionEnvironments` | With a common prior, every decision environment can be reproduced exactly under the target with every ex-ante deviation gain at most `η^dec`; a labelled environment, where player `i` chooses among the `|Sᵢ|² |Tᵢ|` actions `Sᵢ × (Sᵢ × Tᵢ)` with payoffs in `[0,1]`, forces a gain of at least `η^dec` on every exact reproduction; and `η^dec ≤ R`. So the cost over decision environments equals `η^dec` and is attained. | revised manuscript, `thm:decision` |
 | `decisionZero` | `η^dec = 0` exactly when some coupling of the two structures makes every player's new signal conditionally independent of the state given its old signal (cross-multiplied form). | revised manuscript, `thm:decision`(d) |
 | `agreementExample` | A fair binary state; under the source, player 0 sees one forecast and player 1 two, each correct with probability `3/4`; under the target, player 0 also learns whether player 1's forecasts agree. Then `η^dec = 0` but `R = 3/40` exactly. | revised manuscript, `ex:agreement` |
 

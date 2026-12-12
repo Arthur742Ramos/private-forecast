@@ -22,7 +22,7 @@ project:
     simulation error: the smallest, over couplings of the two structures, of the largest
     player's total-variation distance between the joint law of the state with its old and new
     signals and the best law obtainable from its old signal alone by a private randomization.
-    Every decision environment can be reproduced within this bound, and a single explicit
+    Every decision environment can be reproduced within this bound, and a labelled
     environment, in which player i chooses among |S_i|^2 |T_i| labelled actions with payoffs
     in [0,1], forces a deviation gain at least this large on every exact reproduction. The
     decision simulation error never exceeds the general replication cost. Second, the decision
@@ -65,7 +65,7 @@ sources:
       Outcomes across Independent Markets
     authors: [Arthur Freitas Ramos]
     type: paper
-    location: "https://github.com/Arthur742Ramos/private-forecast/blob/main/paper/main.pdf"
+    location: "https://github.com/Arthur742Ramos/private-forecast/blob/aad20ab1d2dd65de6a5962e3feb4472807af1336/paper/main.pdf"
     relationship: background
     note: >-
       The earlier paper formalized by the registered entry PALOMAR-2026-12-03-000098. It
@@ -74,7 +74,7 @@ sources:
   - title: Bayes correlated equilibrium and the comparison of information structures in games
     authors: [Dirk Bergemann, Stephen Morris]
     id: "https://doi.org/10.3982/TE1808"
-    type: article
+    type: paper
     location: Theoretical Economics 11 (2016), 487–522
     relationship: background
     note: Introduces Bayes correlated equilibrium and the individual-sufficiency order.
@@ -102,7 +102,9 @@ related_formalizations:
 
 status:
   scope: >-
-    Finite state, signal, player and action sets; a common prior for the source and target;
+    Finite state, signal, player and action sets, each nonempty (the statements carry
+    Nonempty instances, which total mass 1 already forces for signal sets); a common prior
+    for the source and target;
     payoffs in [0,1]; real-valued probabilities. PrivateForecastPalomarDecision/Challenge.lean
     compares exactly three statements: decisionEnvironments (the cost over decision
     environments equals eta^dec, with the bound attained by one labelled environment, and
@@ -161,15 +163,14 @@ fidelity:
     depend on the player's own new signal and recommendation.
 
 review:
-  status: self-assessed
-  reviewers: [none]
+  status: agent-reviewed
+  reviewers: ["Claude (Anthropic), a separate coding-agent session"]
   notes: >-
-    lake comparator accepts PrivateForecastPalomarDecision/Solution.lean against
-    PrivateForecastPalomarDecision/Challenge.lean with Lean's kernel and the toolchain's
-    independent kernels nanoda and con-ron, using only propext, Classical.choice and
-    Quot.sound. Coding agents checked the statements against the manuscript; the authors'
-    own audit of the Challenge is pending. No independent human mathematical review has been
-    performed.
+    A coding agent separate from the one that packaged this entry checked the Challenge
+    against the library, the earlier candidate statements and this metadata. Mechanical
+    evidence (lake build, lake comparator with Lean's kernel, nanoda and con-ron, and Palomar's
+    reusable preflight) is recorded in the pull request that added this entry. The authors'
+    own audit of the Challenge is pending. No human mathematical review has been performed.
 
 alignment:
   namespace: PrivateForecast.PalomarDecision

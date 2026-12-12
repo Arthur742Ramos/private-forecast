@@ -5,15 +5,16 @@ public import PrivateForecast
 /-!
 # The incentive cost of correlated information in decision environments: proofs
 
-The definitions of `PrivateForecastPalomarDecision/Challenge.lean`, Part 2, are repeated below
-and identified with the library's `PrivateForecast.Decision` definitions by `rfl`. The three
-statements are derived from library results (`PrivateForecast/AppCDecision*.lean` and
-`PrivateForecast/AppCAgreement*.lean`). Part 1 of the Challenge comes from the companion library
-`QIS`, imported through `PrivateForecast`.
+The definitions of `PrivateForecastPalomarDecision/Challenge.lean`, Part 2, are repeated below;
+`etaDec`, `pairLaw` and `oldLaw` are identified with the library's `PrivateForecast.Decision`
+definitions by `rfl`. The three statements are derived from library results
+(`PrivateForecast/AppCDecision*.lean` and `PrivateForecast/AppCAgreement*.lean`). Part 1 of the
+Challenge comes from the companion library `QIS`, imported through `PrivateForecast`.
 
-The proofs below are those of the Part 4 candidate in `PrivateForecastPalomar/Solution.lean` of
-the version-2 candidate branch, moved to their own namespace; the only added code is the bridge
-`sameOutcome_iff`, copied from that file.
+The bridge lemmas and proofs are those first written for a version-2 candidate of the
+registered entry (commit `8bf17bf3c099c75050349a34fc9d0b477c3e754f`, not an ancestor of this
+file), moved to their own namespace together with the `cost` abbreviation and the bridge
+`sameOutcome_iff` from the same file.
 -/
 
 @[expose] public noncomputable section
