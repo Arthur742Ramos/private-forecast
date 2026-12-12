@@ -139,9 +139,9 @@ jobs:
           lake build PrivateForecast:docs Challenge:docs Solution:docs || status=$?
           kill "$sampler"
           echo "Lowest available memory samples:"
-          sort -t= -k2 -n "$RUNNER_TEMP/memory.log" | head -n 5
+          sort -t '=' -k2,2n "$RUNNER_TEMP/memory.log" | head -n 5
           echo "Highest commit samples:"
-          sort -t= -k3 -n -r "$RUNNER_TEMP/memory.log" | head -n 5
+          sort -t '=' -k3,3nr "$RUNNER_TEMP/memory.log" | head -n 5
           [ "$status" -eq 0 ] || tail -n 40 "$RUNNER_TEMP/memory.log"
           exit "$status"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
