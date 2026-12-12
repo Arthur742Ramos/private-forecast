@@ -188,7 +188,8 @@ the cited file. The manuscript itself is not distributed with this repository.
   axioms (`propext`, `Quot.sound`, `Classical.choice`).
 - `PrivateForecastPalomarDecision/formalization.yaml` is the entry's metadata.
 - `.github/workflows/palomar-preflight-decision.yml` runs Palomar's own reusable verifier on a
-  pull request's head commit, pinned to one PalomarSubmission commit, with
+  pull request's head commit (not the synthetic merge commit) and on each commit pushed to
+  `main` that touches the entry's paths, pinned to one PalomarSubmission commit, with
   `execution_profile: palomar-standard-v1`.
 
 ```bash

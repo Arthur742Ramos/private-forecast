@@ -6,10 +6,22 @@ name: Palomar preflight (decision environments)
 # submission and holds no Palomar state or credentials.
 #
 # The `uses` reference and `pipeline_commit` are the same full
-# PalomarSubmission commit. The source commit is the pull request's head commit
-# (not GitHub's merge commit), so the report is about the exact candidate SHA.
+# PalomarSubmission commit. The source commit is the exact commit under test:
+# on a pull request, its head commit (not GitHub's synthetic merge commit); on a
+# push to main, the pushed commit itself (github.sha).
 on:
   pull_request:
+    branches: [main]
+    paths:
+      - "PrivateForecastPalomarDecision/**"
+      - "PrivateForecast/**"
+      - "PrivateForecast.lean"
+      - "lakefile.toml"
+      - "lake-manifest.json"
+      - "lean-toolchain"
+      - "LICENSE"
+      - ".github/workflows/palomar-preflight-decision.yml"
+  push:
     branches: [main]
     paths:
       - "PrivateForecastPalomarDecision/**"
@@ -29,7 +41,7 @@ jobs:
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
     with:
       repository: ${{ github.repository }}
-      commit: ${{ github.event.pull_request.head.sha }}
+      commit: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
       pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
       request_id: decisionenv1
       mode: full
