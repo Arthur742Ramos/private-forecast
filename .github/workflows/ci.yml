@@ -114,22 +114,35 @@ jobs:
           DISABLE_EQUATIONS: "1"
           DOCGEN_SRC: github
         # When doc-gen4's core pass finishes, Lake starts a burst of documentation jobs and
-        # `git` calls for source links; on the runner some of those spawns have failed with
-        # ENOMEM. Memory use is sampled in the background so the log shows the pressure, and
-        # Lake is run a second time on failure: finished jobs are kept, so the second run only
-        # repeats the jobs that could not start.
+        # `git` calls for source links, and some of those spawns failed with ENOMEM while
+        # several GB were still free. Lean starts a process with fork(), so the kernel must
+        # be able to account the parent's writable memory again for each child; the runner's
+        # overcommit policy refused that. Allowing overcommit lets each fork go straight to
+        # exec. The sampler logs commit and Lake's size so a regression shows its cause.
         run: |
-          vmstat -S M 10 > "$RUNNER_TEMP/vmstat.log" &
+          echo "vm.overcommit_memory=$(cat /proc/sys/vm/overcommit_memory) vm.overcommit_ratio=$(cat /proc/sys/vm/overcommit_ratio) vm.max_map_count=$(cat /proc/sys/vm/max_map_count)"
+          grep -E '^(MemTotal|SwapTotal|CommitLimit|Committed_AS):' /proc/meminfo
+          ulimit -a
+          sudo sysctl -w vm.overcommit_memory=1
+          (
+            while sleep 5; do
+              lake_pid=$(pgrep -o -x lake || true)
+              lake_info=""
+              if [ -n "$lake_pid" ]; then
+                lake_info=$(grep -E '^(VmSize|VmRSS|Threads):' "/proc/$lake_pid/status" 2>/dev/null | tr -s ' \t\n' ' ')
+              fi
+              echo "$(date -u +%T) avail_MB=$(awk '/^MemAvailable/{print int($2/1024)}' /proc/meminfo) committed_MB=$(awk '/^Committed_AS/{print int($2/1024)}' /proc/meminfo) limit_MB=$(awk '/^CommitLimit/{print int($2/1024)}' /proc/meminfo) procs=$(ls /proc | grep -c '^[0-9]') lake: $lake_info"
+            done
+          ) > "$RUNNER_TEMP/memory.log" &
           sampler=$!
           status=0
-          lake build PrivateForecast:docs Challenge:docs Solution:docs || {
-            echo "::warning::doc-gen4 build failed; memory samples follow, then one retry"
-            tail -n 30 "$RUNNER_TEMP/vmstat.log"
-            lake build PrivateForecast:docs Challenge:docs Solution:docs || status=$?
-          }
+          lake build PrivateForecast:docs Challenge:docs Solution:docs || status=$?
           kill "$sampler"
-          echo "Peak memory samples (MB free):"
-          sort -n -k4 "$RUNNER_TEMP/vmstat.log" | grep -E '^ *[0-9]' | head -n 5
+          echo "Lowest available memory samples:"
+          sort -t= -k2 -n "$RUNNER_TEMP/memory.log" | head -n 5
+          echo "Highest commit samples:"
+          sort -t= -k3 -n -r "$RUNNER_TEMP/memory.log" | head -n 5
+          [ "$status" -eq 0 ] || tail -n 40 "$RUNNER_TEMP/memory.log"
           exit "$status"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
