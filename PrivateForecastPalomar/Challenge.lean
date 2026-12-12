@@ -546,3 +546,123 @@ theorem leadingExamplePersistent (P Q : Information Bool (Fin 2 → Bool))
   sorry
 
 end PrivateForecast.Palomar
+
+/-!
+## Part 4: private decision problems (candidate version 2)
+
+The statements below are proposed for a second version. Parts 1–3 above are unchanged.
+
+A *decision environment* for the source `P` is a game without payoff externalities, in which
+player `i`'s payoff `u i θ (a i)` depends only on the state and its own action, together with a
+source rule `σ(a | θ, s) = ∏ᵢ bᵢ(aᵢ | sᵢ)` in which every `bᵢ(· | sᵢ)` is supported on best
+replies to the posterior given `sᵢ`. The decision analogue of the joint simulation error lets
+each player turn its old signal into a pair `(sᵢ, tᵢ)` with a private kernel and compares the
+result with the law of `(θ, sᵢ, tᵢ)` under a coupling.
+-/
+
+namespace PrivateForecast.Palomar
+open QIS Finset
+
+section DecisionObjects
+variable {I Ω : Type} [Fintype I] [DecidableEq I] [Fintype Ω]
+  {S T : I → Type} [∀ i, Fintype (S i)] [∀ i, Fintype (T i)]
+  [∀ i, DecidableEq (S i)] [∀ i, DecidableEq (T i)]
+
+/-- The law `μ̄ᵢ` of the state and player `i`'s old signal. -/
+def oldLaw (P : Information Ω ((i : I) → S i)) (i : I) (θ : Ω) (x : S i) : ℝ :=
+  ∑ s, if s i = x then P.weight θ s else 0
+
+/-- The law `γ̄ᵢ` of the state and player `i`'s old and new signals under a coupling. -/
+def pairLaw {P : Information Ω ((i : I) → S i)} {Q : Information Ω ((i : I) → T i)}
+    (C : Coupling P Q) (i : I) (θ : Ω) (z : S i × T i) : ℝ :=
+  ∑ s, ∑ t, if s i = z.1 ∧ t i = z.2 then C.weight θ s t else 0
+
+/-- The law `μ̄ᵢ hᵢ` obtained from `μ̄ᵢ` by a kernel `hᵢ : Sᵢ → Δ(Sᵢ × Tᵢ)`. -/
+def garbled (P : Information Ω ((i : I) → S i)) (i : I) (h : S i → Law (S i × T i)) (θ : Ω)
+    (z : S i × T i) : ℝ :=
+  ∑ x, oldLaw P i θ x * h x z
+
+/-- `Dᵢ(γ) = inf_h TV(γ̄ᵢ, μ̄ᵢ hᵢ)`. -/
+def decError {P : Information Ω ((i : I) → S i)} {Q : Information Ω ((i : I) → T i)}
+    (C : Coupling P Q) (i : I) : ℝ :=
+  ⨅ h : S i → Law (S i × T i),
+    tv (fun p : Ω × (S i × T i) ↦ pairLaw C i p.1 p.2) (fun p ↦ garbled P i h p.1 p.2)
+
+/-- `η^dec(μ, ν) = inf_γ maxᵢ Dᵢ(γ)`. -/
+def etaDec [Nonempty I] (P : Information Ω ((i : I) → S i))
+    (Q : Information Ω ((i : I) → T i)) : ℝ :=
+  ⨅ C : Coupling P Q, univ.sup' univ_nonempty fun i ↦ decError C i
+
+/-- Every action in the support of `bᵢ(· | x)` maximizes player `i`'s expected payoff given
+`sᵢ = x`. -/
+def BestReply {A : I → Type} [∀ i, Fintype (A i)] (P : Information Ω ((i : I) → S i))
+    (u : (i : I) → Ω → A i → ℝ) (b : (i : I) → S i → Law (A i)) : Prop :=
+  ∀ i x a, b i x a ≠ 0 → ∀ c, ∑ θ, oldLaw P i θ x * u i θ c ≤ ∑ θ, oldLaw P i θ x * u i θ a
+
+end DecisionObjects
+
+section DecisionResults
+variable {I Ω : Type} [Fintype I] [DecidableEq I] [Nonempty I] [Fintype Ω]
+  {S T : I → Type} [∀ i, Fintype (S i)] [∀ i, Fintype (T i)]
+  [∀ i, DecidableEq (S i)] [∀ i, DecidableEq (T i)] [∀ i, Nonempty (S i)] [∀ i, Nonempty (T i)]
+
+/-- **Decision environments.** With a common prior:
+(1) in every decision environment the source rule is obedient and can be reproduced exactly
+under `Q` with every ex-ante deviation gain at most `η^dec`;
+(2) some decision environment, in which player `i` has the `|Sᵢ|² |Tᵢ|` actions
+`Sᵢ × (Sᵢ × Tᵢ)`, forces a deviation gain of at least `η^dec` on every exact reproduction;
+(3) `η^dec ≤ R`.
+Together, (1) and (2) say that the replication cost over decision environments equals
+`η^dec`. -/
+theorem decisionEnvironments (P : Information Ω ((i : I) → S i))
+    (Q : Information Ω ((i : I) → T i)) (hprior : P.prior = Q.prior) :
+    (∀ (A : I → Type) [∀ i, Fintype (A i)] [∀ i, Nonempty (A i)] (G : Game I Ω A)
+        (u : (i : I) → Ω → A i → ℝ), (∀ i θ a, G.utility i θ a = u i θ (a i)) →
+        ∀ b : (i : I) → S i → Law (A i), BestReply P u b →
+        ∀ σ : Ω → ((i : I) → S i) → Law ((i : I) → A i),
+          (∀ θ s a, σ θ s a = ∏ i, b i (s i) (a i)) →
+          G.Obedient (fun i s ↦ s i) P σ ∧
+            ∃ τ, Comparison.sameOutcome P Q σ τ ∧ ∀ i (d : T i → A i → A i),
+              G.deviate (fun j t ↦ t j) Q τ i d - G.follow Q τ i ≤ etaDec P Q) ∧
+    (∃ (u : (i : I) → Ω → S i × (S i × T i) → ℝ)
+        (b : (i : I) → S i → Law (S i × (S i × T i))),
+        (∀ i θ c, u i θ c ∈ Set.Icc (0 : ℝ) 1) ∧ BestReply P u b ∧
+        ∀ G : Game I Ω (fun i ↦ S i × (S i × T i)), (∀ i θ a, G.utility i θ a = u i θ (a i)) →
+        ∀ σ : Ω → ((i : I) → S i) → Law ((i : I) → S i × (S i × T i)),
+          (∀ θ s a, σ θ s a = ∏ i, b i (s i) (a i)) →
+          ∀ τ, Comparison.sameOutcome P Q σ τ →
+            ∃ i, ∃ d : T i → S i × (S i × T i) → S i × (S i × T i),
+              etaDec P Q ≤ G.deviate (fun j t ↦ t j) Q τ i d - G.follow Q τ i) ∧
+    etaDec P Q ≤ cost P Q := by
+  sorry
+
+/-- **Zero decision cost.** With a common prior, `η^dec = 0` exactly when some coupling makes
+every player's new signal conditionally independent of the state given its old signal (stated
+in cross-multiplied form). -/
+theorem decisionZero (P : Information Ω ((i : I) → S i))
+    (Q : Information Ω ((i : I) → T i)) (hprior : P.prior = Q.prior) :
+    etaDec P Q = 0 ↔ ∃ C : Coupling P Q, ∀ i θ x y,
+      pairLaw C i θ (x, y) * (∑ θ', oldLaw P i θ' x) =
+        oldLaw P i θ x * ∑ θ', pairLaw C i θ' (x, y) := by
+  sorry
+
+end DecisionResults
+
+/-- **A signal about the rival's signals.** The state is a fair bit. Under `P`, player `0` sees
+one forecast and player `1` sees two; the three forecasts are conditionally independent and
+each is correct with probability `3/4`. Under `Q`, player `0` also learns whether player `1`'s
+two forecasts agree. Every signal is a pair of booleans: player `0`'s source signal `x` is
+stored as `(x, x)` and its target signal as `(x, c)`. Decision environments do not detect the
+change (`η^dec = 0`), while the replication cost is `R = 3/40`. -/
+theorem agreementExample (P Q : Information Bool (Fin 2 → Bool × Bool))
+    (hP : ∀ θ s, P.weight θ s =
+      1 / 2 * ((if (s 0).2 = (s 0).1 then (if (s 0).1 = θ then 3 / 4 else 1 / 4) else 0) *
+        ((if (s 1).1 = θ then 3 / 4 else 1 / 4) * (if (s 1).2 = θ then 3 / 4 else 1 / 4))))
+    (hQ : ∀ θ t, Q.weight θ t =
+      1 / 2 * ((if (t 0).1 = θ then 3 / 4 else 1 / 4) *
+        ((if (t 0).2 = decide ((t 1).1 = (t 1).2) then 1 else 0) *
+          ((if (t 1).1 = θ then 3 / 4 else 1 / 4) * (if (t 1).2 = θ then 3 / 4 else 1 / 4))))) :
+    etaDec P Q = 0 ∧ cost P Q = 3 / 40 := by
+  sorry
+
+end PrivateForecast.Palomar

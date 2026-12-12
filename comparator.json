@@ -13,7 +13,10 @@
     "PrivateForecast.Palomar.brierContract",
     "PrivateForecast.Palomar.additiveGames",
     "PrivateForecast.Palomar.persistentState",
-    "PrivateForecast.Palomar.leadingExamplePersistent"
+    "PrivateForecast.Palomar.leadingExamplePersistent",
+    "PrivateForecast.Palomar.decisionEnvironments",
+    "PrivateForecast.Palomar.decisionZero",
+    "PrivateForecast.Palomar.agreementExample"
   ],
   "definition_names": [],
   "permitted_axioms": [
