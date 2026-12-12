@@ -1,0 +1,16 @@
+{
+  "challenge_module": "PrivateForecastPalomarDecision.Challenge",
+  "solution_module": "PrivateForecastPalomarDecision.Solution",
+  "theorem_names": [
+    "PrivateForecast.PalomarDecision.decisionEnvironments",
+    "PrivateForecast.PalomarDecision.decisionZero",
+    "PrivateForecast.PalomarDecision.agreementExample"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

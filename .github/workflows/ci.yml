@@ -26,6 +26,8 @@ jobs:
           ruby-version: "3.3.12"
       - name: Reject retained template values
         run: ruby scripts/validate-formalization.rb
+      - name: Reject retained template values in the decision-environments entry
+        run: ruby scripts/validate-formalization.rb PrivateForecastPalomarDecision/formalization.yaml
 
   submission-link:
     name: Check where the README sends a submitter
@@ -79,7 +81,7 @@ jobs:
         run: |
           lake build PrivateForecast.AppBLeading3Data
           lake build PrivateForecast.AppBLeading4Data
-      - name: Build the library, Challenge and Solution
+      - name: Build the library and both entries' Challenge and Solution
         run: lake build
 
   docs:
@@ -167,3 +169,5 @@ jobs:
           lake build PrivateForecast.AppBLeading4Data
       - name: Run the toolchain's lake comparator
         run: ./scripts/verify-comparator.sh
+      - name: Run the toolchain's lake comparator on the decision-environments entry
+        run: ./scripts/verify-comparator.sh PrivateForecastPalomarDecision/comparator.json

@@ -13,6 +13,17 @@ lake build
 
 ## Palomar submission
 
+The repository holds two separate Palomar entries. Each is one Comparator configuration:
+
+| Entry | Comparator configuration | Metadata | Challenge / Solution modules |
+|---|---|---|---|
+| `PALOMAR-2026-12-03-000098` (registered): twelve results on the replication cost across independent markets | `comparator.json` | `formalization.yaml` | `PrivateForecastPalomar.Challenge` / `PrivateForecastPalomar.Solution` |
+| *The Incentive Cost of Correlated Information in Decision Environments* (new standalone entry, not registered) | `PrivateForecastPalomarDecision/comparator.json` | `PrivateForecastPalomarDecision/formalization.yaml` | `PrivateForecastPalomarDecision.Challenge` / `PrivateForecastPalomarDecision.Solution` |
+
+The first entry is described in this section; the second in
+[the next section](#standalone-entry-decision-environments). Both use the repository root as
+the Lean project and share the library `PrivateForecast`.
+
 The repository follows the layout of the
 [Palomar starter template](https://github.com/PalomarRegistry/PalomarTemplate).
 
@@ -77,13 +88,118 @@ then open the [submission form](https://submit.palomar-registry.org/) with the f
 - The toolchain is `leanprover/lean4:v4.35.0`.
 - Every Lean file uses the module system. The library and `PrivateForecastPalomar/Solution.lean` contain no `sorry`, no
   `native_decide` and no custom axioms; the only `sorry`s are the deliberate statement-only ones
-  in `PrivateForecastPalomar/Challenge.lean`. Every main theorem depends only on `propext`, `Classical.choice` and
+  in `PrivateForecastPalomar/Challenge.lean` and `PrivateForecastPalomarDecision/Challenge.lean`
+  (whose Solution, `PrivateForecastPalomarDecision/Solution.lean`, likewise has none). Every main theorem depends only on `propext`, `Classical.choice` and
   `Quot.sound`.
 - The finite certificates of Appendix B are checked by `decide +kernel` on rational arithmetic,
   which adds no axioms.
 
 `paper/` holds the LaTeX source of the paper (build with `latexmk -pdf main.tex`) and a
 compiled `main.pdf`. `paper/REVISIONS.md` records the text changes made after the formalization.
+
+## Standalone entry: decision environments
+
+`PrivateForecastPalomarDecision/` holds a second, separate Palomar entry, *The Incentive Cost of
+Correlated Information in Decision Environments*. It is not a new version of
+`PALOMAR-2026-12-03-000098`: it has its own Comparator configuration, metadata, Challenge and
+Solution, and it compares none of that entry's twelve statements. The registered entry's files
+(`comparator.json`, `formalization.yaml`, `PrivateForecastPalomar/`) are not changed by it.
+
+### What it states
+
+A *decision environment* is a finite game in which each player's payoff depends only on the
+state and its own action, together with a source rule under which each player, independently,
+plays a best reply to its own signal. The entry compares exactly three theorems, in namespace
+`PrivateForecast.PalomarDecision`:
+
+| Theorem | Plain-language content | Source |
+|---|---|---|
+| `decisionEnvironments` | With a common prior, every decision environment can be reproduced exactly under the target with every ex-ante deviation gain at most `η^dec`; one explicit environment, where player `i` chooses among the `|Sᵢ|² |Tᵢ|` actions `Sᵢ × (Sᵢ × Tᵢ)` with payoffs in `[0,1]`, forces a gain of at least `η^dec` on every exact reproduction; and `η^dec ≤ R`. So the cost over decision environments equals `η^dec` and is attained. | revised manuscript, `thm:decision` |
+| `decisionZero` | `η^dec = 0` exactly when some coupling of the two structures makes every player's new signal conditionally independent of the state given its old signal (cross-multiplied form). | revised manuscript, `thm:decision`(d) |
+| `agreementExample` | A fair binary state; under the source, player 0 sees one forecast and player 1 two, each correct with probability `3/4`; under the target, player 0 also learns whether player 1's forecasts agree. Then `η^dec = 0` but `R = 3/40` exactly. | revised manuscript, `ex:agreement` |
+
+Here `η^dec` is the smallest, over couplings `γ` of the source and target, of
+`maxᵢ Dᵢ(γ)`, where `Dᵢ(γ)` is the least total-variation distance between the joint law of
+the state with player `i`'s old and new signals under `γ` and a law that player `i` could
+produce from its old signal alone by private randomization. `R` is the replication cost over
+all finite games with payoffs in `[0,1]`, the quantity studied by the registered entry.
+
+### How it differs from the registered entry
+
+The registered entry studies `R` across many independent markets: its limit, the covering
+value, the possible limits, contracts that attain them, and persistent states. This entry
+restricts the class of games instead. It shows that, without payoff externalities, the cost is
+a single-market, game-free quantity `η^dec` that compares each player's old and new signal
+*jointly with the state* but never asks whether players' new signals can be simulated
+*jointly*. The agreement example shows that the restriction matters: a change that leaves every
+player's decision problems unaffected (`η^dec = 0`) can still have a positive general cost
+(`R = 3/40`), because it changes what a player learns about the other player's information.
+
+### Scope: three selected results, not the whole manuscript
+
+Palomar records one Comparator configuration per entry, and this one selects three results.
+It is not a formalization of the whole revised manuscript. The table
+[Revised manuscript: additional results by label](#revised-manuscript-additional-results-by-label)
+lists the other results of the manuscript's verification appendix that the library proves;
+they are not compared by this entry. In that table:
+
+- **Main results formalized in Lean:** `thm:approx`, `cor:approx-markets`,
+  `prop:properties`(a, second half; c–f), `thm:dual`, `prop:single`, `thm:price`(a, b) and
+  every part of `thm:decision`. Only `thm:decision` (equality, attainment, comparison with `R`,
+  and part (d)) is compared here.
+- **Examples and exact values formalized in Lean:** `ex:approx-upper`, the fixed-game
+  sharpness example, the alternative game, `prop:decision-example`, `prop:competition`,
+  `ex:agreement` and `R₄` in `tab:two-firm`. Only `ex:agreement` is compared here. Its value
+  `0.075` was first found numerically; the Lean value `3/40` comes from exact rational
+  certificates, and no floating-point number is used as a proof.
+- **Not formalized, and not gaps:** discussion, motivation and interpretation in the
+  manuscript, and its open questions: the best universal constant `C` in `R_ε ≥ R − C ε`
+  (Lean proves only `1 ≤ C ≤ 2`), and the cost over all Bayes correlated equilibria of games
+  without payoff externalities (Lean proves only that it lies between `R^dec` and `R`).
+
+Coverage was audited against the label-keyed table below (from the library pull requests that
+added `PrivateForecast/AppC*.lean`): each of the 75 Lean names cited in its 32 rows exists in
+the cited file. The manuscript itself is not distributed with this repository.
+
+### Provenance
+
+- The decision-environment results come from an unpublished revised manuscript by Arthur
+  Freitas Ramos, David Barros Hulak and Ruy J. G. B. de Queiroz. They are recorded as its
+  bibliographic authors in `sources`; that does not list them as authors of the formalization.
+- The formalization's `project.authors` and `responsible_maintainers` are Arthur Freitas Ramos,
+  as for the registered entry. Arthur Freitas Ramos maintains the repository.
+- The Lean development and this Challenge/Solution were written by coding agents (Claude, in
+  Claude Code) under the maintainer's direction; see `automation` in the metadata. No
+  independent human review has been performed.
+- The repository is licensed under Apache-2.0 (`LICENSE`).
+
+### Files and checks
+
+- `PrivateForecastPalomarDecision/Challenge.lean` imports only Mathlib. Part 1 is byte for byte
+  Part 1 of `PrivateForecastPalomar/Challenge.lean`. Part 2 defines `oldLaw`, `pairLaw`,
+  `garbled`, `decError`, `etaDec`, `BestReply` and states the three theorems.
+- `PrivateForecastPalomarDecision/Solution.lean` identifies those definitions with
+  `PrivateForecast.Decision.*` by `rfl` and derives the theorems from the library
+  (`AppCDecision*.lean`, `AppCAgreement*.lean`).
+- `PrivateForecastPalomarDecision/comparator.json` lists the three theorems and the permitted
+  axioms (`propext`, `Quot.sound`, `Classical.choice`).
+- `PrivateForecastPalomarDecision/formalization.yaml` is the entry's metadata.
+- `.github/workflows/palomar-preflight-decision.yml` runs Palomar's own reusable verifier on a
+  pull request's head commit, pinned to one PalomarSubmission commit, with
+  `execution_profile: palomar-standard-v1`.
+
+```bash
+ruby scripts/validate-formalization.rb PrivateForecastPalomarDecision/formalization.yaml
+```
+
+```bash
+./scripts/verify-comparator.sh PrivateForecastPalomarDecision/comparator.json
+```
+
+To submit this entry, give the repository, the full commit SHA, the Comparator path
+`PrivateForecastPalomarDecision/comparator.json` and the metadata path
+`PrivateForecastPalomarDecision/formalization.yaml`, without an existing identifier: it is a
+new entry, not a version of `PALOMAR-2026-12-03-000098`.
 
 ## Paper results and Lean declarations
 
