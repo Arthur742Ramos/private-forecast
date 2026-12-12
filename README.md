@@ -163,9 +163,12 @@ the cited file. The manuscript itself is not distributed with this repository.
 
 ### Provenance
 
-- The decision-environment results come from an unpublished revised manuscript by Arthur
-  Freitas Ramos, David Barros Hulak and Ruy J. G. B. de Queiroz. They are recorded as its
-  bibliographic authors in `sources`; that does not list them as authors of the formalization.
+- The decision-environment results come from the unpublished manuscript *The Incentive Cost of
+  Correlated Information* by Arthur Freitas Ramos, David Barros Hulak and Ruy J. G. B. de
+  Queiroz. They are recorded as its bibliographic authors in `sources`; that does not list them
+  as authors of the formalization. Its `author_endorsement` is `other`: Arthur Freitas Ramos is
+  a coauthor and the maintainer; the entry records no participation, review or endorsement by
+  the other two authors.
 - The formalization's `project.authors` and `responsible_maintainers` are Arthur Freitas Ramos,
   as for the registered entry. Arthur Freitas Ramos maintains the repository.
 - The Lean development and this Challenge/Solution were written by coding agents (Claude, in

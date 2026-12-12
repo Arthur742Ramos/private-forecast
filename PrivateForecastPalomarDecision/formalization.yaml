@@ -41,9 +41,7 @@ classification:
   msc2020: [91A27, 91B44, 62B15]
 
 sources:
-  - title: >-
-      Revised manuscript extending "The Incentive Cost of Correlated Forecasts" with results
-      on decision environments (unpublished; final title to be confirmed by the authors)
+  - title: The Incentive Cost of Correlated Information
     authors: [Arthur Freitas Ramos, David Barros Hulak, Ruy J. G. B. de Queiroz]
     type: paper
     location: >-
@@ -57,9 +55,12 @@ sources:
       its bibliographic authors; they are not thereby listed as authors of the formalization.
       The authors present the decision-environment results as new; no independent literature
       search was carried out for this entry, so novelty beyond the authors' own statement is
-      not claimed.
+      not claimed. author_endorsement is "other": Arthur Freitas Ramos is a coauthor of the
+      manuscript and the maintainer who directed this formalization. The entry records no
+      participation, review or endorsement by the other two authors and does not claim that
+      all authors reviewed or endorsed it.
     license: unknown
-    author_endorsement: participated
+    author_endorsement: other
   - title: >-
       The Incentive Cost of Correlated Forecasts: Reproducing Bayes Correlated Equilibrium
       Outcomes across Independent Markets
@@ -169,7 +170,7 @@ review:
     A coding agent separate from the one that packaged this entry checked the Challenge
     against the library, the earlier candidate statements and this metadata. Mechanical
     evidence (lake build, lake comparator with Lean's kernel, nanoda and con-ron, and Palomar's
-    reusable preflight) is recorded in the pull request that added this entry. The authors'
+    reusable preflight) is recorded in the pull request that added this entry. The maintainer's
     own audit of the Challenge is pending. No human mathematical review has been performed.
 
 alignment:
