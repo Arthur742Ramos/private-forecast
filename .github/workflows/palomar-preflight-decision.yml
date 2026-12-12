@@ -1,0 +1,49 @@
+name: Palomar preflight (decision environments)
+
+# Palomar's own complete reusable verifier, run as an advisory mechanical
+# preflight for the standalone entry whose Comparator configuration is
+# PrivateForecastPalomarDecision/comparator.json. It is not a registry
+# submission and holds no Palomar state or credentials.
+#
+# The `uses` reference and `pipeline_commit` are the same full
+# PalomarSubmission commit. The source commit is the exact commit under test:
+# on a pull request, its head commit (not GitHub's synthetic merge commit); on a
+# push to main, the pushed commit itself (github.sha).
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "PrivateForecastPalomarDecision/**"
+      - "PrivateForecast/**"
+      - "PrivateForecast.lean"
+      - "lakefile.toml"
+      - "lake-manifest.json"
+      - "lean-toolchain"
+      - "LICENSE"
+      - ".github/workflows/palomar-preflight-decision.yml"
+  push:
+    branches: [main]
+    paths:
+      - "PrivateForecastPalomarDecision/**"
+      - "PrivateForecast/**"
+      - "PrivateForecast.lean"
+      - "lakefile.toml"
+      - "lake-manifest.json"
+      - "lean-toolchain"
+      - "LICENSE"
+      - ".github/workflows/palomar-preflight-decision.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: decisionenv1
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"PrivateForecastPalomarDecision/comparator.json","formalization_metadata_path":"PrivateForecastPalomarDecision/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'

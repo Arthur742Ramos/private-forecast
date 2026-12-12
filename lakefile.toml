@@ -1,6 +1,6 @@
 name = "private-forecast"
 version = "0.1.0"
-defaultTargets = ["PrivateForecast", "Challenge", "Solution"]
+defaultTargets = ["PrivateForecast", "Challenge", "Solution", "DecisionChallenge", "DecisionSolution"]
 
 [leanOptions]
 autoImplicit = false
@@ -20,3 +20,11 @@ roots = ["PrivateForecastPalomar.Challenge"]
 [[lean_lib]]
 name = "Solution"
 roots = ["PrivateForecastPalomar.Solution"]
+
+[[lean_lib]]
+name = "DecisionChallenge"
+roots = ["PrivateForecastPalomarDecision.Challenge"]
+
+[[lean_lib]]
+name = "DecisionSolution"
+roots = ["PrivateForecastPalomarDecision.Solution"]

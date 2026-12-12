@@ -1,0 +1,203 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+#
+# Metadata of a standalone Palomar entry. It is selected with
+#   comparator_config_path:      PrivateForecastPalomarDecision/comparator.json
+#   formalization_metadata_path: PrivateForecastPalomarDecision/formalization.yaml
+# and is distinct from the registered entry PALOMAR-2026-12-03-000098, whose metadata is the
+# repository-root formalization.yaml and whose Comparator configuration is the root
+# comparator.json. Neither of those files is changed by this entry.
+version: "v0.4"
+
+project:
+  name: The Incentive Cost of Correlated Information in Decision Environments
+  description: >-
+    A source information structure for a group of players is replaced by a target structure
+    with the same prior over a finite state. The replication cost asks how large an ex-ante
+    deviation gain must be tolerated so that every Bayes correlated equilibrium outcome of the
+    source can be reproduced exactly under the target. This entry restricts attention to
+    decision environments: finite games without payoff externalities, in which each player's
+    payoff depends only on the state and its own action, played under a source rule in which
+    each player independently best-responds to its own signal. Three results are formalized.
+    First, the cost over decision environments equals a game-free quantity, the decision
+    simulation error: the smallest, over couplings of the two structures, of the largest
+    player's total-variation distance between the joint law of the state with its old and new
+    signals and the best law obtainable from its old signal alone by a private randomization.
+    Every decision environment can be reproduced within this bound, and a labelled
+    environment, in which player i chooses among |S_i|^2 |T_i| labelled actions with payoffs
+    in [0,1], forces a deviation gain at least this large on every exact reproduction. The
+    decision simulation error never exceeds the general replication cost. Second, the decision
+    simulation error vanishes exactly when some coupling makes each player's new signal
+    conditionally independent of the state given its old signal. Third, in an explicit
+    two-player example with a fair binary state, in which one player additionally learns
+    whether the other's two forecasts agree, the decision simulation error is 0 while the
+    general replication cost is exactly 3/40, so restricting to decision environments can
+    miss a change in the information structure that games with payoff externalities detect.
+  authors: [Arthur Freitas Ramos]
+  responsible_maintainers: [Arthur Freitas Ramos]
+  license: Apache-2.0
+
+classification:
+  arxiv: [econ.TH, cs.GT]
+  msc2020: [91A27, 91B44, 62B15]
+
+sources:
+  - title: The Incentive Cost of Correlated Information
+    authors: [Arthur Freitas Ramos, David Barros Hulak, Ruy J. G. B. de Queiroz]
+    type: paper
+    location: >-
+      Unpublished manuscript, not publicly available. No copy, excerpt or link is distributed
+      with this repository.
+    relationship: formalizes
+    note: >-
+      The three compared statements formalize the manuscript's decision theorem (labelled
+      thm:decision: the equality, its attainment and the zero characterization) and its
+      agreement example (labelled ex:agreement). The manuscript's authors are listed here as
+      its bibliographic authors; they are not thereby listed as authors of the formalization.
+      The authors present the decision-environment results as new; no independent literature
+      search was carried out for this entry, so novelty beyond the authors' own statement is
+      not claimed. author_endorsement is "other": Arthur Freitas Ramos is a coauthor of the
+      manuscript and the maintainer who directed this formalization. The entry records no
+      participation, review or endorsement by the other two authors and does not claim that
+      all authors reviewed or endorsed it.
+    license: unknown
+    author_endorsement: other
+  - title: >-
+      The Incentive Cost of Correlated Forecasts: Reproducing Bayes Correlated Equilibrium
+      Outcomes across Independent Markets
+    authors: [Arthur Freitas Ramos]
+    type: paper
+    location: "https://github.com/Arthur742Ramos/private-forecast/blob/aad20ab1d2dd65de6a5962e3feb4472807af1336/paper/main.pdf"
+    relationship: background
+    note: >-
+      The earlier paper formalized by the registered entry PALOMAR-2026-12-03-000098. It
+      defines the replication cost R used here and studies it over all finite games, across
+      independent markets. It does not contain the decision-environment results of this entry.
+  - title: Bayes correlated equilibrium and the comparison of information structures in games
+    authors: [Dirk Bergemann, Stephen Morris]
+    id: "https://doi.org/10.3982/TE1808"
+    type: paper
+    location: Theoretical Economics 11 (2016), 487–522
+    relationship: background
+    note: Introduces Bayes correlated equilibrium and the individual-sufficiency order.
+
+related_formalizations:
+  - id: "PALOMAR-2026-12-03-000098"
+    relationship: builds-on
+    note: >-
+      The registered entry for the earlier paper, from the same repository. It compares twelve
+      statements about the replication cost across independent markets (limits, covering
+      values, contracts, persistent states). This entry compares none of them and does not
+      supersede it. Both entries share the Lean library PrivateForecast and the Part 1
+      statement surface (information structures, couplings, games, obedience, exact
+      reproduction, R), which PrivateForecastPalomarDecision/Challenge.lean repeats byte for
+      byte from PrivateForecastPalomar/Challenge.lean. The root comparator.json,
+      formalization.yaml and the files in PrivateForecastPalomar/ belong to that entry and are
+      unchanged.
+  - id: "https://github.com/Arthur742Ramos/quantitative-individual-sufficiency-lean"
+    relationship: builds-on
+    note: >-
+      Pinned at commit cd4a67a518e8558a037786c8a67b9788b398ec06. It supplies the definitions
+      of information structures, couplings, games, obedience and exact reproduction, the
+      identity R = eta, and the Sion-type certificate used for the lower bound in
+      decisionEnvironments.
+
+status:
+  scope: >-
+    Finite state, signal, player and action sets, each nonempty (the statements carry
+    Nonempty instances, which total mass 1 already forces for signal sets); a common prior
+    for the source and target;
+    payoffs in [0,1]; real-valued probabilities. PrivateForecastPalomarDecision/Challenge.lean
+    compares exactly three statements: decisionEnvironments (the cost over decision
+    environments equals eta^dec, with the bound attained by one labelled environment, and
+    eta^dec <= R), decisionZero (eta^dec = 0 iff some coupling makes each new signal
+    conditionally independent of the state given the old one) and agreementExample
+    (eta^dec = 0 and R = 3/40). The library also proves further parts of the decision theorem
+    (the dual form of each player's error, the decision-problem reading of D_i, the cost over
+    decision environments as a named infimum) and the other results of the revised
+    manuscript listed in the README; those are not compared by this entry. Numerical
+    illustrations, discussion and open questions of the manuscript are not formalized as
+    compared statements.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude (Anthropic)"]
+      framework: Claude Code
+      tool_setup: >-
+        Coding agents wrote the Lean development, the exact rational certificate for the
+        agreement example, and this Challenge/Solution surface in cloud containers with Lean 4,
+        Mathlib and lake comparator, checking every step by building with Lean.
+      cost:
+        wall_time: several working sessions; not precisely tracked
+        spend_usd: subscription-based
+        hardware: cloud container
+      prompting_notes: >-
+        The maintainer supplied the revised manuscript privately and asked for its results to be
+        formalized and for these three to be packaged as a separate entry.
+  spend_usd: subscription-based
+  notes: >-
+    The manuscript is by Arthur Freitas Ramos, David Barros Hulak and Ruy J. G. B. de Queiroz.
+    Arthur Freitas Ramos directed the formalization and maintains the repository. The agents
+    proposed the Lean definitions and proofs. A floating-point linear program was used only to
+    locate the agreement example's certificate, which was then made exact and is checked by
+    the Lean kernel with decide +kernel; no floating-point value is used as a proof.
+
+fidelity:
+  divergences: >-
+    (1) The cost over decision environments is not a named constant in the statement:
+    decisionEnvironments gives the upper bound eta^dec for every decision environment and the
+    matching lower bound for one labelled environment, which together say that the cost equals
+    eta^dec. (2) A decision environment is a game whose utility is u i theta (a i) together
+    with a source rule that is a product of private behaviours b_i supported on best replies;
+    the statement quantifies over all such games and rules. (3) In part (2) of
+    decisionEnvironments the lower bound is asserted for every exact reproduction; part (1)
+    shows that exact reproductions exist, so it is not vacuous. (4) Conditional independence
+    in decisionZero is in cross-multiplied form, so signals of probability zero need no
+    posterior. (5) In agreementExample every signal is a pair of booleans: the player with a
+    single forecast x (index 0) stores it as (x, x) under the source and as (x, c) under the
+    target, where c records whether the other player's two forecasts agree; the structures are
+    given by their weights as hypotheses, which the library's explicit structures satisfy.
+    (6) Obedience (Game.Obedient) is interim; deviation gains are ex ante over deviations that
+    depend on the player's own new signal and recommendation.
+
+review:
+  status: agent-reviewed
+  reviewers: ["Claude (Anthropic), a separate coding-agent session"]
+  notes: >-
+    A coding agent separate from the one that packaged this entry checked the Challenge
+    against the library, the earlier candidate statements and this metadata. Mechanical
+    evidence (lake build, lake comparator with Lean's kernel, nanoda and con-ron, and Palomar's
+    reusable preflight) is recorded in the pull request that added this entry. The maintainer's
+    own audit of the Challenge is pending. No human mathematical review has been performed.
+
+alignment:
+  namespace: PrivateForecast.PalomarDecision
+  statements:
+    - source: Revised manuscript, thm:decision (equality, attainment, comparison with R)
+      lean: PrivateForecast.PalomarDecision.decisionEnvironments
+      module: PrivateForecastPalomarDecision.Challenge
+      status: proved
+      note: >-
+        Every decision environment is reproducible with all ex-ante gains at most eta^dec; a
+        labelled environment with actions S_i x (S_i x T_i) forces a gain of at least eta^dec
+        on every exact reproduction; eta^dec <= R.
+    - source: Revised manuscript, thm:decision (d)
+      lean: PrivateForecast.PalomarDecision.decisionZero
+      module: PrivateForecastPalomarDecision.Challenge
+      status: proved
+      note: >-
+        eta^dec = 0 exactly when some coupling makes each new signal conditionally independent
+        of the state given the old one (cross-multiplied form).
+    - source: Revised manuscript, ex:agreement
+      lean: PrivateForecast.PalomarDecision.agreementExample
+      module: PrivateForecastPalomarDecision.Challenge
+      status: proved
+      note: eta^dec = 0 while R = 3/40 exactly (exact rational primal and dual certificates).
+
+acknowledgements: >-
+  Mathlib; the companion library quantitative-individual-sufficiency-lean; the Palomar starter
+  template (PalomarRegistry/PalomarTemplate), from which the source-check, comparator and
+  metadata-validation scripts are copied.

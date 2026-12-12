@@ -10,6 +10,11 @@ set -euo pipefail
 repository_root=$(cd "$(dirname "$0")/.." && pwd)
 cd "$repository_root"
 
+# The Comparator configuration to judge, relative to the repository root. The
+# root comparator.json is the registered entry; another entry passes its own
+# path, e.g. PrivateForecastPalomarDecision/comparator.json.
+comparator_config=${1:-comparator.json}
+
 for required_command in bwrap lake lean python3; do
   if ! command -v "$required_command" >/dev/null 2>&1; then
     echo "error: $required_command is required to run lake comparator" >&2
@@ -32,7 +37,7 @@ done
 # generated copy does the same, so the local check judges as the registry does.
 config=$(mktemp "${TMPDIR:-/tmp}/palomar-comparator.XXXXXX")
 trap 'rm -f "$config"' EXIT
-python3 - comparator.json "$config" "$prefix" <<'PY'
+python3 - "$comparator_config" "$config" "$prefix" <<'PY'
 import json
 import pathlib
 import sys
