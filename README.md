@@ -17,14 +17,15 @@ The repository follows the layout of the
 [Palomar starter template](https://github.com/PalomarRegistry/PalomarTemplate).
 
 - `PrivateForecastPalomar/Challenge.lean` is the statement surface a reader audits. It imports only Mathlib and
-  states twelve results in namespace `PrivateForecast.Palomar`. Part 1 repeats, verbatim, the
+  states fifteen results in namespace `PrivateForecast.Palomar`. Part 1 repeats, verbatim, the
   statement surface of the companion library (information structures, couplings, games,
   obedience, exact reproduction and the replication cost). Part 2 defines compatibility, the
   covering value, the limit `L` and the n-market and persistent-state laws. Part 3 states the
-  results.
+  results. Part 4 (candidate version 2) defines decision environments, `D_i` and `η^dec`
+  and states three results about them.
 - `PrivateForecastPalomar/Solution.lean` repeats the Part 2 definitions, identifies them with the library's, and
   proves every advertised statement from the library.
-- `comparator.json` lists the twelve advertised theorems and the permitted axioms
+- `comparator.json` lists the fifteen advertised theorems and the permitted axioms
   (`propext`, `Quot.sound`, `Classical.choice`).
 - `formalization.yaml` records the description, sources, scope, automation disclosure,
   fidelity notes and the alignment of each advertised statement with the paper.
@@ -44,6 +45,14 @@ The repository follows the layout of the
 | `additiveGames` | Proposition 6.4 |
 | `persistentState` | Theorem 7.1 |
 | `leadingExamplePersistent` | §7, leading example |
+| `decisionEnvironments` | revised manuscript, `thm:decision` (main statement, (b), (c)); candidate version 2 |
+| `decisionZero` | revised manuscript, `thm:decision`(d); candidate version 2 |
+| `agreementExample` | revised manuscript, `ex:agreement`; candidate version 2 |
+
+Version 1 of this formalization is registered as `PALOMAR-2026-12-03-000098` and advertises
+the first twelve statements. Those statements are unchanged. The last three are a candidate
+for a new version: they pass the local checks below, but they are not registered, and the
+registry has not reviewed them.
 
 Checks to run before submitting (Linux, with `bwrap` installed for the comparator sandbox):
 

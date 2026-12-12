@@ -74,16 +74,23 @@ related_formalizations:
 status:
   scope: >-
     Finite state, signal, player and action sets with a common prior; payoffs in [0,1];
-    real-valued probabilities. PrivateForecastPalomar/Challenge.lean advertises twelve statements: Theorem 3.2 (both
+    real-valued probabilities. PrivateForecastPalomar/Challenge.lean advertises fifteen statements: Theorem 3.2 (both
     bounds and convergence), Corollary 3.3, the leading example (compatibility, R_1 = 3/28,
     reverse cost 1/16, R_2, R_3, limit 1/2), Theorem 4.3, Corollary 4.4 (possible limits and
     audits), Proposition 5.2 (existence of the Brier contract, strict truthfulness, obedience,
     and the asymptotic regret lower bound), Proposition 6.4, Theorem 7.1 and the
-    persistent-state limit of the leading example. The library additionally proves every other
+    persistent-state limit of the leading example, together with three statements on decision
+    environments (games without payoff externalities) added in candidate version 2: the decision
+    theorem (R^dec = eta^dec <= R, with an attaining labelled environment), the
+    characterization of eta^dec = 0, and the agreement example (eta^dec = 0, R = 3/40). The
+    library additionally proves every other
     result of the paper (Lemma 2.5, Remark 3.4, Lemma 4.2, Proposition 4.5, Example 4.6,
     Proposition 5.1, Corollary 6.1, Remark 6.2, Propositions 6.3 and 6.5, and the exact
     five-cycle values). The exact four-market value R_4 of the leading example is certified
     by exact rational linear programming outside Lean and is not formalized.
+    The first twelve statements are those of the registered version 1
+    (PALOMAR-2026-12-03-000098) and are unchanged, byte for byte; this candidate only appends
+    Part 4 to PrivateForecastPalomar/Challenge.lean.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -125,7 +132,16 @@ fidelity:
     to equality of the minimal regrets. (5) Proposition 5.2(ii) is stated as an eventual lower
     bound L - epsilon on some player's deviation gain for every exact reproduction. (6) The
     lower-bound constant in Theorem 3.2 is not the paper's explicit c; the statement only
-    asserts that some c, C > 0 exist, as the paper does.
+    asserts that some c, C > 0 exist, as the paper does. (7) In decisionEnvironments the
+    replication cost over decision environments is not a named quantity: the statement gives
+    the upper bound for every decision environment and the matching lower bound for one
+    labelled environment, which together say R^dec = eta^dec. Decision environments are
+    games whose utility is u i theta (a i) and source rules that are products of private
+    best-reply behaviours. (8) Conditional independence in decisionZero is stated in
+    cross-multiplied form, so signals of probability zero need no posterior. (9) In
+    agreementExample every signal is a pair of booleans: the player with a single forecast x
+    (index 0) stores it as (x, x) under the source and as (x, c) under the target, where c
+    records whether the other player's two forecasts agree.
 
 review:
   status: self-assessed
@@ -200,6 +216,26 @@ alignment:
       module: PrivateForecastPalomar.Challenge
       status: proved
       note: With one persistent state the leading example's cost tends to 0.
+    - source: Revised manuscript, thm:decision (main statement, (b) and (c))
+      lean: PrivateForecast.Palomar.decisionEnvironments
+      module: PrivateForecastPalomar.Challenge
+      status: proved
+      note: >-
+        Candidate version 2. Every decision environment is reproducible with all ex-ante gains
+        at most eta^dec; a labelled environment with actions S_i x (S_i x T_i) forces a gain of
+        at least eta^dec on every exact reproduction; eta^dec <= R.
+    - source: Revised manuscript, thm:decision (d)
+      lean: PrivateForecast.Palomar.decisionZero
+      module: PrivateForecastPalomar.Challenge
+      status: proved
+      note: >-
+        Candidate version 2. eta^dec = 0 exactly when some coupling makes each new signal
+        conditionally independent of the state given the old one (cross-multiplied form).
+    - source: Revised manuscript, ex:agreement
+      lean: PrivateForecast.Palomar.agreementExample
+      module: PrivateForecastPalomar.Challenge
+      status: proved
+      note: Candidate version 2. eta^dec = 0 while R = 3/40 exactly (exact rational certificates).
 
 acknowledgements: >-
   Mathlib; the companion library quantitative-individual-sufficiency-lean; the Palomar starter
